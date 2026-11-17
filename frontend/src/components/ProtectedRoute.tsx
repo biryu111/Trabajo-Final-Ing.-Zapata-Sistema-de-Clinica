@@ -1,10 +1,11 @@
 import React from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { Rol } from '../types';
 
 export interface ProtectedRouteProps {
   children: React.ReactElement;
-  requiredRole?: 'ADMIN' | 'CLIENTE';
+  requiredRole?: Rol;
 }
 
 export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({

@@ -12,6 +12,7 @@ import { LandingPage } from './pages/public/LandingPage';
 import { LoginPage } from './pages/public/LoginPage';
 import { RegisterPage } from './pages/public/RegisterPage';
 import { NotFoundPage } from './pages/public/NotFoundPage';
+import { MaintenancePage } from './pages/public/MaintenancePage';
 
 // Páginas Cliente
 import { ClientDashboard } from './pages/client/ClientDashboard';
@@ -19,12 +20,26 @@ import { MisCitasPage } from './pages/client/MisCitasPage';
 import { PerfilPage } from './pages/client/PerfilPage';
 import { DoctorDetailPage } from './pages/client/DoctorDetailPage';
 import { TwoFactorSetupPage } from './pages/client/TwoFactorSetupPage';
+import { NotificacionesPage } from './pages/client/NotificacionesPage';
+import { SugerenciasPage } from './pages/client/SugerenciasPage';
+
+// Páginas Doctor
+import { DoctorAgendaPage } from './pages/doctor/DoctorAgendaPage';
+import { DoctorDisponibilidadPage } from './pages/doctor/DoctorDisponibilidadPage';
+import { DoctorComentariosPage } from './pages/doctor/DoctorComentariosPage';
+import { DoctorPerfilPage } from './pages/doctor/DoctorPerfilPage';
 
 // Páginas Admin
 import { AdminDashboard } from './pages/admin/AdminDashboard';
 import { AdminDoctoresPage } from './pages/admin/AdminDoctoresPage';
 import { AdminCitasPage } from './pages/admin/AdminCitasPage';
 import { AdminUsuariosPage } from './pages/admin/AdminUsuariosPage';
+import { AdminAnalyticsPage } from './pages/admin/AdminAnalyticsPage';
+import { AdminNoticiasPage } from './pages/admin/AdminNoticiasPage';
+import { AdminSugerenciasPage } from './pages/admin/AdminSugerenciasPage';
+import { AdminCambiosTemporalesPage } from './pages/admin/AdminCambiosTemporalesPage';
+import { AdminAuditoriaPage } from './pages/admin/AdminAuditoriaPage';
+import { AdminAjustesPage } from './pages/admin/AdminAjustesPage';
 
 const AnimatedRoutes: React.FC = () => {
   const location = useLocation();
@@ -44,6 +59,7 @@ const AnimatedRoutes: React.FC = () => {
           <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/registro" element={<RegisterPage />} />
+          <Route path="/mantenimiento" element={<MaintenancePage />} />
 
           {/* Rutas Cliente */}
           <Route
@@ -71,6 +87,22 @@ const AnimatedRoutes: React.FC = () => {
             }
           />
           <Route
+            path="/cliente/notificaciones"
+            element={
+              <ProtectedRoute>
+                <NotificacionesPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/cliente/sugerencias"
+            element={
+              <ProtectedRoute requiredRole="CLIENTE">
+                <SugerenciasPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
             path="/cliente/perfil"
             element={
               <ProtectedRoute>
@@ -87,12 +119,54 @@ const AnimatedRoutes: React.FC = () => {
             }
           />
 
+          {/* Rutas Doctor */}
+          <Route
+            path="/doctor/agenda"
+            element={
+              <ProtectedRoute requiredRole="DOCTOR">
+                <DoctorAgendaPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/doctor/disponibilidad"
+            element={
+              <ProtectedRoute requiredRole="DOCTOR">
+                <DoctorDisponibilidadPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/doctor/comentarios"
+            element={
+              <ProtectedRoute requiredRole="DOCTOR">
+                <DoctorComentariosPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/doctor/perfil"
+            element={
+              <ProtectedRoute requiredRole="DOCTOR">
+                <DoctorPerfilPage />
+              </ProtectedRoute>
+            }
+          />
+
           {/* Rutas Administrador */}
           <Route
             path="/admin/dashboard"
             element={
               <ProtectedRoute requiredRole="ADMIN">
                 <AdminDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/analytics"
+            element={
+              <ProtectedRoute requiredRole="ADMIN">
+                <AdminAnalyticsPage />
               </ProtectedRoute>
             }
           />
@@ -120,6 +194,46 @@ const AnimatedRoutes: React.FC = () => {
               </ProtectedRoute>
             }
           />
+          <Route
+            path="/admin/noticias"
+            element={
+              <ProtectedRoute requiredRole="ADMIN">
+                <AdminNoticiasPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/sugerencias"
+            element={
+              <ProtectedRoute requiredRole="ADMIN">
+                <AdminSugerenciasPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/cambios-temporales"
+            element={
+              <ProtectedRoute requiredRole="ADMIN">
+                <AdminCambiosTemporalesPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/auditoria"
+            element={
+              <ProtectedRoute requiredRole="ADMIN">
+                <AdminAuditoriaPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/ajustes"
+            element={
+              <ProtectedRoute requiredRole="ADMIN">
+                <AdminAjustesPage />
+              </ProtectedRoute>
+            }
+          />
 
           {/* Ruta 404 personalizada */}
           <Route path="*" element={<NotFoundPage />} />
@@ -133,7 +247,7 @@ export const App: React.FC = () => {
   return (
     <AuthProvider>
       <Router>
-        <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-emerald-500 selection:text-white">
+        <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans selection:bg-primary-500 selection:text-white">
           <Navbar />
           <main className="flex-grow flex flex-col">
             <AnimatedRoutes />

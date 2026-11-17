@@ -9,6 +9,7 @@ datasource db {
 
 enum Rol {
   ADMIN
+  DOCTOR
   CLIENTE
 }
 
@@ -17,6 +18,27 @@ enum EstadoCita {
   CONFIRMADA
   CANCELADA
   ATENDIDA
+}
+
+enum TipoNotificacion {
+  CITA
+  DOCTOR
+  OFERTA
+  SISTEMA
+}
+
+enum CategoriaSugerencia {
+  PAGINA
+  TRATO_MEDICO
+}
+
+enum TipoNoticia {
+  PROMO
+  OFERTA
+  INFO
+  DOCTORES
+  CAMPANA
+  NOVEDAD
 }
 
 model Usuario {
@@ -41,10 +63,16 @@ model Usuario {
   emailVerificadoEn   DateTime?
   eliminadoEn         DateTime?
 
+  // Avatares Fase 2 (Extra/10)
+  avatarKey           String?
+  avatarUrl           String?
+
   // Relaciones
   citas               Cita[]         @relation("PacienteCitas")
   doctorPerfil        Doctor?        @relation("UsuarioDoctor")
   recoveryCodes       RecoveryCode[]
+  notificaciones      Notificacion[]
+  sugerencias         Sugerencia[]
 }
 
 model RecoveryCode {
@@ -84,19 +112,21 @@ model Especialidad {
 }
 
 model Doctor {
-  id             String       @id @default(uuid())
-  usuarioId      String?      @unique
+  id             String           @id @default(uuid())
+  usuarioId      String?          @unique
   nombre         String
   biografia      String?
-  activo         Boolean      @default(true)
+  activo         Boolean          @default(true)
   especialidadId String
-  creadoEn       DateTime     @default(now())
+  creadoEn       DateTime         @default(now())
 
   // Relaciones
-  usuario        Usuario?     @relation("UsuarioDoctor", fields: [usuarioId], references: [id], onDelete: SetNull)
-  especialidad   Especialidad @relation(fields: [especialidadId], references: [id], onDelete: Cascade)
+  usuario        Usuario?         @relation("UsuarioDoctor", fields: [usuarioId], references: [id], onDelete: SetNull)
+  especialidad   Especialidad     @relation(fields: [especialidadId], references: [id], onDelete: Cascade)
   horarios       Horario[]
   citas          Cita[]
+  bloqueos       BloqueoHorario[]
+  sugerencias    Sugerencia[]
 }
 
 model Horario {
@@ -110,18 +140,103 @@ model Horario {
 }
 
 model Cita {
-  id         String     @id @default(uuid())
-  pacienteId String
-  doctorId   String
-  fecha      DateTime
-  horaInicio String
-  horaFin    String
-  estado     EstadoCita @default(CONFIRMADA)
-  creadoEn   DateTime   @default(now())
+  id               String     @id @default(uuid())
+  pacienteId       String
+  doctorId         String
+  fecha            DateTime
+  horaInicio       String
+  horaFin          String
+  estado           EstadoCita @default(CONFIRMADA)
+  creadoEn         DateTime   @default(now())
 
-  paciente   Usuario    @relation("PacienteCitas", fields: [pacienteId], references: [id], onDelete: Cascade)
-  doctor     Doctor     @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  // Comentarios Doctor Fase 2 (Extra/10)
+  comentarioDoctor String?
+  comentarioEn     DateTime?
+
+  paciente         Usuario    @relation("PacienteCitas", fields: [pacienteId], references: [id], onDelete: Cascade)
+  doctor           Doctor     @relation(fields: [doctorId], references: [id], onDelete: Cascade)
 
   @@index([doctorId, fecha])
   @@index([pacienteId])
+}
+
+model Notificacion {
+  id        String           @id @default(uuid())
+  usuarioId String
+  tipo      TipoNotificacion
+  titulo    String
+  mensaje   String
+  enlace    String?
+  leida     Boolean          @default(false)
+  creadoEn  DateTime         @default(now())
+
+  usuario   Usuario          @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId, leida, creadoEn])
+}
+
+model Sugerencia {
+  id          String              @id @default(uuid())
+  usuarioId   String
+  categoria   CategoriaSugerencia
+  doctorId    String?
+  mensaje     String
+  eliminadaEn DateTime?
+  creadoEn    DateTime            @default(now())
+
+  usuario     Usuario             @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  doctor      Doctor?             @relation(fields: [doctorId], references: [id], onDelete: SetNull)
+
+  @@index([creadoEn])
+}
+
+model Noticia {
+  id           String      @id @default(uuid())
+  titulo       String
+  subtitulo    String?
+  imagenUrl    String
+  tipo         TipoNoticia
+  ctaTexto     String?
+  ctaEnlace    String?
+  activa       Boolean     @default(true)
+  orden        Int         @default(0)
+  visibleDesde DateTime?
+  visibleHasta DateTime?
+  eliminadaEn  DateTime?
+  creadoEn     DateTime    @default(now())
+
+  @@index([activa, orden])
+}
+
+model CambioTemporal {
+  id           String    @id @default(uuid())
+  tipo         String
+  entidad      String
+  entidadId    String
+  estadoPrevio Json
+  estadoNuevo  Json
+  descripcion  String
+  adminId      String
+  creadoEn     DateTime  @default(now())
+  expiraEn     DateTime
+  revertidoEn  DateTime?
+
+  @@index([expiraEn])
+}
+
+model Configuracion {
+  clave         String   @id
+  valor         Json
+  actualizadoEn DateTime @updatedAt
+}
+
+model BloqueoHorario {
+  id       String   @id @default(uuid())
+  doctorId String
+  fecha    DateTime
+  motivo   String?
+
+  doctor   Doctor   @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+  @@unique([doctorId, fecha])
 }

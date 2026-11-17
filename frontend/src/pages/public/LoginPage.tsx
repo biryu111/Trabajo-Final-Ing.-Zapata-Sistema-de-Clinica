@@ -91,6 +91,8 @@ export const LoginPage: React.FC = () => {
       const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
       if (storedUser.rol === 'ADMIN') {
         navigate('/admin/dashboard');
+      } else if (storedUser.rol === 'DOCTOR') {
+        navigate('/doctor/agenda');
       } else {
         navigate('/cliente/dashboard');
       }
@@ -119,6 +121,8 @@ export const LoginPage: React.FC = () => {
       });
       if (user.rol === 'ADMIN') {
         navigate('/admin/dashboard');
+      } else if (user.rol === 'DOCTOR') {
+        navigate('/doctor/agenda');
       } else {
         navigate('/cliente/dashboard');
       }

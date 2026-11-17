@@ -5,8 +5,17 @@ import {
   Doctor,
   Especialidad,
   Cita,
+  Horario,
+  BloqueoHorario,
   DisponibilidadResponse,
   MetricasAdmin,
+  AnalyticsData,
+  Notificacion,
+  Sugerencia,
+  Noticia,
+  CambioTemporal,
+  AuditLogItem,
+  Rol,
 } from '../types';
 
 const rawApiUrl = (import.meta as any).env?.VITE_API_URL || '/api';
@@ -28,10 +37,27 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Interceptor para manejo de refresco automático de token y desvíos de seguridad
+// Interceptor para manejo de refresco automático de token, 2FA forzado y modo mantenimiento
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
+    // Si el sistema está en mantenimiento y no somos admin en auth
+    if (
+      error.response?.status === 503 &&
+      (error.response?.data?.code === 'MANTENIMIENTO' ||
+        error.response?.data?.error?.code === 'MANTENIMIENTO')
+    ) {
+      if (!window.location.pathname.startsWith('/mantenimiento')) {
+        const msg = encodeURIComponent(
+          error.response?.data?.message ||
+            error.response?.data?.error?.message ||
+            'El sistema se encuentra en mantenimiento temporal'
+        );
+        window.location.href = `/mantenimiento?mensaje=${msg}`;
+      }
+      return Promise.reject(error);
+    }
+
     // Si el usuario es ADMIN y no tiene 2FA activo, redirige a la configuración obligatoria
     if (
       error.response?.status === 403 &&
@@ -70,7 +96,13 @@ api.interceptors.response.use(
   }
 );
 
-// Servidor de API encapsulado
+// Servicio público de estado del sistema
+export const systemApi = {
+  getEstado: () =>
+    api.get<{ mantenimiento: boolean; mensaje?: string }>('/estado').then((res) => res.data),
+};
+
+// Autenticación
 export const authApi = {
   register: (data: any) => api.post<AuthResponse>('/auth/register', data).then((res) => res.data),
   login: (data: any) => api.post<any>('/auth/login', data).then((res) => res.data),
@@ -94,11 +126,20 @@ export const authApi = {
   },
 };
 
+// Usuarios y Perfil
 export const usersApi = {
   getProfile: () => api.get<User>('/usuarios/perfil').then((res) => res.data),
-  updateProfile: (data: any) => api.patch<User>('/usuarios/perfil', data).then((res) => res.data),
+  updateProfile: (data: {
+    nombre?: string;
+    telefono?: string;
+    currentPassword?: string;
+    password?: string;
+    avatarKey?: string;
+    avatarUrl?: string;
+  }) => api.patch<User>('/usuarios/perfil', data).then((res) => res.data),
 };
 
+// Doctores y Especialidades (Público + Admin)
 export const doctorsApi = {
   getEspecialidades: () => api.get<Especialidad[]>('/especialidades').then((res) => res.data),
   getDoctores: (especialidadId?: string) =>
@@ -114,6 +155,7 @@ export const doctorsApi = {
   deleteDoctor: (id: string) => api.delete(`/admin/doctores/${id}`).then((res) => res.data),
 };
 
+// Citas Paciente
 export const appointmentsApi = {
   createCita: (data: { doctorId: string; fecha: string; horaInicio: string; horaFin: string }) =>
     api.post<Cita>('/citas', data).then((res) => res.data),
@@ -129,9 +171,89 @@ export const appointmentsApi = {
     api.patch<Cita>(`/admin/citas/${id}`, data).then((res) => res.data),
 };
 
+// Notificaciones
+export const notificationsApi = {
+  getMisNotificaciones: (params?: { pagina?: number; limite?: number; soloNoLeidas?: boolean }) =>
+    api.get<{ data: Notificacion[]; meta: any }>('/notificaciones', { params }).then((res) => res.data),
+  getContador: () => api.get<{ unreadCount: number }>('/notificaciones/contador').then((res) => res.data),
+  marcarLeida: (id: string) => api.patch<Notificacion>(`/notificaciones/${id}/leida`).then((res) => res.data),
+  marcarTodasLeidas: () => api.patch<{ updatedCount: number }>('/notificaciones/leidas').then((res) => res.data),
+};
+
+// Sugerencias
+export const sugerenciasApi = {
+  crearSugerencia: (data: { categoria: 'PAGINA' | 'TRATO_MEDICO'; doctorId?: string; mensaje: string }) =>
+    api.post<Sugerencia>('/sugerencias', data).then((res) => res.data),
+  getMisSugerencias: () => api.get<Sugerencia[]>('/sugerencias/mias').then((res) => res.data),
+  getSugerenciasAdmin: (params?: {
+    categoria?: string;
+    doctorId?: string;
+    fecha?: string;
+    page?: number;
+    limit?: number;
+  }) => api.get<{ data: Sugerencia[]; meta: any }>('/admin/sugerencias', { params }).then((res) => res.data),
+  eliminarSugerenciaAdmin: (id: string) =>
+    api.delete<{ message: string; sugerencia: Sugerencia }>(`/admin/sugerencias/${id}`).then((res) => res.data),
+};
+
+// Noticias / Carrusel
+export const noticiasApi = {
+  getNoticiasActivas: () => api.get<Noticia[]>('/noticias/activas').then((res) => res.data),
+  getNoticiasAdmin: (params?: { page?: number; limit?: number }) =>
+    api.get<{ data: Noticia[]; meta: any }>('/admin/noticias', { params }).then((res) => res.data),
+  crearNoticia: (data: any) => api.post<Noticia>('/admin/noticias', data).then((res) => res.data),
+  actualizarNoticia: (id: string, data: any) => api.put<Noticia>(`/admin/noticias/${id}`, data).then((res) => res.data),
+  eliminarNoticia: (id: string) => api.delete(`/admin/noticias/${id}`).then((res) => res.data),
+};
+
+// Portal del DOCTOR
+export const doctorApi = {
+  getAgenda: (params?: { fecha?: string; estado?: string }) =>
+    api.get<Cita[]>('/doctor/agenda', { params }).then((res) => res.data),
+  actualizarCita: (id: string, data: { estado?: string; comentarioDoctor?: string }) =>
+    api.patch<Cita>(`/doctor/citas/${id}`, data).then((res) => res.data),
+  getHorarios: () => api.get<Horario[]>('/doctor/horarios').then((res) => res.data),
+  crearHorario: (data: { diaSemana: number; horaInicio: string; horaFin: string }) =>
+    api.post<Horario>('/doctor/horarios', data).then((res) => res.data),
+  eliminarHorario: (id: string) => api.delete(`/doctor/horarios/${id}`).then((res) => res.data),
+  getBloqueos: () => api.get<BloqueoHorario[]>('/doctor/bloqueos').then((res) => res.data),
+  crearBloqueo: (data: { fecha: string; motivo?: string }) =>
+    api.post<BloqueoHorario>('/doctor/bloqueos', data).then((res) => res.data),
+  eliminarBloqueo: (id: string) => api.delete(`/doctor/bloqueos/${id}`).then((res) => res.data),
+  getComentarios: () => api.get<any[]>('/doctor/comentarios').then((res) => res.data),
+  getPerfil: () => api.get<Doctor>('/doctor/perfil').then((res) => res.data),
+  actualizarPerfil: (data: { biografia?: string; avatarKey?: string; avatarUrl?: string }) =>
+    api.patch<Doctor>('/doctor/perfil', data).then((res) => res.data),
+};
+
+// Panel ADMIN Extendido
 export const adminApi = {
   getMetricas: () => api.get<MetricasAdmin>('/admin/metricas').then((res) => res.data),
-  getUsuarios: (params?: { q?: string; page?: number; limit?: number }) =>
+  getAnalytics: (params?: { desde?: string; hasta?: string }) =>
+    api.get<AnalyticsData>('/admin/analytics', { params }).then((res) => res.data),
+  getUsuarios: (params?: { q?: string; rol?: Rol; page?: number; limit?: number }) =>
     api.get<{ data: User[]; meta: any }>('/admin/usuarios', { params }).then((res) => res.data),
   toggleUsuarioActivo: (id: string) => api.patch(`/admin/usuarios/${id}/toggle-activo`).then((res) => res.data),
+  cambiarRol: (id: string, data: { rol: Rol; confirmPassword?: string }) =>
+    api.patch<User>(`/admin/usuarios/${id}/rol`, data).then((res) => res.data),
+  eliminarUsuario: (id: string) => api.delete<User>(`/admin/usuarios/${id}`).then((res) => res.data),
+  desbloquearUsuario: (id: string) => api.post<User>(`/admin/usuarios/${id}/desbloquear`).then((res) => res.data),
+  vincularDoctor: (doctorId: string, usuarioId: string) =>
+    api.post(`/admin/doctores/${doctorId}/vincular-usuario`, { usuarioId }).then((res) => res.data),
+  desvincularDoctor: (doctorId: string) =>
+    api.delete(`/admin/doctores/${doctorId}/vincular-usuario`).then((res) => res.data),
+  getCambiosTemporales: () => api.get<CambioTemporal[]>('/admin/cambios-temporales').then((res) => res.data),
+  deshacerCambioTemporal: (id: string) =>
+    api.post<{ message: string; cambio: CambioTemporal }>(`/admin/cambios-temporales/${id}/deshacer`).then((res) => res.data),
+  getAuditoria: (params?: {
+    page?: number;
+    limit?: number;
+    accion?: string;
+    actorId?: string;
+    desde?: string;
+    hasta?: string;
+  }) => api.get<{ data: AuditLogItem[]; meta: any }>('/admin/auditoria', { params }).then((res) => res.data),
+  getMantenimiento: () => api.get<{ activo: boolean; mensaje?: string }>('/admin/ajustes/mantenimiento').then((res) => res.data),
+  setMantenimiento: (data: { activo: boolean; mensaje?: string }) =>
+    api.put<{ activo: boolean; mensaje?: string }>('/admin/ajustes/mantenimiento', data).then((res) => res.data),
 };

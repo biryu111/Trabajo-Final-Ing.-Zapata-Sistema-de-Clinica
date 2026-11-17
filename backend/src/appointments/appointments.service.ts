@@ -7,6 +7,7 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
+import { NotificationsService } from '../notifications/notifications.service';
 import { CreateCitaDto, ReprogramarCitaDto, AdminUpdateCitaDto } from './appointments.dto';
 import { EstadoCita } from '@prisma/client';
 
@@ -15,9 +16,20 @@ export class AppointmentsService {
   constructor(
     private prisma: PrismaService,
     private redisService: RedisService,
+    private notificationsService: NotificationsService,
   ) {}
 
   async createCita(pacienteId: string, dto: CreateCitaDto) {
+    // Invariante 7: Un DOCTOR no puede agendar citas como paciente
+    const paciente = await this.prisma.usuario.findUnique({
+      where: { id: pacienteId },
+      select: { id: true, rol: true, nombre: true, email: true },
+    });
+
+    if (paciente?.rol === 'DOCTOR') {
+      throw new ForbiddenException('Los doctores no pueden agendar citas médicas como pacientes');
+    }
+
     const fechaObj = new Date(dto.fecha + 'T00:00:00.000Z');
     if (isNaN(fechaObj.getTime())) {
       throw new BadRequestException('Fecha inválida');
@@ -35,6 +47,20 @@ export class AppointmentsService {
 
     if (!doctor || !doctor.activo) {
       throw new NotFoundException('El doctor seleccionado no está disponible');
+    }
+
+    // Verificar si el doctor tiene un bloqueo de fecha
+    const inicioDia = new Date(dto.fecha + 'T00:00:00.000Z');
+    const finDia = new Date(dto.fecha + 'T23:59:59.999Z');
+    const bloqueo = await this.prisma.bloqueoHorario.findFirst({
+      where: {
+        doctorId: dto.doctorId,
+        fecha: { gte: inicioDia, lte: finDia },
+      },
+    });
+
+    if (bloqueo) {
+      throw new ConflictException('El doctor no se encuentra disponible en la fecha seleccionada');
     }
 
     return await this.prisma.$transaction(async (tx) => {
@@ -73,6 +99,25 @@ export class AppointmentsService {
       });
 
       await this.redisService.del(`disponibilidad:doctor:${dto.doctorId}:${dto.fecha}`);
+
+      // Notificaciones de Cita Creada
+      if (doctor.usuarioId) {
+        await this.notificationsService.create({
+          usuarioId: doctor.usuarioId,
+          tipo: 'CITA',
+          titulo: 'Nueva Cita Agendada',
+          mensaje: `El paciente ${paciente?.nombre || 'Paciente'} reservó una cita para el ${dto.fecha} a las ${dto.horaInicio}.`,
+          enlace: '/doctor/agenda',
+        });
+      }
+
+      await this.notificationsService.create({
+        usuarioId: pacienteId,
+        tipo: 'CITA',
+        titulo: 'Cita Confirmada',
+        mensaje: `Tu cita con el Dr. ${doctor.nombre} fue confirmada para el ${dto.fecha} a las ${dto.horaInicio}.`,
+        enlace: '/cliente/citas',
+      });
 
       return nuevaCita;
     });
@@ -127,6 +172,16 @@ export class AppointmentsService {
 
     const fechaStr = cita.fecha.toISOString().split('T')[0];
     await this.redisService.del(`disponibilidad:doctor:${cita.doctorId}:${fechaStr}`);
+
+    if (citaCancelada.doctor?.usuarioId) {
+      await this.notificationsService.create({
+        usuarioId: citaCancelada.doctor.usuarioId,
+        tipo: 'CITA',
+        titulo: 'Cita Cancelada por Paciente',
+        mensaje: `La cita del ${fechaStr} a las ${cita.horaInicio} fue cancelada por el paciente.`,
+        enlace: '/doctor/agenda',
+      });
+    }
 
     return citaCancelada;
   }

@@ -108,5 +108,41 @@ export const mockDefaultApi = async (page: Page) => {
     });
   });
 
+  // Interceptar notificaciones
+  await page.route(/\/notificaciones/, async (route) => {
+    const url = route.request().url();
+    if (url.includes('/contador')) {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ unreadCount: 0 }),
+      });
+    } else {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ data: [], meta: { total: 0, page: 1, totalPages: 1 } }),
+      });
+    }
+  });
+
+  // Interceptar usuarios para admin
+  await page.route(/\/admin\/usuarios/, async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ data: [], meta: { total: 0, page: 1, totalPages: 1 } }),
+    });
+  });
+
+  // Interceptar estado del sistema
+  await page.route(/\/estado/, async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ mantenimiento: false }),
+    });
+  });
+
   return { doctoresList, especialidadesList, citasList };
 };

@@ -131,6 +131,30 @@ export class DoctorsService {
     const inicioDia = new Date(fechaStr + 'T00:00:00.000Z');
     const finDia = new Date(fechaStr + 'T23:59:59.999Z');
 
+    // Verificar si el doctor tiene un bloqueo de día completo (vacaciones/licencia)
+    const bloqueo = await this.prisma.bloqueoHorario.findFirst({
+      where: {
+        doctorId,
+        fecha: {
+          gte: inicioDia,
+          lte: finDia,
+        },
+      },
+    });
+
+    if (bloqueo) {
+      const responseBloqueado = {
+        doctorId,
+        fecha: fechaStr,
+        diaSemana,
+        slots: [],
+        bloqueado: true,
+        motivo: bloqueo.motivo || 'Día bloqueado por el doctor',
+      };
+      await this.redisService.set(cacheKey, JSON.stringify(responseBloqueado), 60);
+      return responseBloqueado;
+    }
+
     const citasReservadas = await this.prisma.cita.findMany({
       where: {
         doctorId,

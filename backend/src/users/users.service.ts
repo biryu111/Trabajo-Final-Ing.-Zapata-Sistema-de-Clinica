@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
 import { AuditService } from '../audit/audit.service';
@@ -24,6 +24,8 @@ export class UsersService {
         telefono: true,
         rol: true,
         activo: true,
+        avatarKey: true,
+        avatarUrl: true,
         twoFactorEnabled: true,
         creadoEn: true,
       },
@@ -37,11 +39,33 @@ export class UsersService {
   }
 
   async updateProfile(userId: string, dto: UpdateProfileDto, ip?: string) {
+    const user = await this.prisma.usuario.findUnique({
+      where: { id: userId },
+    });
+    if (!user) {
+      throw new NotFoundException('Usuario no encontrado');
+    }
+
     const dataToUpdate: any = {};
-    if (dto.nombre) dataToUpdate.nombre = dto.nombre.trim();
-    if (dto.telefono) dataToUpdate.telefono = dto.telefono.trim();
+    if (dto.nombre !== undefined) dataToUpdate.nombre = dto.nombre.trim();
+    if (dto.telefono !== undefined) dataToUpdate.telefono = dto.telefono ? dto.telefono.trim() : null;
+    if (dto.avatarKey !== undefined) dataToUpdate.avatarKey = dto.avatarKey;
+    if (dto.avatarUrl !== undefined) {
+      if (dto.avatarUrl && !dto.avatarUrl.startsWith('https://')) {
+        throw new BadRequestException('La URL del avatar debe comenzar con https://');
+      }
+      dataToUpdate.avatarUrl = dto.avatarUrl || null;
+    }
 
     if (dto.password) {
+      if (!dto.currentPassword) {
+        throw new BadRequestException('Debe ingresar su contraseña actual para establecer una nueva contraseña.');
+      }
+      const isMatch = await bcrypt.compare(dto.currentPassword, user.passwordHash);
+      if (!isMatch) {
+        throw new BadRequestException('La contraseña actual ingresada es incorrecta.');
+      }
+
       validatePasswordPolicy(dto.password);
       dataToUpdate.passwordHash = await bcrypt.hash(dto.password, 10);
       dataToUpdate.tokenVersion = { increment: 1 }; // Revoca tokens previos
@@ -57,6 +81,8 @@ export class UsersService {
         telefono: true,
         rol: true,
         activo: true,
+        avatarKey: true,
+        avatarUrl: true,
         twoFactorEnabled: true,
         creadoEn: true,
       },

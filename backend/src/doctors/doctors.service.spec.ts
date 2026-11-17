@@ -27,6 +27,9 @@ describe('DoctorsService (Unit Tests)', () => {
     cita: {
       findMany: jest.fn(),
     },
+    bloqueoHorario: {
+      findFirst: jest.fn().mockResolvedValue(null),
+    },
   };
 
   const mockRedisService = {

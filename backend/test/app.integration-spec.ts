@@ -182,6 +182,33 @@ describe('Backend Integration Tests (Supertest API)', () => {
       }),
       count: jest.fn(async () => memoryStore.citas.length),
     },
+    bloqueoHorario: {
+      findFirst: jest.fn().mockResolvedValue(null),
+      findMany: jest.fn().mockResolvedValue([]),
+    },
+    notificacion: {
+      create: jest.fn().mockResolvedValue({ id: 'notif-1' }),
+      createMany: jest.fn().mockResolvedValue({ count: 1 }),
+      findMany: jest.fn().mockResolvedValue([]),
+    },
+    configuracion: {
+      findUnique: jest.fn().mockResolvedValue(null),
+      upsert: jest.fn().mockResolvedValue({ clave: 'mantenimiento', valor: { activo: false } }),
+    },
+    cambioTemporal: {
+      create: jest.fn().mockResolvedValue({ id: 'ct-1' }),
+      findMany: jest.fn().mockResolvedValue([]),
+      findUnique: jest.fn().mockResolvedValue(null),
+    },
+    sugerencia: {
+      create: jest.fn().mockResolvedValue({ id: 'sug-1' }),
+      findMany: jest.fn().mockResolvedValue([]),
+      count: jest.fn().mockResolvedValue(0),
+    },
+    noticia: {
+      findMany: jest.fn().mockResolvedValue([]),
+      findUnique: jest.fn().mockResolvedValue(null),
+    },
     $transaction: jest.fn(async (cbOrList: any) => {
       if (Array.isArray(cbOrList)) {
         return Promise.all(cbOrList);

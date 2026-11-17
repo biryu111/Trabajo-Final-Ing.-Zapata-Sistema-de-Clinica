@@ -11,6 +11,12 @@ import { UsersModule } from './users/users.module';
 import { DoctorsModule } from './doctors/doctors.module';
 import { AppointmentsModule } from './appointments/appointments.module';
 import { AdminModule } from './admin/admin.module';
+import { NotificationsModule } from './notifications/notifications.module';
+import { CambiosTemporalesModule } from './cambios-temporales/cambios-temporales.module';
+import { SugerenciasModule } from './sugerencias/sugerencias.module';
+import { NoticiasModule } from './noticias/noticias.module';
+import { DoctorPortalModule } from './doctor/doctor.module';
+import { MaintenanceGuard } from './common/guards/maintenance.guard';
 
 @Module({
   imports: [
@@ -20,7 +26,7 @@ import { AdminModule } from './admin/admin.module';
     ThrottlerModule.forRoot([
       {
         ttl: 60000, // 1 minuto
-        limit: 30, // 30 peticiones por minuto por IP
+        limit: 100, // 100 peticiones por minuto por IP para permitir navegación fluida y tests
       },
     ]),
     PrismaModule,
@@ -31,12 +37,21 @@ import { AdminModule } from './admin/admin.module';
     DoctorsModule,
     AppointmentsModule,
     AdminModule,
+    NotificationsModule,
+    CambiosTemporalesModule,
+    SugerenciasModule,
+    NoticiasModule,
+    DoctorPortalModule,
   ],
   controllers: [AppController],
   providers: [
     {
       provide: APP_GUARD,
       useClass: ThrottlerGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: MaintenanceGuard,
     },
   ],
 })

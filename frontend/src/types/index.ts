@@ -1,6 +1,12 @@
-export type Rol = 'ADMIN' | 'CLIENTE';
+export type Rol = 'ADMIN' | 'DOCTOR' | 'CLIENTE';
 
 export type EstadoCita = 'PENDIENTE' | 'CONFIRMADA' | 'CANCELADA' | 'ATENDIDA';
+
+export type TipoNotificacion = 'CITA' | 'DOCTOR' | 'OFERTA' | 'SISTEMA';
+
+export type CategoriaSugerencia = 'PAGINA' | 'TRATO_MEDICO';
+
+export type TipoNoticia = 'PROMO' | 'OFERTA' | 'INFO' | 'DOCTORES' | 'CAMPANA' | 'NOVEDAD';
 
 export interface User {
   id: string;
@@ -9,6 +15,13 @@ export interface User {
   telefono?: string;
   rol: Rol;
   activo: boolean;
+  avatarKey?: string;
+  avatarUrl?: string;
+  twoFactorEnabled?: boolean;
+  permanentlyLocked?: boolean;
+  lockedUntil?: string | null;
+  failedAttempts?: number;
+  lockStage?: number;
   creadoEn: string;
 }
 
@@ -29,6 +42,13 @@ export interface Horario {
   horaFin: string;
 }
 
+export interface BloqueoHorario {
+  id: string;
+  doctorId: string;
+  fecha: string;
+  motivo?: string;
+}
+
 export interface Doctor {
   id: string;
   usuarioId?: string;
@@ -38,6 +58,8 @@ export interface Doctor {
   especialidadId: string;
   especialidad: Especialidad;
   horarios?: Horario[];
+  bloqueos?: BloqueoHorario[];
+  usuario?: User;
 }
 
 export interface Cita {
@@ -48,6 +70,8 @@ export interface Cita {
   horaInicio: string;
   horaFin: string;
   estado: EstadoCita;
+  comentarioDoctor?: string;
+  comentarioEn?: string;
   creadoEn: string;
   doctor: Doctor;
   paciente?: User;
@@ -70,6 +94,72 @@ export interface AuthResponse {
   user: User;
   accessToken: string;
   refreshToken: string;
+  requires2FA?: boolean;
+  challengeToken?: string;
+}
+
+export interface Notificacion {
+  id: string;
+  usuarioId: string;
+  tipo: TipoNotificacion;
+  titulo: string;
+  mensaje: string;
+  enlace?: string;
+  leida: boolean;
+  creadoEn: string;
+}
+
+export interface Sugerencia {
+  id: string;
+  usuarioId: string;
+  categoria: CategoriaSugerencia;
+  doctorId?: string;
+  mensaje: string;
+  eliminadaEn?: string | null;
+  creadoEn: string;
+  usuario?: User;
+  doctor?: Doctor;
+}
+
+export interface Noticia {
+  id: string;
+  titulo: string;
+  subtitulo?: string;
+  imagenUrl: string;
+  tipo: TipoNoticia;
+  ctaTexto?: string;
+  ctaEnlace?: string;
+  activa: boolean;
+  orden: number;
+  visibleDesde?: string | null;
+  visibleHasta?: string | null;
+  eliminadaEn?: string | null;
+  creadoEn: string;
+}
+
+export interface CambioTemporal {
+  id: string;
+  tipo: string;
+  entidad: string;
+  entidadId: string;
+  estadoPrevio: any;
+  estadoNuevo: any;
+  descripcion: string;
+  adminId: string;
+  creadoEn: string;
+  expiraEn: string;
+  revertidoEn?: string | null;
+}
+
+export interface AuditLogItem {
+  id: string;
+  actorId?: string;
+  accion: string;
+  entidad?: string;
+  entidadId?: string;
+  detalle?: any;
+  ip?: string;
+  creadoEn: string;
 }
 
 export interface MetricasAdmin {
@@ -84,4 +174,20 @@ export interface MetricasAdmin {
     especialidad: string;
     totalCitas: number;
   }[];
+}
+
+export interface AnalyticsData {
+  citasPorDia: { fecha: string; cantidad: number }[];
+  citasPorEstado: { estado: EstadoCita; cantidad: number }[];
+  especialidadesMasSolicitadas: { nombre: string; cantidad: number }[];
+  especialidadesMenosSolicitadas: { nombre: string; cantidad: number }[];
+  horariosFrecuentes: { hora: string; cantidad: number }[];
+  doctoresTop: { id: string; nombre: string; especialidad: string; totalCitas: number }[];
+  nuevosPacientesPorSemana: { semana: string; cantidad: number }[];
+  kpis: {
+    citasHoy: number;
+    doctoresActivos: number;
+    pacientesRegistrados: number;
+    gananciasMes?: number;
+  };
 }

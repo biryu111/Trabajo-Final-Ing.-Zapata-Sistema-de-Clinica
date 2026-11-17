@@ -2,6 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { AppointmentsService } from './appointments.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
+import { NotificationsService } from '../notifications/notifications.service';
 import {
   BadRequestException,
   ConflictException,
@@ -14,10 +15,17 @@ describe('AppointmentsService (Unit Tests)', () => {
   let service: AppointmentsService;
   let prisma: any;
   let redisService: any;
+  let notificationsService: any;
 
   const mockPrismaService = {
+    usuario: {
+      findUnique: jest.fn().mockResolvedValue({ id: 'paciente-123', rol: 'CLIENTE', nombre: 'Juan' }),
+    },
     doctor: {
       findUnique: jest.fn(),
+    },
+    bloqueoHorario: {
+      findFirst: jest.fn().mockResolvedValue(null),
     },
     cita: {
       findFirst: jest.fn(),
@@ -36,20 +44,29 @@ describe('AppointmentsService (Unit Tests)', () => {
     delByPattern: jest.fn(),
   };
 
+  const mockNotificationsService = {
+    create: jest.fn().mockResolvedValue({ id: 'notif-1' }),
+    notifyActivePatients: jest.fn().mockResolvedValue({ count: 1 }),
+  };
+
   beforeEach(async () => {
     jest.clearAllMocks();
+    mockPrismaService.usuario.findUnique.mockResolvedValue({ id: 'paciente-123', rol: 'CLIENTE', nombre: 'Juan' });
+    mockPrismaService.bloqueoHorario.findFirst.mockResolvedValue(null);
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         AppointmentsService,
         { provide: PrismaService, useValue: mockPrismaService },
         { provide: RedisService, useValue: mockRedisService },
+        { provide: NotificationsService, useValue: mockNotificationsService },
       ],
     }).compile();
 
     service = module.get<AppointmentsService>(AppointmentsService);
     prisma = module.get(PrismaService);
     redisService = module.get(RedisService);
+    notificationsService = module.get(NotificationsService);
   });
 
   it('should be defined', () => {

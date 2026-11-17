@@ -12,9 +12,24 @@ export class UpdateProfileDto {
   @IsString()
   telefono?: string;
 
+  @ApiPropertyOptional({ example: 'ContrasenaActual123!' })
+  @IsOptional()
+  @IsString()
+  currentPassword?: string;
+
   @ApiPropertyOptional({ example: 'NuevaPassword123!' })
   @IsOptional()
   @IsString()
   @MinLength(6)
   password?: string;
+
+  @ApiPropertyOptional({ example: 'avatar-3' })
+  @IsOptional()
+  @IsString()
+  avatarKey?: string;
+
+  @ApiPropertyOptional({ example: 'https://images.unsplash.com/...' })
+  @IsOptional()
+  @IsString()
+  avatarUrl?: string;
 }
