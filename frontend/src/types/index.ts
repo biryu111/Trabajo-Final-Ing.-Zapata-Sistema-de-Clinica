@@ -2,6 +2,8 @@ export type Rol = 'ADMIN' | 'DOCTOR' | 'CLIENTE';
 
 export type EstadoCita = 'PENDIENTE' | 'CONFIRMADA' | 'CANCELADA' | 'ATENDIDA';
 
+export type EstadoPago = 'PENDIENTE' | 'PAGADO' | 'GRATIS' | 'REEMBOLSADO';
+
 export type TipoNotificacion = 'CITA' | 'DOCTOR' | 'OFERTA' | 'SISTEMA';
 
 export type CategoriaSugerencia = 'PAGINA' | 'TRATO_MEDICO';
@@ -22,6 +24,8 @@ export interface User {
   lockedUntil?: string | null;
   failedAttempts?: number;
   lockStage?: number;
+  consultasGratis?: number;
+  esDemo?: boolean;
   creadoEn: string;
 }
 
@@ -29,6 +33,7 @@ export interface Especialidad {
   id: string;
   nombre: string;
   descripcion?: string;
+  precioConsulta?: string;
   _count?: {
     doctores: number;
   };
@@ -72,6 +77,9 @@ export interface Cita {
   estado: EstadoCita;
   comentarioDoctor?: string;
   comentarioEn?: string;
+  monto?: string | number;
+  estadoPago?: EstadoPago;
+  pago?: Pago;
   creadoEn: string;
   doctor: Doctor;
   paciente?: User;
@@ -190,4 +198,45 @@ export interface AnalyticsData {
     pacientesRegistrados: number;
     gananciasMes?: number;
   };
+}
+
+export interface Pago {
+  id: string;
+  citaId: string;
+  pacienteId: string;
+  monto: string | number;
+  metodo: string;
+  estado: EstadoPago;
+  creadoEn: string;
+  reembolsadoEn?: string | null;
+  cita?: Cita;
+}
+
+export interface MisPagosResponse {
+  citasPendientes: Cita[];
+  citasPagadas: Cita[];
+  citasGratis: Cita[];
+  citasReembolsadas: Cita[];
+  totalPendiente: string;
+  consultasGratis: number;
+}
+
+export interface Comprobante {
+  id: string;
+  citaId: string;
+  pacienteId: string;
+  monto: string | number;
+  metodo: string;
+  estado: EstadoPago;
+  creadoEn: string;
+  cita: Cita;
+}
+
+export interface GananciasData {
+  serie: { periodo: string; total: string }[];
+  totalPeriodo: string;
+  comparacionAnterior: number;
+  desglosePorEspecialidad: { nombre: string; total: string }[];
+  desglosePorDoctor: { nombre: string; total: string }[];
+  ticketPromedio: string;
 }

@@ -16,6 +16,8 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:seed": "ts-node prisma/seed.ts",
     "prisma:reset-dev": "ts-node prisma/reset-dev.ts",
+    "seed:demo": "ts-node prisma/seed.demo.ts",
+    "seed:demo:clean": "ts-node prisma/seed.demo.ts --clean",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage"

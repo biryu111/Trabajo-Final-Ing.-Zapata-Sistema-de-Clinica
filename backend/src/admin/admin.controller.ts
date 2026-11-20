@@ -71,6 +71,22 @@ export class AdminController {
     return this.adminService.getAnalytics(desde, hasta);
   }
 
+  @Get('admin/ganancias')
+  @ApiBearerAuth()
+  @UseGuards(AuthGuard, RolesGuard, RequireMfaGuard)
+  @Roles('ADMIN')
+  @ApiOperation({ summary: 'Obtener panel de ganancias ficticias (Demo) agrupadas por periodo' })
+  @ApiQuery({ name: 'agrupar', required: false, example: 'mes', enum: ['dia', 'semana', 'mes', 'anio'] })
+  @ApiQuery({ name: 'desde', required: false, example: '2026-01-01' })
+  @ApiQuery({ name: 'hasta', required: false, example: '2026-12-31' })
+  async getGanancias(
+    @Query('agrupar') agrupar?: string,
+    @Query('desde') desde?: string,
+    @Query('hasta') hasta?: string,
+  ) {
+    return this.adminService.getGanancias(agrupar || 'mes', desde, hasta);
+  }
+
   @Get('admin/usuarios')
   @ApiBearerAuth()
   @UseGuards(AuthGuard, RolesGuard, RequireMfaGuard)

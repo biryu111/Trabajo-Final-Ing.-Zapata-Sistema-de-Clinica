@@ -16,6 +16,7 @@ import { CambiosTemporalesModule } from './cambios-temporales/cambios-temporales
 import { SugerenciasModule } from './sugerencias/sugerencias.module';
 import { NoticiasModule } from './noticias/noticias.module';
 import { DoctorPortalModule } from './doctor/doctor.module';
+import { PagosModule } from './pagos/pagos.module';
 import { MaintenanceGuard } from './common/guards/maintenance.guard';
 
 @Module({
@@ -42,6 +43,7 @@ import { MaintenanceGuard } from './common/guards/maintenance.guard';
     SugerenciasModule,
     NoticiasModule,
     DoctorPortalModule,
+    PagosModule,
   ],
   controllers: [AppController],
   providers: [

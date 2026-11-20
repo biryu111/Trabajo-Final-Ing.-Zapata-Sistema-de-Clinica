@@ -147,6 +147,7 @@ describe('AppointmentsService (Unit Tests)', () => {
         id: 'doc-1',
         nombre: 'Dr. House',
         activo: true,
+        especialidad: { precioConsulta: 80 },
       });
 
       const nuevaCitaMock = {
@@ -157,13 +158,19 @@ describe('AppointmentsService (Unit Tests)', () => {
         horaInicio: '10:00',
         horaFin: '10:30',
         estado: EstadoCita.CONFIRMADA,
+        monto: 0,
+        estadoPago: 'GRATIS',
       };
 
       prisma.$transaction.mockImplementation(async (callback: any) => {
         const tx = {
+          usuario: {
+            updateMany: jest.fn().mockResolvedValue({ count: 1 }),
+          },
           cita: {
             findFirst: jest.fn().mockResolvedValue(null), // Sin solapamiento
             create: jest.fn().mockResolvedValue(nuevaCitaMock),
+            update: jest.fn().mockResolvedValue(nuevaCitaMock),
           },
         };
         return callback(tx);

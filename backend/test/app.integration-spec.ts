@@ -77,6 +77,18 @@ describe('Backend Integration Tests (Supertest API)', () => {
         }
         return null;
       }),
+      updateMany: jest.fn(async ({ where, data }: any) => {
+        let count = 0;
+        memoryStore.usuarios.forEach((u) => {
+          if (where.id && u.id !== where.id) return;
+          if (where.consultasGratis?.gt !== undefined && !(u.consultasGratis > where.consultasGratis.gt)) return;
+          if (data.consultasGratis?.decrement) {
+            u.consultasGratis = Math.max(0, (u.consultasGratis || 3) - data.consultasGratis.decrement);
+          }
+          count++;
+        });
+        return { count };
+      }),
       findMany: jest.fn(async () => memoryStore.usuarios),
       count: jest.fn(async () => memoryStore.usuarios.length),
     },
@@ -114,7 +126,14 @@ describe('Backend Integration Tests (Supertest API)', () => {
     doctor: {
       findUnique: jest.fn(async ({ where }: any) => {
         const doc = memoryStore.doctores.find((d) => d.id === where.id);
-        return doc || null;
+        if (doc) {
+          const esp = memoryStore.especialidades.find((e) => e.id === doc.especialidadId);
+          return {
+            ...doc,
+            especialidad: esp || { id: 'esp-1', nombre: 'Medicina General', precioConsulta: 60 },
+          };
+        }
+        return null;
       }),
       findMany: jest.fn(async () => memoryStore.doctores),
     },
@@ -208,6 +227,12 @@ describe('Backend Integration Tests (Supertest API)', () => {
     noticia: {
       findMany: jest.fn().mockResolvedValue([]),
       findUnique: jest.fn().mockResolvedValue(null),
+    },
+    pago: {
+      create: jest.fn(async ({ data }: any) => ({ id: 'pago-1', ...data })),
+      findUnique: jest.fn().mockResolvedValue(null),
+      findMany: jest.fn().mockResolvedValue([]),
+      updateMany: jest.fn().mockResolvedValue({ count: 1 }),
     },
     $transaction: jest.fn(async (cbOrList: any) => {
       if (Array.isArray(cbOrList)) {

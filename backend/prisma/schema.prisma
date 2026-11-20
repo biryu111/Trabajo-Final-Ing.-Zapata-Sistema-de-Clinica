@@ -20,6 +20,13 @@ enum EstadoCita {
   ATENDIDA
 }
 
+enum EstadoPago {
+  PENDIENTE
+  PAGADO
+  GRATIS
+  REEMBOLSADO
+}
+
 enum TipoNotificacion {
   CITA
   DOCTOR
@@ -67,12 +74,17 @@ model Usuario {
   avatarKey           String?
   avatarUrl           String?
 
+  // Pagos Fase 3 (Extra/11)
+  consultasGratis     Int            @default(3)
+  esDemo              Boolean        @default(false)
+
   // Relaciones
   citas               Cita[]         @relation("PacienteCitas")
   doctorPerfil        Doctor?        @relation("UsuarioDoctor")
   recoveryCodes       RecoveryCode[]
   notificaciones      Notificacion[]
   sugerencias         Sugerencia[]
+  pagos               Pago[]
 }
 
 model RecoveryCode {
@@ -103,10 +115,11 @@ model AuditLog {
 }
 
 model Especialidad {
-  id          String   @id @default(uuid())
-  nombre      String   @unique
-  descripcion String?
-  creadoEn    DateTime @default(now())
+  id              String   @id @default(uuid())
+  nombre          String   @unique
+  descripcion     String?
+  precioConsulta  Decimal  @db.Decimal(10,2) @default(60)
+  creadoEn        DateTime @default(now())
 
   doctores    Doctor[]
 }
@@ -152,6 +165,11 @@ model Cita {
   // Comentarios Doctor Fase 2 (Extra/10)
   comentarioDoctor String?
   comentarioEn     DateTime?
+
+  // Pagos Fase 3 (Extra/11)
+  monto            Decimal    @db.Decimal(10,2) @default(0)
+  estadoPago       EstadoPago @default(PENDIENTE)
+  pago             Pago?
 
   paciente         Usuario    @relation("PacienteCitas", fields: [pacienteId], references: [id], onDelete: Cascade)
   doctor           Doctor     @relation(fields: [doctorId], references: [id], onDelete: Cascade)
@@ -239,4 +257,20 @@ model BloqueoHorario {
   doctor   Doctor   @relation(fields: [doctorId], references: [id], onDelete: Cascade)
 
   @@unique([doctorId, fecha])
+}
+
+model Pago {
+  id            String     @id @default(uuid())
+  citaId        String     @unique
+  pacienteId    String
+  monto         Decimal    @db.Decimal(10,2)
+  metodo        String     @default("DEMO")
+  estado        EstadoPago @default(PAGADO)
+  creadoEn      DateTime   @default(now())
+  reembolsadoEn DateTime?
+
+  cita          Cita       @relation(fields: [citaId], references: [id], onDelete: Cascade)
+  paciente      Usuario    @relation(fields: [pacienteId], references: [id], onDelete: Cascade)
+
+  @@index([creadoEn])
 }

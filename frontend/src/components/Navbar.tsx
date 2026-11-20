@@ -14,6 +14,8 @@ import {
   Clock,
   MessageSquarePlus,
   TrendingUp,
+  CreditCard,
+  DollarSign,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { NotificationBell } from './NotificationBell';
@@ -86,6 +88,13 @@ export const Navbar: React.FC = () => {
                   <MessageSquarePlus className="w-4 h-4 text-amber-500" />
                   Sugerencias
                 </Link>
+                <Link
+                  to="/cliente/pagos"
+                  className="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors py-2 px-1 flex items-center gap-1.5"
+                >
+                  <CreditCard className="w-4 h-4 text-emerald-500" />
+                  Mis Pagos
+                </Link>
               </>
             )}
 
@@ -131,6 +140,13 @@ export const Navbar: React.FC = () => {
                   className="p-2 text-slate-600 hover:text-primary-600 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                 >
                   <TrendingUp className="w-4 h-4" />
+                </Link>
+                <Link
+                  to="/admin/ganancias"
+                  title="Panel de Ganancias"
+                  className="p-2 text-slate-600 hover:text-emerald-600 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                >
+                  <DollarSign className="w-4 h-4" />
                 </Link>
               </div>
             )}
@@ -246,6 +262,13 @@ export const Navbar: React.FC = () => {
                   Buzón de Sugerencias
                 </Link>
                 <Link
+                  to="/cliente/pagos"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block py-2.5 text-base font-semibold text-slate-700 dark:text-slate-300"
+                >
+                  Mis Pagos y Ofertas
+                </Link>
+                <Link
                   to="/cliente/notificaciones"
                   onClick={() => setMobileMenuOpen(false)}
                   className="block py-2.5 text-base font-semibold text-slate-700 dark:text-slate-300"
@@ -310,6 +333,13 @@ export const Navbar: React.FC = () => {
                   className="block py-2.5 text-base font-semibold text-slate-700 dark:text-slate-300"
                 >
                   Analíticas
+                </Link>
+                <Link
+                  to="/admin/ganancias"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block py-2.5 text-base font-semibold text-slate-700 dark:text-slate-300"
+                >
+                  Ganancias y Finanzas
                 </Link>
                 <Link
                   to="/admin/usuarios"

@@ -22,6 +22,8 @@ import { DoctorDetailPage } from './pages/client/DoctorDetailPage';
 import { TwoFactorSetupPage } from './pages/client/TwoFactorSetupPage';
 import { NotificacionesPage } from './pages/client/NotificacionesPage';
 import { SugerenciasPage } from './pages/client/SugerenciasPage';
+import { PagosPage } from './pages/client/PagosPage';
+import { ComprobantePage } from './pages/client/ComprobantePage';
 
 // Páginas Doctor
 import { DoctorAgendaPage } from './pages/doctor/DoctorAgendaPage';
@@ -40,6 +42,7 @@ import { AdminSugerenciasPage } from './pages/admin/AdminSugerenciasPage';
 import { AdminCambiosTemporalesPage } from './pages/admin/AdminCambiosTemporalesPage';
 import { AdminAuditoriaPage } from './pages/admin/AdminAuditoriaPage';
 import { AdminAjustesPage } from './pages/admin/AdminAjustesPage';
+import { AdminGananciasPage } from './pages/admin/AdminGananciasPage';
 
 const AnimatedRoutes: React.FC = () => {
   const location = useLocation();
@@ -99,6 +102,22 @@ const AnimatedRoutes: React.FC = () => {
             element={
               <ProtectedRoute requiredRole="CLIENTE">
                 <SugerenciasPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/cliente/pagos"
+            element={
+              <ProtectedRoute requiredRole="CLIENTE">
+                <PagosPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/cliente/pagos/:id/comprobante"
+            element={
+              <ProtectedRoute requiredRole="CLIENTE">
+                <ComprobantePage />
               </ProtectedRoute>
             }
           />
@@ -231,6 +250,14 @@ const AnimatedRoutes: React.FC = () => {
             element={
               <ProtectedRoute requiredRole="ADMIN">
                 <AdminAjustesPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/ganancias"
+            element={
+              <ProtectedRoute requiredRole="ADMIN">
+                <AdminGananciasPage />
               </ProtectedRoute>
             }
           />

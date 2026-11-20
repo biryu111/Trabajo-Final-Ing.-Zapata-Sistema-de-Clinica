@@ -79,14 +79,21 @@ export const ClientDashboard: React.FC = () => {
 
     setBooking(true);
     try {
-      await appointmentsApi.createCita({
+      const cita = await appointmentsApi.createCita({
         doctorId: selectedDoctor.id,
         fecha: selectedFecha,
         horaInicio: selectedSlot.horaInicio,
         horaFin: selectedSlot.horaFin,
       });
 
-      showToast('¡Cita agendada exitosamente!', 'success');
+      if (cita.estadoPago === 'GRATIS') {
+        showToast(
+          `¡Cita agendada exitosamente! Usaste 1 de tus consultas gratis.`,
+          'success'
+        );
+      } else {
+        showToast('¡Cita agendada exitosamente!', 'success');
+      }
       setSelectedDoctor(null);
       navigate('/cliente/citas');
     } catch (err: any) {

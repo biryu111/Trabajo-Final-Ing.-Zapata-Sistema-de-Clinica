@@ -707,4 +707,96 @@ export class AdminService {
 
     return estadoNuevo;
   }
+
+  async getGanancias(agrupar: string, desde?: string, hasta?: string) {
+    const cacheKey = `admin:ganancias:${agrupar}:${desde || 'all'}:${hasta || 'all'}`;
+    const cached = await this.redisService.get(cacheKey);
+    if (cached) return JSON.parse(cached);
+
+    const truncMap: Record<string, string> = {
+      dia: 'day',
+      semana: 'week',
+      mes: 'month',
+      anio: 'year',
+    };
+    const trunc = truncMap[agrupar] || 'month';
+
+    const whereConditions: string[] = [`p."estado" = 'PAGADO'`];
+    if (desde) whereConditions.push(`p."creadoEn" >= '${desde}T00:00:00.000Z'::timestamp`);
+    if (hasta) whereConditions.push(`p."creadoEn" <= '${hasta}T23:59:59.999Z'::timestamp`);
+    const whereClause = whereConditions.join(' AND ');
+
+    // Serie temporal agrupada
+    const serie: any[] = await this.prisma.$queryRawUnsafe(`
+      SELECT
+        date_trunc('${trunc}', p."creadoEn" AT TIME ZONE 'America/Lima')::text AS periodo,
+        SUM(p."monto")::text AS total
+      FROM "Pago" p
+      WHERE ${whereClause}
+      GROUP BY periodo
+      ORDER BY periodo ASC
+    `);
+
+    // Total del periodo
+    const totalRes: any[] = await this.prisma.$queryRawUnsafe(`
+      SELECT COALESCE(SUM(p."monto"), 0)::text AS total
+      FROM "Pago" p
+      WHERE ${whereClause}
+    `);
+    const totalPeriodo = totalRes[0]?.total || '0';
+
+    // Comparación con periodo anterior (% variación)
+    let comparacionAnterior = 0;
+    if (serie.length > 1) {
+      const ultimo = parseFloat(serie[serie.length - 1].total) || 0;
+      const penultimo = parseFloat(serie[serie.length - 2].total) || 0;
+      if (penultimo > 0) {
+        comparacionAnterior = Math.round(((ultimo - penultimo) / penultimo) * 100);
+      }
+    }
+
+    // Desglose por especialidad
+    const desglosePorEspecialidad: any[] = await this.prisma.$queryRawUnsafe(`
+      SELECT e."nombre", SUM(p."monto")::text AS total
+      FROM "Pago" p
+      JOIN "Cita" c ON c."id" = p."citaId"
+      JOIN "Doctor" d ON d."id" = c."doctorId"
+      JOIN "Especialidad" e ON e."id" = d."especialidadId"
+      WHERE ${whereClause}
+      GROUP BY e."nombre"
+      ORDER BY SUM(p."monto") DESC
+    `);
+
+    // Desglose por doctor
+    const desglosePorDoctor: any[] = await this.prisma.$queryRawUnsafe(`
+      SELECT d."nombre", SUM(p."monto")::text AS total
+      FROM "Pago" p
+      JOIN "Cita" c ON c."id" = p."citaId"
+      JOIN "Doctor" d ON d."id" = c."doctorId"
+      WHERE ${whereClause}
+      GROUP BY d."nombre"
+      ORDER BY SUM(p."monto") DESC
+      LIMIT 10
+    `);
+
+    // Ticket promedio
+    const ticketRes: any[] = await this.prisma.$queryRawUnsafe(`
+      SELECT COALESCE(AVG(p."monto"), 0)::text AS promedio
+      FROM "Pago" p
+      WHERE ${whereClause}
+    `);
+    const ticketPromedio = ticketRes[0]?.promedio || '0';
+
+    const result = {
+      serie,
+      totalPeriodo,
+      comparacionAnterior,
+      desglosePorEspecialidad,
+      desglosePorDoctor,
+      ticketPromedio,
+    };
+
+    await this.redisService.set(cacheKey, JSON.stringify(result), 300);
+    return result;
+  }
 }

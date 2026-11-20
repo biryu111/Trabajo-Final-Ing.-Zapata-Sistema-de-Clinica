@@ -16,6 +16,10 @@ import {
   CambioTemporal,
   AuditLogItem,
   Rol,
+  Pago,
+  MisPagosResponse,
+  Comprobante,
+  GananciasData,
 } from '../types';
 
 const rawApiUrl = (import.meta as any).env?.VITE_API_URL || '/api';
@@ -256,4 +260,13 @@ export const adminApi = {
   getMantenimiento: () => api.get<{ activo: boolean; mensaje?: string }>('/admin/ajustes/mantenimiento').then((res) => res.data),
   setMantenimiento: (data: { activo: boolean; mensaje?: string }) =>
     api.put<{ activo: boolean; mensaje?: string }>('/admin/ajustes/mantenimiento', data).then((res) => res.data),
+  getGanancias: (params?: { agrupar?: string; desde?: string; hasta?: string }) =>
+    api.get<GananciasData>('/admin/ganancias', { params }).then((res) => res.data),
+};
+
+// Pasarela de Pagos DEMO
+export const pagosApi = {
+  pagar: (citaId: string) => api.post<Pago>('/pagos', { citaId }).then((res) => res.data),
+  getMisPagos: () => api.get<MisPagosResponse>('/pagos/mios').then((res) => res.data),
+  getComprobante: (id: string) => api.get<Comprobante>(`/pagos/${id}/comprobante`).then((res) => res.data),
 };

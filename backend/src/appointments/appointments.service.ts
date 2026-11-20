@@ -42,7 +42,7 @@ export class AppointmentsService {
 
     const doctor = await this.prisma.doctor.findUnique({
       where: { id: dto.doctorId },
-      include: { horarios: true },
+      include: { horarios: true, especialidad: true },
     });
 
     if (!doctor || !doctor.activo) {
@@ -98,6 +98,34 @@ export class AppointmentsService {
         },
       });
 
+      // Lógica de precios y consultas gratis (Fase 3)
+      const precioConsulta = doctor!.especialidad?.precioConsulta ?? 60;
+      let monto = precioConsulta;
+      let estadoPago: 'PENDIENTE' | 'GRATIS' = 'PENDIENTE';
+      let consultaGratisUsada = false;
+
+      // Intentar usar consulta gratis (descuento atómico)
+      const descuento = await tx.usuario.updateMany({
+        where: { id: pacienteId, consultasGratis: { gt: 0 } },
+        data: { consultasGratis: { decrement: 1 } },
+      });
+
+      if (descuento.count > 0) {
+        monto = 0;
+        estadoPago = 'GRATIS';
+        consultaGratisUsada = true;
+      }
+
+      // Actualizar la cita con monto y estado de pago
+      const citaConPago = await tx.cita.update({
+        where: { id: nuevaCita.id },
+        data: { monto, estadoPago },
+        include: {
+          doctor: { include: { especialidad: true } },
+          paciente: { select: { id: true, nombre: true, email: true, telefono: true, consultasGratis: true } },
+        },
+      });
+
       await this.redisService.del(`disponibilidad:doctor:${dto.doctorId}:${dto.fecha}`);
 
       // Notificaciones de Cita Creada
@@ -119,7 +147,7 @@ export class AppointmentsService {
         enlace: '/cliente/citas',
       });
 
-      return nuevaCita;
+      return citaConPago;
     });
   }
 
@@ -169,6 +197,27 @@ export class AppointmentsService {
       data: { estado: EstadoCita.CANCELADA },
       include: { doctor: true },
     });
+
+    // Lógica de reembolso/devolución de consulta gratis (Fase 3)
+    if (cita.estadoPago === 'GRATIS') {
+      // Devolver la consulta gratis
+      await this.prisma.usuario.update({
+        where: { id: pacienteId },
+        data: { consultasGratis: { increment: 1 } },
+      });
+    } else if (cita.estadoPago === 'PAGADO') {
+      // Reembolso ficticio
+      await this.prisma.cita.update({
+        where: { id: citaId },
+        data: { estadoPago: 'REEMBOLSADO' },
+      });
+      await this.prisma.pago.updateMany({
+        where: { citaId },
+        data: { estado: 'REEMBOLSADO', reembolsadoEn: new Date() },
+      });
+      // Invalidar cachés de ganancias
+      await this.redisService.delByPattern('admin:ganancias:*');
+    }
 
     const fechaStr = cita.fecha.toISOString().split('T')[0];
     await this.redisService.del(`disponibilidad:doctor:${cita.doctorId}:${fechaStr}`);
