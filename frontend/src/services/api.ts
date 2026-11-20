@@ -20,6 +20,8 @@ import {
   MisPagosResponse,
   Comprobante,
   GananciasData,
+  EventoSalud,
+  PublicoResumen,
 } from '../types';
 
 const rawApiUrl = (import.meta as any).env?.VITE_API_URL || '/api';
@@ -269,4 +271,11 @@ export const pagosApi = {
   pagar: (citaId: string) => api.post<Pago>('/pagos', { citaId }).then((res) => res.data),
   getMisPagos: () => api.get<MisPagosResponse>('/pagos/mios').then((res) => res.data),
   getComprobante: (id: string) => api.get<Comprobante>(`/pagos/${id}/comprobante`).then((res) => res.data),
+};
+
+// Endpoints Públicos de Información y Salud
+export const publicApi = {
+  getResumen: () => api.get<PublicoResumen>('/publico/resumen').then((res) => res.data),
+  getEventosSalud: () => api.get<EventoSalud[]>('/eventos-salud').then((res) => res.data),
+  getNoticiasActivas: () => api.get<any[]>('/noticias/activas').then((res) => res.data),
 };

@@ -281,6 +281,9 @@ export const LoginPage: React.FC = () => {
                   <p className="text-xs text-slate-500">
                     Ingresa a tu cuenta para agendar y gestionar tus citas
                   </p>
+                  <div className="p-2.5 bg-amber-50 border border-amber-200 rounded-xl text-[11px] text-amber-900 leading-snug">
+                    ⚠️ <strong>Proyecto universitario UNSCH:</strong> Sitio de demostración académica. No uses contraseñas ni datos sensibles reales.
+                  </div>
                 </div>
 
                 {/* Banner de Bloqueo Escalonado 423 */}

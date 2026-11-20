@@ -1,13 +1,13 @@
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient, TipoNoticia } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
 import * as crypto from 'crypto';
 
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log('--- Iniciando Seeding Idempotente Seguro ---');
+  console.log('--- Iniciando Seeding Idempotente Seguro (Fase 4) ---');
 
-  // 1. Especialidades Médicas (Upsert idempotente con precios ficticios Fase 3)
+  // 1. 15 Especialidades Médicas (Upsert idempotente con precios ficticios)
   const especialidadesData = [
     { nombre: 'Medicina General', descripcion: 'Diagnóstico general y chequeos preventivos primarios.', precioConsulta: 50 },
     { nombre: 'Pediatría', descripcion: 'Cuidado integral de la salud de niños y adolescentes.', precioConsulta: 70 },
@@ -36,105 +36,369 @@ async function main() {
     });
     especialidadesMap[record.nombre] = record.id;
   }
-  console.log('✓ Especialidades médicas verificadas.');
+  console.log('✓ 15 Especialidades médicas verificadas.');
 
-  // 2. Doctores y Horarios Base (Idempotente: findFirst + create)
-  const doctoresBase = [
+  // 2. ~28 Doctores Ficticios (Los 4 existentes + 24 nuevos)
+  const doctoresList = [
+    // 4 originales
     {
       nombre: 'Dr. Roberto Mendoza',
-      biografia: 'Cardiólogo senior con más de 12 años de experiencia en medicina preventiva y cuidados coronarios.',
-      especialidadId: especialidadesMap['Cardiología'],
-      horarios: [
-        { diaSemana: 1, horaInicio: '08:00', horaFin: '13:00' },
-        { diaSemana: 3, horaInicio: '08:00', horaFin: '13:00' },
-        { diaSemana: 5, horaInicio: '08:00', horaFin: '13:00' },
-      ],
+      biografia: 'Cardiólogo senior con 15 años de experiencia. Médico ayacuchano enfocado en prevención cardiovascular.',
+      especialidad: 'Cardiología',
     },
     {
       nombre: 'Dra. Sofía Valdivia',
-      biografia: 'Especialista en pediatría y desarrollo infantil temprano con vocación y calidez.',
-      especialidadId: especialidadesMap['Pediatría'],
-      horarios: [
-        { diaSemana: 2, horaInicio: '09:00', horaFin: '14:00' },
-        { diaSemana: 4, horaInicio: '09:00', horaFin: '14:00' },
-      ],
+      biografia: 'Pediatra certificada en atención integral de la infancia con 10 años de trayectoria.',
+      especialidad: 'Pediatría',
     },
     {
       nombre: 'Dr. Alejandro Silva',
-      biografia: 'Dermatólogo certificado, experto en tratamientos preventivos y diagnóstico clínico de la piel.',
-      especialidadId: especialidadesMap['Dermatología'],
-      horarios: [
-        { diaSemana: 1, horaInicio: '14:00', horaFin: '18:00' },
-        { diaSemana: 3, horaInicio: '14:00', horaFin: '18:00' },
-      ],
+      biografia: 'Dermatólogo clínico con maestría en fotodermatología y prevención de lesiones cutáneas.',
+      especialidad: 'Dermatología',
     },
     {
       nombre: 'Dra. Elena Ramos',
-      biografia: 'Médico cirujano general enfocada en atención primaria y acompañamiento integral de las familias.',
-      especialidadId: especialidadesMap['Medicina General'],
-      horarios: [
-        { diaSemana: 1, horaInicio: '08:00', horaFin: '16:00' },
-        { diaSemana: 2, horaInicio: '08:00', horaFin: '16:00' },
-        { diaSemana: 3, horaInicio: '08:00', horaFin: '16:00' },
-        { diaSemana: 4, horaInicio: '08:00', horaFin: '16:00' },
-        { diaSemana: 5, horaInicio: '08:00', horaFin: '16:00' },
-      ],
+      biografia: 'Médico cirujano general enfocada en atención primaria y medicina familiar integral.',
+      especialidad: 'Medicina General',
+    },
+    // Nuevos especialistas ficticios
+    {
+      nombre: 'Dr. Carlos Huamán Tineo',
+      biografia: 'Médico general con 8 años atendiendo en consultorios de Huamanga. Atención bilingüe en español y quechua.',
+      especialidad: 'Medicina General',
+    },
+    {
+      nombre: 'Dra. Patricia Bendezú Vega',
+      biografia: 'Especialista en medicina preventiva comunitaria y chequeos integrales para adultos mayores.',
+      especialidad: 'Medicina General',
+    },
+    {
+      nombre: 'Dr. Mateo Sulca Quispe',
+      biografia: 'Pediatra neonatólogo con amplia experiencia en control del crecimiento y desarrollo del niño.',
+      especialidad: 'Pediatría',
+    },
+    {
+      nombre: 'Dra. Lucía Alanya Prado',
+      biografia: 'Odontóloga especialista en rehabilitación oral y estética dental mínimamente invasiva.',
+      especialidad: 'Odontología',
+    },
+    {
+      nombre: 'Dr. Javier Cárdenas Soto',
+      biografia: 'Cirujano dentista enfocado en endodoncia, ortodoncia preventiva y profilaxis dental.',
+      especialidad: 'Odontología',
+    },
+    {
+      nombre: 'Lic. Claudia Paucar Yaranga',
+      biografia: 'Nutricionista clínica enfocada en terapia nutricional para diabetes, sobrepeso y salud deportiva.',
+      especialidad: 'Nutrición',
+    },
+    {
+      nombre: 'Lic. Diego Berrocal Díaz',
+      biografia: 'Nutricionista materno-infantil y docente con énfasis en alimentación andina saludable.',
+      especialidad: 'Nutrición',
+    },
+    {
+      nombre: 'Psic. Gabriela Palomino Gamboa',
+      biografia: 'Psicóloga clínica y terapeuta cognitivo-conductual con 9 años de experiencia en manejo del estrés.',
+      especialidad: 'Psicología',
+    },
+    {
+      nombre: 'Psic. Fernando Añaños Ayala',
+      biografia: 'Especialista en psicología de la salud y acompañamiento emocional familiar en Huamanga.',
+      especialidad: 'Psicología',
+    },
+    {
+      nombre: 'Dra. Vanessa Carrillo Curo',
+      biografia: 'Dermatóloga con enfoque en dermatología pediátrica y tratamiento integral de acné.',
+      especialidad: 'Dermatología',
+    },
+    {
+      nombre: 'Dr. Ricardo Romaní Galindo',
+      biografia: 'Gastroenterólogo clínico con entrenamiento en endoscopía diagnóstica y patologías gástricas.',
+      especialidad: 'Gastroenterología',
+    },
+    {
+      nombre: 'Dra. Mónica Tenorio Ludeña',
+      biografia: 'Especialista en aparato digestivo, síndrome de intestino irritable y salud hepática.',
+      especialidad: 'Gastroenterología',
+    },
+    {
+      nombre: 'Dr. Víctor Hinojosa Luján',
+      biografia: 'Neurólogo con 14 años de experiencia en evaluación de cefaleas crónicas, epilepsia y trastornos motores.',
+      especialidad: 'Neurología',
+    },
+    {
+      nombre: 'Dra. Andrea Mallqui Pillaca',
+      biografia: 'Oftalmóloga certificada en descarte temprano de glaucoma, catarata y salud ocular integral.',
+      especialidad: 'Oftalmología',
+    },
+    {
+      nombre: 'Dr. Jorge Navarro Pariona',
+      biografia: 'Cirujano oftalmólogo con experiencia en cirugía refractiva y corrección visual.',
+      especialidad: 'Oftalmología',
+    },
+    {
+      nombre: 'Dra. Carmen Ccencho Yupanqui',
+      biografia: 'Ginecóloga obstetra con 12 años acompañando a madres en control prenatal y salud ginecológica.',
+      especialidad: 'Ginecología y Obstetricia',
+    },
+    {
+      nombre: 'Dr. Hugo Delgado Condeña',
+      biografia: 'Médico ginecólogo enfocado en prevención del cáncer de cuello uterino y salud reproductiva.',
+      especialidad: 'Ginecología y Obstetricia',
+    },
+    {
+      nombre: 'Dr. Luis Enciso Guillén',
+      biografia: 'Otorrinolaringólogo especializado en patologías de oído, fosas nasales y cuerdas vocales.',
+      especialidad: 'Otorrinolaringología',
+    },
+    {
+      nombre: 'Dr. Manuel Obregón Tinoco',
+      biografia: 'Urólogo con amplia trayectoria en salud prostática, litiasis renal y urología preventiva.',
+      especialidad: 'Urología',
+    },
+    {
+      nombre: 'Dr. Daniel Medina Flores',
+      biografia: 'Traumatólogo y ortopedista con 11 años tratando lesiones articulares, fracturas y patologías de columna.',
+      especialidad: 'Traumatología',
+    },
+    {
+      nombre: 'Dra. Rosa Ayala Morales',
+      biografia: 'Médico traumatóloga enfocada en medicina física, rehabilitación articular y artrosis.',
+      especialidad: 'Traumatología',
+    },
+    {
+      nombre: 'Dra. Silvia Tinoco Rivas',
+      biografia: 'Endocrinóloga clínica experta en control intensivo de diabetes mellitus y trastornos de tiroides.',
+      especialidad: 'Endocrinología',
+    },
+    {
+      nombre: 'Dr. César Calderón Marcatoma',
+      biografia: 'Cardiólogo clínico con enfoque en hipertensión arterial, ecocardiografía y prevención de infartos.',
+      especialidad: 'Cardiología',
+    },
+    {
+      nombre: 'Dra. Beatriz Yaranga Ore',
+      biografia: 'Endocrinóloga especializada en metabolismo óseo, síndrome metabólico y nutrición endocrina.',
+      especialidad: 'Endocrinología',
     },
   ];
 
-  for (const doc of doctoresBase) {
-    if (!doc.especialidadId) continue;
+  for (const doc of doctoresList) {
+    const especialidadId = especialidadesMap[doc.especialidad];
+    if (!especialidadId) continue;
+
     let doctorRecord = await prisma.doctor.findFirst({
       where: { nombre: doc.nombre },
     });
 
     if (!doctorRecord) {
-      doctorRecord = await prisma.doctor.create({
+      await prisma.doctor.create({
         data: {
           nombre: doc.nombre,
           biografia: doc.biografia,
-          especialidadId: doc.especialidadId,
+          especialidadId,
           activo: true,
           horarios: {
-            create: doc.horarios,
+            create: [
+              { diaSemana: 1, horaInicio: '08:30', horaFin: '13:00' },
+              { diaSemana: 2, horaInicio: '08:30', horaFin: '13:00' },
+              { diaSemana: 3, horaInicio: '14:00', horaFin: '18:00' },
+              { diaSemana: 4, horaInicio: '14:00', horaFin: '18:00' },
+              { diaSemana: 5, horaInicio: '09:00', horaFin: '14:00' },
+            ],
           },
         },
       });
-      console.log(`+ Doctor registrado: ${doctorRecord.nombre}`);
     }
   }
+  console.log(`✓ ${doctoresList.length} Doctores ficticios verificados.`);
 
-  // 3. Usuarios de demostración en entorno de desarrollo local (nunca en producción)
-  const isProduction = process.env.NODE_ENV === 'production';
-  const shouldSeedDemoUsers = process.env.SEED_DEMO_USERS === 'true';
+  // 3. 7 Noticias Iniciales del Carrusel (Extra/12 Sección 3)
+  const noticiasCarrusel = [
+    {
+      titulo: 'Regístrate y recibe 3 consultas gratis',
+      subtitulo: 'Promoción ficticia de bienvenida para pacientes nuevos',
+      imagenUrl: '/images/news/promo-bienvenida.webp',
+      tipo: TipoNoticia.PROMO,
+      ctaTexto: 'Crear cuenta',
+      ctaEnlace: '/registro',
+      orden: 1,
+    },
+    {
+      titulo: 'Chequeo preventivo integral con 30 % de descuento',
+      subtitulo: 'Descuento ficticio válido este mes en Medicina General',
+      imagenUrl: '/images/news/chequeo-preventivo.webp',
+      tipo: TipoNoticia.OFERTA,
+      ctaTexto: 'Ver doctores',
+      ctaEnlace: '/cliente/dashboard',
+      orden: 2,
+    },
+    {
+      titulo: 'Conoce a nuestro equipo de más de 20 especialistas',
+      subtitulo: 'Doctores ficticios de 15 especialidades para tu bienestar',
+      imagenUrl: '/images/news/equipo-medico.webp',
+      tipo: TipoNoticia.DOCTORES,
+      ctaTexto: 'Ver equipo',
+      ctaEnlace: '/cliente/dashboard',
+      orden: 3,
+    },
+    {
+      titulo: 'Reserva tu cita en segundos, a cualquier hora',
+      subtitulo: 'Disponibilidad en tiempo real desde tu celular o computadora',
+      imagenUrl: '/images/news/reserva-online.webp',
+      tipo: TipoNoticia.INFO,
+      ctaTexto: 'Cómo funciona',
+      ctaEnlace: '/#como-funciona',
+      orden: 4,
+    },
+    {
+      titulo: 'Noviembre: mes de la prevención de la diabetes',
+      subtitulo: 'Día Mundial de la Diabetes: 14 de noviembre',
+      imagenUrl: '/images/news/prevencion-diabetes.webp',
+      tipo: TipoNoticia.CAMPANA,
+      ctaTexto: 'Calendario de salud',
+      ctaEnlace: '/calendario-salud',
+      orden: 5,
+    },
+    {
+      titulo: 'Muy pronto: Asistente de IA 🔒',
+      subtitulo: 'Pronto podrás resolver dudas de salud con nuestro asistente virtual',
+      imagenUrl: '/images/news/asistente-ia.webp',
+      tipo: TipoNoticia.NOVEDAD,
+      ctaTexto: 'Ver más',
+      ctaEnlace: '/asistente-ia',
+      orden: 6,
+    },
+    {
+      titulo: 'Visítanos en el corazón de Huamanga',
+      subtitulo: 'Dirección referencial ficticia, Jr. Ayacucho 123, Ayacucho',
+      imagenUrl: '/images/news/sede-huamanga.webp',
+      tipo: TipoNoticia.INFO,
+      ctaTexto: 'Cómo llegar',
+      ctaEnlace: '/ubicacion',
+      orden: 7,
+    },
+  ];
 
-  if (!isProduction && shouldSeedDemoUsers) {
-    const demoEmail = 'paciente.demo@clinica.local';
-    const existingDemo = await prisma.usuario.findUnique({
-      where: { email: demoEmail },
+  for (const n of noticiasCarrusel) {
+    const existe = await prisma.noticia.findFirst({
+      where: { titulo: n.titulo },
     });
-
-    if (!existingDemo) {
-      const generatedPassword = `Demo-${crypto.randomBytes(4).toString('hex')}!`;
-      const passwordHash = await bcrypt.hash(generatedPassword, 10);
-
-      await prisma.usuario.create({
+    if (!existe) {
+      await prisma.noticia.create({
         data: {
-          nombre: 'Paciente Demo Local',
-          email: demoEmail,
-          passwordHash,
-          rol: 'CLIENTE',
-          activo: true,
+          titulo: n.titulo,
+          subtitulo: n.subtitulo,
+          imagenUrl: n.imagenUrl,
+          tipo: n.tipo,
+          ctaTexto: n.ctaTexto,
+          ctaEnlace: n.ctaEnlace,
+          orden: n.orden,
+          activa: true,
         },
       });
-
-      console.log('\n[AVISO DE DESARROLLO LOCAL]');
-      console.log(`Usuario demo creado: ${demoEmail}`);
-      console.log(`Contraseña generada (guardar ahora): ${generatedPassword}\n`);
     }
   }
+  console.log('✓ 7 Noticias del carrusel inicial verificadas.');
 
-  console.log('--- Seeding seguro completado exitosamente (0 datos eliminados) ---');
+  // 4. Calendario de Eventos de Salud (Extra/12 Sección 4)
+  const eventosSaludData = [
+    {
+      titulo: 'Día Mundial contra el Cáncer',
+      descripcion: 'Prevención, diagnóstico precoz y promoción de hábitos saludables.',
+      fecha: new Date('2026-02-04T00:00:00.000Z'),
+      categoria: 'Prevención Oncológica',
+      color: '#EC4899',
+      esCampanaGratuita: true,
+    },
+    {
+      titulo: 'Día Mundial de la Tuberculosis',
+      descripcion: 'Concientización y descarte respiratorio preventivo.',
+      fecha: new Date('2026-03-24T00:00:00.000Z'),
+      categoria: 'Salud Respiratoria',
+      color: '#06B6D4',
+      esCampanaGratuita: false,
+    },
+    {
+      titulo: 'Día Mundial de la Salud',
+      descripcion: 'Celebración global del acceso universal a la salud de calidad.',
+      fecha: new Date('2026-04-07T00:00:00.000Z'),
+      categoria: 'Salud Integral',
+      color: '#10B981',
+      esCampanaGratuita: true,
+    },
+    {
+      titulo: 'Día Mundial de la Hipertensión',
+      descripcion: 'Medición de presión arterial y control de factores de riesgo cardiovascular.',
+      fecha: new Date('2026-05-17T00:00:00.000Z'),
+      categoria: 'Cardiovascular',
+      color: '#F43F5E',
+      esCampanaGratuita: true,
+    },
+    {
+      titulo: 'Día Mundial sin Tabaco',
+      descripcion: 'Promoción de espacios libres de humo y salud pulmonar.',
+      fecha: new Date('2026-05-31T00:00:00.000Z'),
+      categoria: 'Prevención',
+      color: '#F59E0B',
+      esCampanaGratuita: false,
+    },
+    {
+      titulo: 'Día Mundial del Corazón',
+      descripcion: 'Cuidado miocárdico, electrocardiogramas y actividad física.',
+      fecha: new Date('2026-09-29T00:00:00.000Z'),
+      categoria: 'Cardiovascular',
+      color: '#EF4444',
+      esCampanaGratuita: true,
+    },
+    {
+      titulo: 'Día Mundial de la Salud Mental',
+      descripcion: 'Sensibilización sobre bienestar emocional y apoyo psicológico.',
+      fecha: new Date('2026-10-10T00:00:00.000Z'),
+      categoria: 'Salud Mental',
+      color: '#8B5CF6',
+      esCampanaGratuita: false,
+    },
+    {
+      titulo: 'Día Mundial del Lavado de Manos',
+      descripcion: 'Técnicas de higiene básica para prevención de enfermedades infecciosas.',
+      fecha: new Date('2026-10-15T00:00:00.000Z'),
+      categoria: 'Higiene y Prevención',
+      color: '#3B82F6',
+      esCampanaGratuita: true,
+    },
+    {
+      titulo: 'Día Mundial de la Alimentación',
+      descripcion: 'Nutrición balanceada, seguridad alimentaria y aprovechamiento de recursos locales.',
+      fecha: new Date('2026-10-16T00:00:00.000Z'),
+      categoria: 'Nutrición',
+      color: '#10B981',
+      esCampanaGratuita: false,
+    },
+    {
+      titulo: 'Día Mundial de la Diabetes',
+      descripcion: 'Tamizaje de glucosa capilar, orientación nutricional y estilo de vida.',
+      fecha: new Date('2026-11-14T00:00:00.000Z'),
+      categoria: 'Endocrinología',
+      color: '#3B82F6',
+      esCampanaGratuita: true,
+    },
+  ];
+
+  for (const ev of eventosSaludData) {
+    const existe = await prisma.eventoSalud.findFirst({
+      where: { titulo: ev.titulo },
+    });
+    if (!existe) {
+      await prisma.eventoSalud.create({
+        data: ev,
+      });
+    }
+  }
+  console.log('✓ 10 Eventos del calendario de salud verificados.');
+
+  console.log('--- Seeding seguro de Fase 4 completado exitosamente ---');
 }
 
 main()

@@ -37,6 +37,9 @@ test.describe('Escenario 1, 2 y 3: Autenticación y Registro E2E', () => {
     await page.fill('[data-testid="input-telefono"]', '+51987654321');
     await page.fill('[data-testid="input-password"]', 'Password123!');
 
+    // Aceptar casilla obligatoria de privacidad y términos (Fase 4)
+    await page.check('[data-testid="checkbox-terminos"]');
+
     await page.click('[data-testid="btn-register-submit"]');
 
     // Verificar redirección automática al dashboard de cliente

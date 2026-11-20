@@ -2,10 +2,13 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AuthProvider } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ToastContainer } from './components/ToastContainer';
 import { ProtectedRoute } from './components/ProtectedRoute';
+import { UniversityNoticeBanner } from './components/UniversityNoticeBanner';
+import { CookieBanner } from './components/CookieBanner';
 
 // Páginas Públicas
 import { LandingPage } from './pages/public/LandingPage';
@@ -13,6 +16,14 @@ import { LoginPage } from './pages/public/LoginPage';
 import { RegisterPage } from './pages/public/RegisterPage';
 import { NotFoundPage } from './pages/public/NotFoundPage';
 import { MaintenancePage } from './pages/public/MaintenancePage';
+import { NosotrosPage } from './pages/public/NosotrosPage';
+import { UbicacionPage } from './pages/public/UbicacionPage';
+import { CalendarioSaludPage } from './pages/public/CalendarioSaludPage';
+import { AsistenteIaPage } from './pages/public/AsistenteIaPage';
+import { TerminosPage } from './pages/public/TerminosPage';
+import { PrivacidadPage } from './pages/public/PrivacidadPage';
+import { CookiesPage } from './pages/public/CookiesPage';
+import { LibroReclamacionesPage } from './pages/public/LibroReclamacionesPage';
 
 // Páginas Cliente
 import { ClientDashboard } from './pages/client/ClientDashboard';
@@ -63,6 +74,14 @@ const AnimatedRoutes: React.FC = () => {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/registro" element={<RegisterPage />} />
           <Route path="/mantenimiento" element={<MaintenancePage />} />
+          <Route path="/nosotros" element={<NosotrosPage />} />
+          <Route path="/ubicacion" element={<UbicacionPage />} />
+          <Route path="/calendario-salud" element={<CalendarioSaludPage />} />
+          <Route path="/asistente-ia" element={<AsistenteIaPage />} />
+          <Route path="/terminos" element={<TerminosPage />} />
+          <Route path="/privacidad" element={<PrivacidadPage />} />
+          <Route path="/cookies" element={<CookiesPage />} />
+          <Route path="/libro-de-reclamaciones" element={<LibroReclamacionesPage />} />
 
           {/* Rutas Cliente */}
           <Route
@@ -272,18 +291,22 @@ const AnimatedRoutes: React.FC = () => {
 
 export const App: React.FC = () => {
   return (
-    <AuthProvider>
-      <Router>
-        <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans selection:bg-primary-500 selection:text-white">
-          <Navbar />
-          <main className="flex-grow flex flex-col">
-            <AnimatedRoutes />
-          </main>
-          <Footer />
-          <ToastContainer />
-        </div>
-      </Router>
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <Router>
+          <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans selection:bg-emerald-500 selection:text-white transition-colors duration-200">
+            <UniversityNoticeBanner />
+            <Navbar />
+            <main className="flex-grow flex flex-col">
+              <AnimatedRoutes />
+            </main>
+            <Footer />
+            <CookieBanner />
+            <ToastContainer />
+          </div>
+        </Router>
+      </AuthProvider>
+    </ThemeProvider>
   );
 };
 

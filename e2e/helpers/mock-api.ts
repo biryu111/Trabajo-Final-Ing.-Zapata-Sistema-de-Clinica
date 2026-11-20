@@ -144,5 +144,37 @@ export const mockDefaultApi = async (page: Page) => {
     });
   });
 
+  // Interceptar endpoints públicos de la fase 4
+  await page.route(/\/publico\/resumen/, async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ doctores: 28, especialidades: 15, pacientes: 120, citas: 340 }),
+    });
+  });
+
+  await page.route(/\/eventos-salud/, async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([
+        { id: 'ev-1', titulo: 'Día Mundial de la Diabetes', descripcion: 'Prevención integral', fecha: '14 nov', categoria: 'Prevención', color: '#10B981', esCampanaGratuita: true },
+        { id: 'ev-2', titulo: 'Día Mundial del Corazón', descripcion: 'Chequeo cardiológico', fecha: '29 sep', categoria: 'Cardiología', color: '#EF4444', esCampanaGratuita: false },
+        { id: 'ev-3', titulo: 'Día Mundial de la Salud Mental', descripcion: 'Apoyo psicológico', fecha: '10 oct', categoria: 'Psicología', color: '#8B5CF6', esCampanaGratuita: false },
+      ]),
+    });
+  });
+
+  await page.route(/\/noticias\/activas/, async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([
+        { id: 'not-1', tipo: 'PROMO', titulo: 'Regístrate y recibe 3 consultas gratis', subtitulo: 'Promoción ficticia de bienvenida', enlace: '/registro', enlaceTexto: 'Crear cuenta' },
+        { id: 'not-2', tipo: 'OFERTA', titulo: 'Chequeo preventivo integral con 30 % de descuento', subtitulo: 'Descuento ficticio en Medicina General', enlace: '/cliente/dashboard', enlaceTexto: 'Ver doctores' },
+      ]),
+    });
+  });
+
   return { doctoresList, especialidadesList, citasList };
 };

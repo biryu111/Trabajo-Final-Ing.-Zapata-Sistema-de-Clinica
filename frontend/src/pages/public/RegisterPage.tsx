@@ -14,12 +14,14 @@ export const RegisterPage: React.FC = () => {
   const [email, setEmail] = useState('');
   const [telefono, setTelefono] = useState('');
   const [password, setPassword] = useState('');
+  const [aceptaTerminos, setAceptaTerminos] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState<string>('');
   const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!nombre || !email || !password) return;
+    if (!aceptaTerminos) return;
 
     setSubmitting(true);
     try {
@@ -47,6 +49,9 @@ export const RegisterPage: React.FC = () => {
             </div>
             <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">Registro de Paciente</h2>
             <p className="text-xs text-slate-500">Crea tu cuenta gratuita para agendar tus citas médicas</p>
+            <div className="p-2.5 bg-amber-50 border border-amber-200 rounded-xl text-[11px] text-amber-900 leading-snug">
+              ⚠️ <strong>Proyecto universitario UNSCH:</strong> Sitio de demostración. No ingreses contraseñas habituales ni datos sensibles reales.
+            </div>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -121,12 +126,36 @@ export const RegisterPage: React.FC = () => {
               </div>
             </div>
 
+            {/* Casilla obligatoria de Términos y Privacidad (Extra/12 Sección 6) */}
+            <div className="flex items-start gap-2.5 pt-1">
+              <input
+                type="checkbox"
+                id="terminos"
+                required
+                data-testid="checkbox-terminos"
+                checked={aceptaTerminos}
+                onChange={(e) => setAceptaTerminos(e.target.checked)}
+                className="w-4 h-4 mt-0.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+              />
+              <label htmlFor="terminos" className="text-xs text-slate-600 dark:text-slate-400 leading-snug cursor-pointer select-none">
+                He leído y acepto la{' '}
+                <Link to="/privacidad" target="_blank" className="text-emerald-600 dark:text-emerald-400 font-semibold underline">
+                  Política de Privacidad
+                </Link>{' '}
+                y los{' '}
+                <Link to="/terminos" target="_blank" className="text-emerald-600 dark:text-emerald-400 font-semibold underline">
+                  Términos
+                </Link>
+                .
+              </label>
+            </div>
+
             {/* Cloudflare Turnstile */}
             <TurnstileWidget onToken={(token) => setTurnstileToken(token)} />
 
             <button
               type="submit"
-              disabled={submitting}
+              disabled={submitting || !aceptaTerminos}
               data-testid="btn-register-submit"
               className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2 disabled:opacity-75"
             >

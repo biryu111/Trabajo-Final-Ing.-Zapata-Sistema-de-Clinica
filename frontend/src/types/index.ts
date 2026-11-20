@@ -240,3 +240,21 @@ export interface GananciasData {
   desglosePorDoctor: { nombre: string; total: string }[];
   ticketPromedio: string;
 }
+
+export interface EventoSalud {
+  id: string;
+  titulo: string;
+  descripcion: string;
+  fecha: string;
+  categoria: string;
+  color?: string | null;
+  esCampanaGratuita: boolean;
+  creadoEn: string;
+}
+
+export interface PublicoResumen {
+  doctores: number;
+  especialidades: number;
+  pacientes: number;
+  citas: number;
+}

@@ -274,3 +274,16 @@ model Pago {
 
   @@index([creadoEn])
 }
+
+model EventoSalud {
+  id                String   @id @default(uuid())
+  titulo            String
+  descripcion       String
+  fecha             DateTime
+  categoria         String
+  color             String?
+  esCampanaGratuita Boolean  @default(false)
+  creadoEn          DateTime @default(now())
+
+  @@index([fecha])
+}

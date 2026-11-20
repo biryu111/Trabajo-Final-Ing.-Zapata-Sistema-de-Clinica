@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
@@ -24,6 +25,14 @@ export default {
             light: "#FB7185",
             soft: "#FDF2F8",
           },
+          turquesa: "#14B8A6",
+          cielo: "#38BDF8",
+          lavanda: "#A78BFA",
+          coral: "#FB7185",
+          coralLight: "#FB923C",
+          darkBg: "#0B1120",
+          darkCard: "#111827",
+          darkCard2: "#1E293B",
         },
       },
       fontFamily: {

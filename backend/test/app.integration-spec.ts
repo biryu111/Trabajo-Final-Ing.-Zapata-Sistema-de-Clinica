@@ -234,6 +234,10 @@ describe('Backend Integration Tests (Supertest API)', () => {
       findMany: jest.fn().mockResolvedValue([]),
       updateMany: jest.fn().mockResolvedValue({ count: 1 }),
     },
+    eventoSalud: {
+      findMany: jest.fn().mockResolvedValue([]),
+      findUnique: jest.fn().mockResolvedValue(null),
+    },
     $transaction: jest.fn(async (cbOrList: any) => {
       if (Array.isArray(cbOrList)) {
         return Promise.all(cbOrList);
