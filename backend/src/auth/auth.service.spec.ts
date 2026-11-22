@@ -217,14 +217,21 @@ describe('AuthService (Unit Tests)', () => {
       expect(jwtService.signAsync).toHaveBeenNthCalledWith(
         1,
         { sub: 'user-123', email: 'test@clinica.com', rol: 'ADMIN', tokenVersion: 0 },
-        expect.objectContaining({ expiresIn: expect.any(String) }),
+        expect.objectContaining({ expiresIn: '15m' }),
       );
       expect(jwtService.signAsync).toHaveBeenNthCalledWith(
         2,
         { sub: 'user-123', email: 'test@clinica.com', rol: 'ADMIN', tokenVersion: 0 },
-        expect.objectContaining({ expiresIn: expect.any(String) }),
+        expect.objectContaining({ expiresIn: '7d' }),
       );
       expect(tokens).toEqual({ accessToken: 'token_1', refreshToken: 'token_2' });
+
+      // Verificación de sesión de 30 días para pacientes (CLIENTE)
+      await (service as any).generateTokens('pac-1', 'pac@test.com', 'CLIENTE', 0);
+      expect(jwtService.signAsync).toHaveBeenLastCalledWith(
+        { sub: 'pac-1', email: 'pac@test.com', rol: 'CLIENTE', tokenVersion: 0 },
+        expect.objectContaining({ expiresIn: '30d' }),
+      );
     });
   });
 
@@ -258,7 +265,7 @@ describe('AuthService (Unit Tests)', () => {
       expect(redisService.set).toHaveBeenCalledWith(
         'blacklist:refresh_token_to_revoke',
         'true',
-        604800,
+        2592000,
       );
       expect(res).toEqual({ message: 'Sesión cerrada exitosamente' });
     });

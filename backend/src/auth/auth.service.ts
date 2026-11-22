@@ -598,9 +598,18 @@ export class AuthService {
 
   async refresh(dto: RefreshTokenDto) {
     try {
-      const payload = await this.jwtService.verifyAsync(dto.refreshToken, {
-        secret: process.env.JWT_SECRET || 'super-secret-jwt-key-clinica-2026',
-      });
+      const secret =
+        process.env.JWT_REFRESH_SECRET ||
+        process.env.JWT_SECRET ||
+        'super-secret-refresh-key-clinica-2026';
+      let payload: any;
+      try {
+        payload = await this.jwtService.verifyAsync(dto.refreshToken, { secret });
+      } catch {
+        payload = await this.jwtService.verifyAsync(dto.refreshToken, {
+          secret: process.env.JWT_SECRET || 'super-secret-jwt-key-clinica-2026',
+        });
+      }
 
       const isBlacklisted = await this.redisService.get(`blacklist:${dto.refreshToken}`);
       if (isBlacklisted) {
@@ -629,7 +638,7 @@ export class AuthService {
 
   async logout(refreshToken?: string) {
     if (refreshToken) {
-      await this.redisService.set(`blacklist:${refreshToken}`, 'true', 604800);
+      await this.redisService.set(`blacklist:${refreshToken}`, 'true', 2592000);
     }
     return { message: 'Sesión cerrada exitosamente' };
   }
@@ -642,9 +651,12 @@ export class AuthService {
       expiresIn: process.env.JWT_EXPIRES_IN || '15m',
     });
 
+    // Sesión de 30 días con renovación para pacientes y doctores y de 7 días para admin
+    const refreshExpiresIn = rol === 'ADMIN' ? '7d' : '30d';
+
     const refreshToken = await this.jwtService.signAsync(payload, {
       secret: process.env.JWT_REFRESH_SECRET || 'super-secret-refresh-key-clinica-2026',
-      expiresIn: process.env.JWT_REFRESH_EXPIRES_IN || '7d',
+      expiresIn: refreshExpiresIn,
     });
 
     return {

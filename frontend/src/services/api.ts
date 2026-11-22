@@ -43,6 +43,25 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+// Cola y candado para asegurar una sola renovación de token a la vez
+let refreshPromise: Promise<string> | null = null;
+
+const executeTokenRefresh = async (): Promise<string> => {
+  const refreshToken = localStorage.getItem('refreshToken');
+  if (!refreshToken) {
+    throw new Error('No refresh token disponible');
+  }
+
+  const res = await axios.post<{ accessToken: string; refreshToken: string }>(
+    `${API_BASE_URL}/auth/refresh`,
+    { refreshToken }
+  );
+
+  localStorage.setItem('accessToken', res.data.accessToken);
+  localStorage.setItem('refreshToken', res.data.refreshToken);
+  return res.data.accessToken;
+};
+
 // Interceptor para manejo de refresco automático de token, 2FA forzado y modo mantenimiento
 api.interceptors.response.use(
   (response) => response,
@@ -77,25 +96,50 @@ api.interceptors.response.use(
     }
 
     const originalRequest = error.config;
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    const isAuthRoute =
+      originalRequest?.url?.includes('/auth/login') ||
+      originalRequest?.url?.includes('/auth/refresh') ||
+      originalRequest?.url?.includes('/auth/register');
+
+    if (error.response?.status === 401 && !originalRequest._retry && !isAuthRoute) {
       originalRequest._retry = true;
       const refreshToken = localStorage.getItem('refreshToken');
-      if (refreshToken) {
-        try {
-          const res = await axios.post<{ accessToken: string; refreshToken: string }>(
-            `${API_BASE_URL}/auth/refresh`,
-            { refreshToken }
-          );
-          localStorage.setItem('accessToken', res.data.accessToken);
-          localStorage.setItem('refreshToken', res.data.refreshToken);
-          originalRequest.headers.Authorization = `Bearer ${res.data.accessToken}`;
-          return api(originalRequest);
-        } catch {
-          localStorage.removeItem('accessToken');
-          localStorage.removeItem('refreshToken');
-          localStorage.removeItem('user');
+
+      if (!refreshToken) {
+        localStorage.removeItem('accessToken');
+        localStorage.removeItem('refreshToken');
+        localStorage.removeItem('user');
+        if (
+          !window.location.pathname.startsWith('/login') &&
+          !window.location.pathname.startsWith('/registro')
+        ) {
           window.location.href = '/login';
         }
+        return Promise.reject(error);
+      }
+
+      try {
+        if (!refreshPromise) {
+          refreshPromise = executeTokenRefresh().finally(() => {
+            refreshPromise = null;
+          });
+        }
+
+        const newAccessToken = await refreshPromise;
+        originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+        return api(originalRequest);
+      } catch (refreshErr) {
+        // La sesión solo se cierra ante fallo real del refresh (revocación o expiración de 30d/7d)
+        localStorage.removeItem('accessToken');
+        localStorage.removeItem('refreshToken');
+        localStorage.removeItem('user');
+        if (
+          !window.location.pathname.startsWith('/login') &&
+          !window.location.pathname.startsWith('/registro')
+        ) {
+          window.location.href = '/login';
+        }
+        return Promise.reject(refreshErr);
       }
     }
     return Promise.reject(error);
