@@ -161,11 +161,15 @@ export const RegisterPage: React.FC = () => {
             </div>
 
             {/* Cloudflare Turnstile */}
-            <TurnstileWidget onToken={(token) => setTurnstileToken(token)} />
+            <TurnstileWidget
+              onToken={(token) => setTurnstileToken(token)}
+              onExpire={() => setTurnstileToken('')}
+              onError={() => setTurnstileToken('')}
+            />
 
             <button
               type="submit"
-              disabled={submitting || !aceptaTerminos}
+              disabled={submitting || !aceptaTerminos || !turnstileToken}
               data-testid="btn-register-submit"
               className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2 disabled:opacity-75"
             >

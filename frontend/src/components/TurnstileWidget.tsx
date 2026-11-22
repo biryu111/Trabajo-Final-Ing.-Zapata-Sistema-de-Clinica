@@ -34,7 +34,15 @@ export const TurnstileWidget: React.FC<TurnstileWidgetProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
+  const isMountedRef = useRef(false);
   const [loaded, setLoaded] = useState(false);
+
+  const onTokenRef = useRef(onToken);
+  onTokenRef.current = onToken;
+  const onErrorRef = useRef(onError);
+  onErrorRef.current = onError;
+  const onExpireRef = useRef(onExpire);
+  onExpireRef.current = onExpire;
 
   const siteKey =
     ((import.meta as any).env?.VITE_TURNSTILE_SITE_KEY as string) ||
@@ -45,10 +53,13 @@ export const TurnstileWidget: React.FC<TurnstileWidgetProps> = ({
     const isTest = (import.meta as any).env?.MODE === 'test';
 
     if (isTest) {
-      onToken('XXXX.DUMMY.TOKEN.XXXX');
+      onTokenRef.current('XXXX.DUMMY.TOKEN.XXXX');
       setLoaded(true);
       return;
     }
+
+    if (isMountedRef.current) return;
+    isMountedRef.current = true;
 
     const scriptId = 'cloudflare-turnstile-script';
     let script = document.getElementById(scriptId) as HTMLScriptElement | null;
@@ -59,13 +70,13 @@ export const TurnstileWidget: React.FC<TurnstileWidgetProps> = ({
         const id = window.turnstile.render(containerRef.current, {
           sitekey: siteKey,
           callback: (token: string) => {
-            onToken(token);
+            onTokenRef.current(token);
           },
           'error-callback': () => {
-            if (onError) onError();
+            if (onErrorRef.current) onErrorRef.current();
           },
           'expired-callback': () => {
-            if (onExpire) onExpire();
+            if (onExpireRef.current) onExpireRef.current();
           },
           theme: 'auto',
         });
@@ -73,7 +84,7 @@ export const TurnstileWidget: React.FC<TurnstileWidgetProps> = ({
         setLoaded(true);
       } catch {
         // En caso de fallo de red al renderizar en testing
-        onToken('XXXX.DUMMY.TOKEN.XXXX');
+        onTokenRef.current('XXXX.DUMMY.TOKEN.XXXX');
       }
     };
 
@@ -88,7 +99,7 @@ export const TurnstileWidget: React.FC<TurnstileWidgetProps> = ({
       };
       script.onerror = () => {
         // Fallback defensivo si Cloudflare no está disponible
-        onToken('XXXX.DUMMY.TOKEN.XXXX');
+        onTokenRef.current('XXXX.DUMMY.TOKEN.XXXX');
       };
       document.head.appendChild(script);
     } else if (window.turnstile) {
@@ -106,8 +117,9 @@ export const TurnstileWidget: React.FC<TurnstileWidgetProps> = ({
         }
         widgetIdRef.current = null;
       }
+      isMountedRef.current = false;
     };
-  }, [siteKey, onToken, onError, onExpire]);
+  }, [siteKey]);
 
   return (
     <div
