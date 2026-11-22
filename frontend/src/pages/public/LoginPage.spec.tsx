@@ -138,4 +138,21 @@ describe('LoginPage (Form Component Test)', () => {
       expect(screen.getByTestId('btn-verify-2fa')).toBeInTheDocument();
     });
   });
+
+  it('alterna la visibilidad de la contraseña con el botón mostrar/ocultar', () => {
+    renderComponent();
+
+    const passwordInput = screen.getByTestId('input-password');
+    const toggleButton = screen.getByTestId('btn-toggle-password');
+
+    expect(passwordInput).toHaveAttribute('type', 'password');
+    expect(toggleButton).toHaveAttribute('aria-label', 'Mostrar contraseña');
+
+    fireEvent.click(toggleButton);
+    expect(passwordInput).toHaveAttribute('type', 'text');
+    expect(toggleButton).toHaveAttribute('aria-label', 'Ocultar contraseña');
+
+    fireEvent.click(toggleButton);
+    expect(passwordInput).toHaveAttribute('type', 'password');
+  });
 });

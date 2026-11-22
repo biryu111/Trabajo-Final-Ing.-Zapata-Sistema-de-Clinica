@@ -13,6 +13,8 @@ import {
   KeyRound,
   RotateCcw,
   CheckCircle2,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import medicalCareIllustration from '../../assets/illustrations/medical_care.svg';
 import { TurnstileWidget } from '../../components/TurnstileWidget';
@@ -29,6 +31,7 @@ export const LoginPage: React.FC = () => {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState<string>('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -138,7 +141,7 @@ export const LoginPage: React.FC = () => {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="max-w-4xl w-full bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden grid grid-cols-1 md:grid-cols-2"
+        className="max-w-4xl w-full bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-800 overflow-hidden grid grid-cols-1 md:grid-cols-2"
       >
         {/* Lado Izquierdo: Formulario */}
         <div className="p-8 sm:p-10 space-y-6 flex flex-col justify-center">
@@ -153,13 +156,13 @@ export const LoginPage: React.FC = () => {
                 className="space-y-6"
               >
                 <div className="text-center md:text-left space-y-2">
-                  <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto md:mx-0 mb-2">
+                  <div className="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center mx-auto md:mx-0 mb-2">
                     <KeyRound className="w-7 h-7" />
                   </div>
-                  <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+                  <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                     Verificación de Seguridad (2FA)
                   </h2>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Tu cuenta está protegida. Ingresa el código de tu aplicación autenticadora para continuar.
                   </p>
                 </div>
@@ -167,7 +170,7 @@ export const LoginPage: React.FC = () => {
                 <form onSubmit={handleVerify2Fa} className="space-y-4">
                   {!twoFactorState.useRecovery ? (
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
                         Código de 6 dígitos
                       </label>
                       <input
@@ -184,12 +187,12 @@ export const LoginPage: React.FC = () => {
                           })
                         }
                         placeholder="123456"
-                        className="w-full text-center text-2xl tracking-[0.4em] py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none font-mono transition-all"
+                        className="w-full text-center text-2xl tracking-[0.4em] py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 dark:focus:ring-emerald-900/40 outline-none font-mono transition-all"
                       />
                     </div>
                   ) : (
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
                         Código de Recuperación
                       </label>
                       <input
@@ -204,7 +207,7 @@ export const LoginPage: React.FC = () => {
                           })
                         }
                         placeholder="ABCD-1234"
-                        className="w-full text-center text-lg tracking-widest py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none font-mono uppercase transition-all"
+                        className="w-full text-center text-lg tracking-widest py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 dark:focus:ring-emerald-900/40 outline-none font-mono uppercase transition-all"
                       />
                     </div>
                   )}
@@ -272,16 +275,16 @@ export const LoginPage: React.FC = () => {
                 className="space-y-6"
               >
                 <div className="text-center md:text-left space-y-2">
-                  <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto md:mx-0 mb-2">
+                  <div className="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto md:mx-0 mb-2">
                     <Activity className="w-7 h-7" />
                   </div>
-                  <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+                  <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                     Iniciar Sesión
                   </h2>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Ingresa a tu cuenta para agendar y gestionar tus citas
                   </p>
-                  <div className="p-2.5 bg-amber-50 border border-amber-200 rounded-xl text-[11px] text-amber-900 leading-snug">
+                  <div className="p-2.5 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-xl text-[11px] text-amber-900 dark:text-amber-200 leading-snug">
                     ⚠️ <strong>Proyecto universitario UNSCH:</strong> Sitio de demostración académica. No uses contraseñas ni datos sensibles reales.
                   </div>
                 </div>
@@ -292,23 +295,23 @@ export const LoginPage: React.FC = () => {
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     data-testid="banner-cuenta-bloqueada"
-                    className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 space-y-2"
+                    className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 space-y-2"
                   >
                     <div className="flex items-start gap-3">
-                      <ShieldAlert className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+                      <ShieldAlert className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                       <div className="text-xs space-y-1">
-                        <p className="font-extrabold text-rose-900">
+                        <p className="font-extrabold text-rose-900 dark:text-rose-100">
                           {lockout.permanente
                             ? 'Cuenta bloqueada permanentemente'
                             : 'Cuenta bloqueada temporalmente'}
                         </p>
-                        <p className="text-rose-700 leading-relaxed">
+                        <p className="text-rose-700 dark:text-rose-300 leading-relaxed">
                           {lockout.permanente
                             ? 'La cuenta ha sido bloqueada de forma permanente tras reiterados intentos fallidos. Contacte a un administrador para su liberación.'
                             : 'Has superado el límite de intentos fallidos. Por seguridad, la cuenta permanecerá bloqueada.'}
                         </p>
                         {!lockout.permanente && (
-                          <div className="flex items-center gap-1.5 font-bold text-rose-900 pt-1">
+                          <div className="flex items-center gap-1.5 font-bold text-rose-900 dark:text-rose-100 pt-1">
                             <RotateCcw className="w-3.5 h-3.5 animate-spin" />
                             <span>
                               Podrás intentar de nuevo en:{' '}
@@ -326,7 +329,7 @@ export const LoginPage: React.FC = () => {
                 {/* Formulario */}
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
                       Correo Electrónico
                     </label>
                     <div className="relative">
@@ -338,26 +341,35 @@ export const LoginPage: React.FC = () => {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="ejemplo@correo.com"
-                        className="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-sm transition-all"
+                        className="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 dark:focus:ring-emerald-900/40 outline-none text-sm transition-all"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
                       Contraseña
                     </label>
                     <div className="relative">
                       <Lock className="w-5 h-5 text-slate-400 absolute left-3.5 top-3.5" />
                       <input
-                        type="password"
+                        type={showPassword ? 'text' : 'password'}
                         required
                         data-testid="input-password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="••••••••"
-                        className="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-sm transition-all"
+                        className="w-full pl-11 pr-11 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 dark:focus:ring-emerald-900/40 outline-none text-sm transition-all"
                       />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword((prev) => !prev)}
+                        data-testid="btn-toggle-password"
+                        aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                        className="absolute right-3.5 top-3.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 focus:outline-none transition-colors"
+                      >
+                        {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                      </button>
                     </div>
                   </div>
 
@@ -381,9 +393,9 @@ export const LoginPage: React.FC = () => {
                   </button>
                 </form>
 
-                <div className="pt-4 border-t border-slate-100 text-center md:text-left text-xs text-slate-500">
+                <div className="pt-4 border-t border-slate-100 dark:border-slate-800 text-center md:text-left text-xs text-slate-500 dark:text-slate-400">
                   ¿No tienes una cuenta de paciente todavía?{' '}
-                  <Link to="/registro" className="font-bold text-emerald-600 hover:underline">
+                  <Link to="/registro" className="font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
                     Regístrate aquí
                   </Link>
                 </div>
@@ -393,7 +405,7 @@ export const LoginPage: React.FC = () => {
         </div>
 
         {/* Lado Derecho: Ilustración y Beneficios */}
-        <div className="hidden md:flex flex-col justify-center items-center p-10 bg-gradient-to-br from-emerald-50 via-teal-50 to-amber-50/40 border-l border-slate-100 space-y-6 text-center">
+        <div className="hidden md:flex flex-col justify-center items-center p-10 bg-gradient-to-br from-emerald-50 via-teal-50 to-amber-50/40 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 border-l border-slate-100 dark:border-slate-800 space-y-6 text-center">
           <div className="w-64 h-52">
             <img
               src={medicalCareIllustration}
@@ -402,13 +414,13 @@ export const LoginPage: React.FC = () => {
             />
           </div>
           <div className="space-y-2 max-w-xs">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold">
               <Sparkles className="w-3.5 h-3.5 text-amber-500" /> Salud Integral
             </span>
-            <h3 className="text-base font-extrabold text-slate-900">
+            <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
               Cuidado médico al alcance de tu mano
             </h3>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
               Consulta disponibilidad en tiempo real con doctores certificados y gestiona tus turnos al instante.
             </p>
           </div>

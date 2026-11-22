@@ -44,6 +44,7 @@ export const TwoFactorSetupPage: React.FC = () => {
   // Estados para modal de Desactivar o Regenerar
   const [activeModal, setActiveModal] = useState<'disable' | 'regenerate' | null>(null);
   const [modalPassword, setModalPassword] = useState('');
+  const [showModalPassword, setShowModalPassword] = useState(false);
   const [modalTotp, setModalTotp] = useState('');
   const [modalSubmitting, setModalSubmitting] = useState(false);
 
@@ -389,13 +390,13 @@ export const TwoFactorSetupPage: React.FC = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-4"
+              className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-4"
             >
               <div className="space-y-1">
-                <h3 className="text-lg font-bold text-slate-900">
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                   {activeModal === 'disable' ? 'Desactivar Autenticación 2FA' : 'Regenerar Códigos de Recuperación'}
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   Por seguridad, introduce tu contraseña actual y un código TOTP de tu aplicación.
                 </p>
               </div>
@@ -405,21 +406,31 @@ export const TwoFactorSetupPage: React.FC = () => {
                 className="space-y-3"
               >
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
                     Contraseña Actual
                   </label>
-                  <input
-                    type="password"
-                    required
-                    value={modalPassword}
-                    onChange={(e) => setModalPassword(e.target.value)}
-                    placeholder="••••••••"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-mono"
-                  />
+                  <div className="relative">
+                    <input
+                      type={showModalPassword ? 'text' : 'password'}
+                      required
+                      value={modalPassword}
+                      onChange={(e) => setModalPassword(e.target.value)}
+                      placeholder="••••••••"
+                      className="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-emerald-500 outline-none text-sm font-mono"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowModalPassword((prev) => !prev)}
+                      aria-label={showModalPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                      className="absolute right-3 top-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                    >
+                      {showModalPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
                     Código de 6 dígitos
                   </label>
                   <input
@@ -429,7 +440,7 @@ export const TwoFactorSetupPage: React.FC = () => {
                     value={modalTotp}
                     onChange={(e) => setModalTotp(e.target.value.replace(/\D/g, ''))}
                     placeholder="123456"
-                    className="w-full text-center text-xl tracking-widest py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none font-mono"
+                    className="w-full text-center text-xl tracking-widest py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-emerald-500 outline-none font-mono"
                   />
                 </div>
 
@@ -437,7 +448,7 @@ export const TwoFactorSetupPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setActiveModal(null)}
-                    className="px-4 py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-700"
+                    className="px-4 py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
                   >
                     Cancelar
                   </button>
