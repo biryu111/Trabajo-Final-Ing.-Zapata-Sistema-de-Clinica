@@ -303,6 +303,7 @@ describe('Backend Integration Tests (Supertest API)', () => {
       email: 'paciente.alfa@clinica.com',
       password: 'Password123!',
       telefono: '+51999888777',
+      turnstileToken: 'XXXX.DUMMY.TOKEN.XXXX',
     };
 
     it('POST /auth/register registra exitosamente a un nuevo cliente (201 Created)', async () => {
@@ -324,6 +325,7 @@ describe('Backend Integration Tests (Supertest API)', () => {
         .send({
           email: userAData.email,
           password: userAData.password,
+          turnstileToken: 'XXXX.DUMMY.TOKEN.XXXX',
         })
         .expect(200);
 
@@ -339,6 +341,7 @@ describe('Backend Integration Tests (Supertest API)', () => {
         .send({
           email: userAData.email,
           password: 'PasswordIncorrecto!',
+          turnstileToken: 'XXXX.DUMMY.TOKEN.XXXX',
         })
         .expect(401);
 
@@ -387,6 +390,7 @@ describe('Backend Integration Tests (Supertest API)', () => {
         email: 'paciente.beta@clinica.com',
         password: 'Password123!',
         telefono: '+51911223344',
+        turnstileToken: 'XXXX.DUMMY.TOKEN.XXXX',
       };
 
       const resRegB = await request(app.getHttpServer())
@@ -468,6 +472,7 @@ describe('Backend Integration Tests (Supertest API)', () => {
           email: lockUserEmail,
           password: 'Password123!',
           telefono: '+51955667788',
+          turnstileToken: 'XXXX.DUMMY.TOKEN.XXXX',
         })
         .expect(201);
 
@@ -514,6 +519,7 @@ describe('Backend Integration Tests (Supertest API)', () => {
           email: user2FaEmail,
           password: 'Password123!',
           telefono: '+51944332211',
+          turnstileToken: 'XXXX.DUMMY.TOKEN.XXXX',
         })
         .expect(201);
 
@@ -586,6 +592,7 @@ describe('Backend Integration Tests (Supertest API)', () => {
           email: uEmail,
           password: 'Password123!',
           telefono: '+51999888777',
+          turnstileToken: 'XXXX.DUMMY.TOKEN.XXXX',
         })
         .expect(201);
 
