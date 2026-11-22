@@ -71,7 +71,7 @@ export const Navbar: React.FC = () => {
             </Link>
 
             <Link
-              to="/cliente/dashboard"
+              to="/doctores"
               className="text-xs xl:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1"
             >
               Doctores
@@ -269,11 +269,11 @@ export const Navbar: React.FC = () => {
             </Link>
 
             <Link
-              to="/cliente/dashboard"
+              to="/doctores"
               onClick={() => setMobileMenuOpen(false)}
               className="block py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-emerald-600"
             >
-              Doctores y Turnos
+              Doctores
             </Link>
 
             <Link

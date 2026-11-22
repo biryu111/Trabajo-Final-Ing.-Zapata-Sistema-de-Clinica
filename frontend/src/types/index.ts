@@ -62,6 +62,10 @@ export interface Doctor {
   activo: boolean;
   especialidadId: string;
   especialidad: Especialidad;
+  anosExperiencia?: number;
+  universidades?: string;
+  formacion?: string;
+  idiomas?: string[];
   horarios?: Horario[];
   bloqueos?: BloqueoHorario[];
   usuario?: User;

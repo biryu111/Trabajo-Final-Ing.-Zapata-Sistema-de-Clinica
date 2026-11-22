@@ -125,13 +125,19 @@ model Especialidad {
 }
 
 model Doctor {
-  id             String           @id @default(uuid())
-  usuarioId      String?          @unique
-  nombre         String
-  biografia      String?
-  activo         Boolean          @default(true)
-  especialidadId String
-  creadoEn       DateTime         @default(now())
+  id              String           @id @default(uuid())
+  usuarioId       String?          @unique
+  nombre          String
+  biografia       String?
+  activo          Boolean          @default(true)
+  especialidadId  String
+  creadoEn        DateTime         @default(now())
+
+  // Ficha y Perfil Ficticio Fase 5
+  anosExperiencia Int?             @default(5)
+  universidades   String?
+  formacion       String?
+  idiomas         String[]         @default(["Español"])
 
   // Relaciones
   usuario        Usuario?         @relation("UsuarioDoctor", fields: [usuarioId], references: [id], onDelete: SetNull)

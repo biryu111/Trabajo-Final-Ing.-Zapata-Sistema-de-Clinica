@@ -24,6 +24,7 @@ import { TerminosPage } from './pages/public/TerminosPage';
 import { PrivacidadPage } from './pages/public/PrivacidadPage';
 import { CookiesPage } from './pages/public/CookiesPage';
 import { LibroReclamacionesPage } from './pages/public/LibroReclamacionesPage';
+import { DoctoresPage } from './pages/public/DoctoresPage';
 
 // Páginas Cliente
 import { ClientDashboard } from './pages/client/ClientDashboard';
@@ -71,6 +72,7 @@ const AnimatedRoutes: React.FC = () => {
         <Routes location={location} key={location.pathname}>
           {/* Rutas Públicas */}
           <Route path="/" element={<LandingPage />} />
+          <Route path="/doctores" element={<DoctoresPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/registro" element={<RegisterPage />} />
           <Route path="/mantenimiento" element={<MaintenancePage />} />
