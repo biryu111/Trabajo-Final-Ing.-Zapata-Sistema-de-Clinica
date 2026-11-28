@@ -29,6 +29,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { NotificationBell } from './NotificationBell';
 import { ThemeToggle } from './ThemeToggle';
+import { PaletteSelector } from './PaletteSelector';
 import { getAvatarDisplay } from '../utils/avatar.util';
 
 export const Navbar: React.FC = () => {
@@ -240,8 +241,9 @@ export const Navbar: React.FC = () => {
               </div>
             )}
 
-            {/* Selector de Tema Visual (Modo Oscuro / Claro) */}
-            <div className="pl-2 border-l border-slate-200 dark:border-slate-800">
+            {/* Selector de Tema Visual (Modo Oscuro / Claro y Paleta de 8 Colores) */}
+            <div className="flex items-center gap-1 pl-2 border-l border-slate-200 dark:border-slate-800">
+              <PaletteSelector />
               <ThemeToggle />
             </div>
 
@@ -301,8 +303,9 @@ export const Navbar: React.FC = () => {
             )}
           </nav>
 
-          {/* Botones Header Mobile (Tema, Notificaciones, Hamburguesa) */}
-          <div className="flex items-center gap-2 lg:hidden">
+          {/* Botones Header Mobile (Paleta, Tema, Notificaciones, Hamburguesa) */}
+          <div className="flex items-center gap-1.5 lg:hidden">
+            <PaletteSelector />
             <ThemeToggle />
             {user && <NotificationBell />}
             <button

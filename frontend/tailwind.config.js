@@ -8,6 +8,26 @@ export default {
   theme: {
     extend: {
       colors: {
+        primary: {
+          50: 'var(--color-primary-50, #ecfdf5)',
+          100: 'var(--color-primary-100, #d1fae5)',
+          200: 'var(--color-primary-200, #a7f3d0)',
+          300: 'var(--color-primary-300, #6ee7b7)',
+          400: 'var(--color-primary-400, #34d399)',
+          500: 'var(--color-primary-500, #10b981)',
+          600: 'var(--color-primary-600, #059669)',
+          700: 'var(--color-primary-700, #047857)',
+          800: 'var(--color-primary-800, #065f46)',
+          900: 'var(--color-primary-900, #064e3b)',
+          950: 'var(--color-primary-950, #022c22)',
+          DEFAULT: 'var(--color-primary-600, #059669)',
+        },
+        secondary: {
+          500: 'var(--color-secondary-500, #14b8a6)',
+          600: 'var(--color-secondary-600, #0d9488)',
+          700: 'var(--color-secondary-700, #0f766e)',
+          DEFAULT: 'var(--color-secondary-600, #0d9488)',
+        },
         brand: {
           green: {
             DEFAULT: "#2ECC71",
