@@ -1,5 +1,16 @@
-import { Controller, Get, Patch, Body, UseGuards, Req } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
+import {
+  Controller,
+  Get,
+  Patch,
+  Post,
+  Body,
+  UseGuards,
+  Req,
+  UseInterceptors,
+  UploadedFile,
+} from '@nestjs/common';
+import { ApiTags, ApiOperation, ApiBearerAuth, ApiConsumes, ApiBody } from '@nestjs/swagger';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { Request } from 'express';
 import { UsersService } from './users.service';
 import { UpdateProfileDto } from './users.dto';
@@ -29,5 +40,35 @@ export class UsersController {
   ) {
     const ip = getClientIp(req);
     return this.usersService.updateProfile(userId, dto, ip);
+  }
+
+  @Post('avatar')
+  @ApiOperation({
+    summary: 'Subir foto de perfil (PNG, JPG, WEBP, máx 5 MB, redimensionada a 256px y guardada en BD)',
+  })
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: {
+        file: {
+          type: 'string',
+          format: 'binary',
+        },
+      },
+    },
+  })
+  @UseInterceptors(
+    FileInterceptor('file', {
+      limits: { fileSize: 5 * 1024 * 1024 },
+    }),
+  )
+  async uploadAvatar(
+    @GetUser('id') userId: string,
+    @UploadedFile() file: Express.Multer.File,
+    @Req() req: Request,
+  ) {
+    const ip = getClientIp(req);
+    return this.usersService.uploadAvatar(userId, file, ip);
   }
 }

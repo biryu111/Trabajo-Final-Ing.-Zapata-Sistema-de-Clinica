@@ -1,31 +1,37 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { PRESET_AVATARS, getAvatarDisplay } from '../utils/avatar.util';
-import { Check, Link, Sparkles } from 'lucide-react';
+import { Check, Link, Sparkles, Upload, Image as ImageIcon, X } from 'lucide-react';
 
 interface AvatarPickerProps {
   selectedKey?: string;
   selectedUrl?: string;
-  onChange: (data: { avatarKey?: string; avatarUrl?: string }) => void;
+  pendingFile?: File | null;
+  onChange: (data: { avatarKey?: string; avatarUrl?: string; file?: File | null }) => void;
 }
 
 export const AvatarPicker: React.FC<AvatarPickerProps> = ({
   selectedKey,
   selectedUrl,
+  pendingFile,
   onChange,
 }) => {
-  const [activeTab, setActiveTab] = useState<'presets' | 'url'>(
-    selectedUrl ? 'url' : 'presets'
+  const [activeTab, setActiveTab] = useState<'presets' | 'upload' | 'url'>(
+    pendingFile ? 'upload' : selectedUrl ? (selectedUrl.startsWith('data:image/') ? 'upload' : 'url') : 'presets'
   );
-  const [customUrl, setCustomUrl] = useState(selectedUrl || '');
+  const [customUrl, setCustomUrl] = useState(selectedUrl && !selectedUrl.startsWith('data:image/') ? selectedUrl : '');
   const [urlError, setUrlError] = useState('');
+  const [uploadError, setUploadError] = useState('');
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleSelectPreset = (key: string) => {
-    onChange({ avatarKey: key, avatarUrl: undefined });
+    onChange({ avatarKey: key, avatarUrl: undefined, file: null });
+    setUploadError('');
+    setUrlError('');
   };
 
   const handleApplyUrl = () => {
     if (!customUrl.trim()) {
-      onChange({ avatarKey: selectedKey, avatarUrl: undefined });
+      onChange({ avatarKey: selectedKey, avatarUrl: undefined, file: null });
       setUrlError('');
       return;
     }
@@ -34,7 +40,50 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
       return;
     }
     setUrlError('');
-    onChange({ avatarKey: undefined, avatarUrl: customUrl.trim() });
+    onChange({ avatarKey: undefined, avatarUrl: customUrl.trim(), file: null });
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // Validación de formato estricto (PNG, JPG, WEBP - rechazar SVG explícitamente)
+    const allowedTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'];
+    const fileName = file.name.toLowerCase();
+
+    if (fileName.endsWith('.svg') || file.type === 'image/svg+xml') {
+      setUploadError('El formato SVG no está permitido por motivos de seguridad.');
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      return;
+    }
+
+    if (!allowedTypes.includes(file.type) && !['.png', '.jpg', '.jpeg', '.webp'].some(ext => fileName.endsWith(ext))) {
+      setUploadError('Formato no admitido. Solo se permiten imágenes PNG, JPG o WEBP.');
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      return;
+    }
+
+    // Validación de tamaño máx 5 MB
+    const MAX_SIZE = 5 * 1024 * 1024;
+    if (file.size > MAX_SIZE) {
+      setUploadError(`La imagen supera el límite de 5 MB (${(file.size / (1024 * 1024)).toFixed(1)} MB).`);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      return;
+    }
+
+    setUploadError('');
+    const previewUrl = URL.createObjectURL(file);
+    onChange({
+      avatarKey: undefined,
+      avatarUrl: previewUrl,
+      file,
+    });
+  };
+
+  const handleRemoveFile = () => {
+    if (fileInputRef.current) fileInputRef.current.value = '';
+    onChange({ avatarKey: selectedKey, avatarUrl: undefined, file: null });
+    setUploadError('');
   };
 
   const currentDisplay = getAvatarDisplay(selectedKey, selectedUrl, 'U');
@@ -49,7 +98,7 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
               src={currentDisplay.src}
               alt="Avatar seleccionado"
               className="w-full h-full object-cover"
-              onError={() => setUrlError('No se pudo cargar la imagen desde la URL proporcionada')}
+              onError={() => setUrlError('No se pudo cargar la imagen')}
             />
           ) : currentDisplay.type === 'preset' ? (
             <div
@@ -70,32 +119,46 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
             Tu Avatar de Perfil
           </h4>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Elige una ilustración prediseñada o vincula una imagen segura por URL.
+            Sube tu foto personal, elige una ilustración o vincula una imagen por URL.
           </p>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+      <div className="flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
         <button
           type="button"
           onClick={() => setActiveTab('presets')}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
             activeTab === 'presets'
               ? 'bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
           }`}
         >
           <Sparkles className="w-3.5 h-3.5" />
           Galería Ilustrada (12)
         </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('upload')}
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+            activeTab === 'upload'
+              ? 'bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+          }`}
+        >
+          <Upload className="w-3.5 h-3.5" />
+          Subir Foto (PNG, JPG, WEBP)
+        </button>
+
         <button
           type="button"
           onClick={() => setActiveTab('url')}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
             activeTab === 'url'
               ? 'bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
           }`}
         >
           <Link className="w-3.5 h-3.5" />
@@ -104,10 +167,10 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
       </div>
 
       {/* Contenido según tab */}
-      {activeTab === 'presets' ? (
+      {activeTab === 'presets' && (
         <div className="grid grid-cols-4 sm:grid-cols-6 gap-3 pt-2">
           {PRESET_AVATARS.map((avatar) => {
-            const isSelected = selectedKey === avatar.key && !selectedUrl;
+            const isSelected = selectedKey === avatar.key && !selectedUrl && !pendingFile;
             return (
               <button
                 key={avatar.key}
@@ -136,7 +199,64 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
             );
           })}
         </div>
-      ) : (
+      )}
+
+      {activeTab === 'upload' && (
+        <div className="pt-2 space-y-3">
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            onChange={handleFileChange}
+            className="hidden"
+            id="avatar-file-upload"
+          />
+
+          <div
+            onClick={() => fileInputRef.current?.click()}
+            className="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-primary-500 dark:hover:border-primary-500 rounded-2xl p-6 text-center cursor-pointer transition-colors bg-slate-50/50 dark:bg-slate-800/30 hover:bg-primary-50/30 dark:hover:bg-primary-950/20"
+          >
+            <div className="w-12 h-12 rounded-full bg-primary-100 dark:bg-primary-900/50 text-primary-600 dark:text-primary-300 mx-auto flex items-center justify-center mb-2">
+              <Upload className="w-6 h-6" />
+            </div>
+            <p className="text-xs font-bold text-slate-800 dark:text-slate-200">
+              Haz clic para seleccionar tu foto de perfil
+            </p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+              Admite PNG, JPG o WEBP (máx. 5 MB). Se redimensionará automáticamente a 256 px.
+            </p>
+            <p className="text-[10px] text-rose-500 font-semibold mt-0.5">
+              Sin SVG por motivos de seguridad.
+            </p>
+          </div>
+
+          {pendingFile && (
+            <div className="flex items-center justify-between p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+              <div className="flex items-center gap-2 truncate">
+                <ImageIcon className="w-4 h-4 text-primary-600 flex-shrink-0" />
+                <span className="truncate font-medium">{pendingFile.name}</span>
+                <span className="text-[10px] text-slate-400 flex-shrink-0">
+                  ({(pendingFile.size / 1024).toFixed(1)} KB)
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={handleRemoveFile}
+                className="text-slate-400 hover:text-rose-500 p-1"
+                title="Quitar foto"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          )}
+
+          {uploadError && (
+            <p className="text-xs text-rose-500 font-medium">{uploadError}</p>
+          )}
+        </div>
+      )}
+
+      {activeTab === 'url' && (
         <div className="pt-2 space-y-3">
           <div>
             <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
@@ -164,7 +284,7 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
             {urlError && <p className="mt-1 text-xs text-rose-500">{urlError}</p>}
           </div>
           <p className="text-[11px] text-slate-400">
-            Por seguridad, solo se admiten URLs seguras (HTTPS). No se requiere subir archivos.
+            Por seguridad, solo se admiten URLs seguras (HTTPS).
           </p>
         </div>
       )}

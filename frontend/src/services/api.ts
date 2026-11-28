@@ -187,6 +187,15 @@ export const usersApi = {
     avatarKey?: string;
     avatarUrl?: string;
   }) => api.patch<User>('/usuarios/perfil', data).then((res) => res.data),
+  uploadAvatar: (file: File) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    return api
+      .post<{ avatarUrl: string; user: User }>('/usuarios/avatar', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      })
+      .then((res) => res.data);
+  },
 };
 
 // Doctores y Especialidades (Público + Admin)

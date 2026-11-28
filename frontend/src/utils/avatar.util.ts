@@ -30,7 +30,7 @@ export function getAvatarDisplay(
   avatarUrl?: string,
   userName?: string
 ): AvatarDisplay {
-  if (avatarUrl && avatarUrl.startsWith('https://')) {
+  if (avatarUrl && (avatarUrl.startsWith('https://') || avatarUrl.startsWith('data:image/'))) {
     return { type: 'url', src: avatarUrl };
   }
   if (avatarKey) {
