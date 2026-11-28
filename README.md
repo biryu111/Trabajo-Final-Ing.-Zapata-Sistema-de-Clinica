@@ -125,3 +125,14 @@ Para mitigar ataques de fuerza bruta y credential stuffing con persistencia ató
 
 ### 5. Limitación Conocida y Mitigación Futura
 - **Almacenamiento de tokens en Frontend:** En la arquitectura actual los tokens residen en `localStorage`. Como mitigación planificada para futuras versiones, los tokens de refresco migrarán a cookies `httpOnly; SameSite=Strict; Secure` para blindaje total contra vectores XSS.
+
+---
+
+## 📧 Verificación de Correo (Resend) y Recuperación de Contraseña (Fase 6)
+
+Para garantizar que todas las cuentas pertenezcan a correos reales y accesibles:
+- **Migración No Destructiva (`20261128000000_fase6_verificacion_correo_resend`):** Añade el modelo `CodigoCorreo` y marca como verificadas (`emailVerificadoEn = CURRENT_TIMESTAMP`) a todas las cuentas preexistentes para garantizar acceso continuo del administrador y usuarios de prueba.
+- **Cuentas Demo:** Las cuentas marcadas con `esDemo: true` nunca requieren verificación de correo electrónico.
+- **Códigos de 6 Dígitos Seguros:** Códigos numéricos de 6 dígitos generados criptográficamente (`crypto.randomInt`), almacenados exclusivamente en hash HMAC-SHA256 con pimienta de servidor (`EMAIL_CODE_PEPPER`), validez de 15 minutos, de un solo uso y con invalidación automática tras 5 intentos fallidos.
+- **Anti-Abuso & Privacidad:** Respuestas genéricas en reenvío y olvido de contraseña para evitar enumeración de usuarios, espera de 60 segundos entre reenvíos y límite de 5 envíos por hora.
+

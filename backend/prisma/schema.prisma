@@ -48,6 +48,11 @@ enum TipoNoticia {
   NOVEDAD
 }
 
+enum PropositoCodigo {
+  VERIFICAR_CORREO
+  RESTABLECER_PASSWORD
+}
+
 model Usuario {
   id                  String         @id @default(uuid())
   nombre              String
@@ -82,9 +87,25 @@ model Usuario {
   citas               Cita[]         @relation("PacienteCitas")
   doctorPerfil        Doctor?        @relation("UsuarioDoctor")
   recoveryCodes       RecoveryCode[]
+  codigosCorreo       CodigoCorreo[]
   notificaciones      Notificacion[]
   sugerencias         Sugerencia[]
   pagos               Pago[]
+}
+
+model CodigoCorreo {
+  id          String          @id @default(uuid())
+  usuarioId   String
+  proposito   PropositoCodigo
+  codigoHash  String
+  expiraEn    DateTime
+  intentos    Int             @default(0)
+  usadoEn     DateTime?
+  creadoEn    DateTime        @default(now())
+
+  usuario     Usuario         @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId, proposito, creadoEn])
 }
 
 model RecoveryCode {
