@@ -7,6 +7,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ToastContainer } from './components/ToastContainer';
 import { ProtectedRoute } from './components/ProtectedRoute';
+import { AdminLayout } from './components/AdminLayout';
 import { UniversityNoticeBanner } from './components/UniversityNoticeBanner';
 import { CookieBanner } from './components/CookieBanner';
 
@@ -55,6 +56,12 @@ import { AdminCambiosTemporalesPage } from './pages/admin/AdminCambiosTemporales
 import { AdminAuditoriaPage } from './pages/admin/AdminAuditoriaPage';
 import { AdminAjustesPage } from './pages/admin/AdminAjustesPage';
 import { AdminGananciasPage } from './pages/admin/AdminGananciasPage';
+
+const AdminRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <ProtectedRoute requiredRole="ADMIN">
+    <AdminLayout>{children}</AdminLayout>
+  </ProtectedRoute>
+);
 
 const AnimatedRoutes: React.FC = () => {
   const location = useLocation();
@@ -197,89 +204,89 @@ const AnimatedRoutes: React.FC = () => {
           <Route
             path="/admin/dashboard"
             element={
-              <ProtectedRoute requiredRole="ADMIN">
+              <AdminRoute>
                 <AdminDashboard />
-              </ProtectedRoute>
+              </AdminRoute>
             }
           />
           <Route
             path="/admin/analytics"
             element={
-              <ProtectedRoute requiredRole="ADMIN">
+              <AdminRoute>
                 <AdminAnalyticsPage />
-              </ProtectedRoute>
+              </AdminRoute>
             }
           />
           <Route
             path="/admin/doctores"
             element={
-              <ProtectedRoute requiredRole="ADMIN">
+              <AdminRoute>
                 <AdminDoctoresPage />
-              </ProtectedRoute>
+              </AdminRoute>
             }
           />
           <Route
             path="/admin/citas"
             element={
-              <ProtectedRoute requiredRole="ADMIN">
+              <AdminRoute>
                 <AdminCitasPage />
-              </ProtectedRoute>
+              </AdminRoute>
             }
           />
           <Route
             path="/admin/usuarios"
             element={
-              <ProtectedRoute requiredRole="ADMIN">
+              <AdminRoute>
                 <AdminUsuariosPage />
-              </ProtectedRoute>
+              </AdminRoute>
             }
           />
           <Route
             path="/admin/noticias"
             element={
-              <ProtectedRoute requiredRole="ADMIN">
+              <AdminRoute>
                 <AdminNoticiasPage />
-              </ProtectedRoute>
+              </AdminRoute>
             }
           />
           <Route
             path="/admin/sugerencias"
             element={
-              <ProtectedRoute requiredRole="ADMIN">
+              <AdminRoute>
                 <AdminSugerenciasPage />
-              </ProtectedRoute>
+              </AdminRoute>
             }
           />
           <Route
             path="/admin/cambios-temporales"
             element={
-              <ProtectedRoute requiredRole="ADMIN">
+              <AdminRoute>
                 <AdminCambiosTemporalesPage />
-              </ProtectedRoute>
+              </AdminRoute>
             }
           />
           <Route
             path="/admin/auditoria"
             element={
-              <ProtectedRoute requiredRole="ADMIN">
+              <AdminRoute>
                 <AdminAuditoriaPage />
-              </ProtectedRoute>
+              </AdminRoute>
             }
           />
           <Route
             path="/admin/ajustes"
             element={
-              <ProtectedRoute requiredRole="ADMIN">
+              <AdminRoute>
                 <AdminAjustesPage />
-              </ProtectedRoute>
+              </AdminRoute>
             }
           />
           <Route
             path="/admin/ganancias"
             element={
-              <ProtectedRoute requiredRole="ADMIN">
+              <AdminRoute>
                 <AdminGananciasPage />
-              </ProtectedRoute>
+              </AdminRoute>
             }
           />
 
