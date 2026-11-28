@@ -20,6 +20,11 @@ import {
   Sparkles,
   MapPin,
   Users,
+  Newspaper,
+  RotateCcw,
+  FileText,
+  Settings,
+  ChevronDown,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { NotificationBell } from './NotificationBell';
@@ -158,20 +163,80 @@ export const Navbar: React.FC = () => {
                   <Shield className="w-3.5 h-3.5 text-amber-600" />
                   <span>Admin</span>
                 </Link>
-                <Link
-                  to="/admin/analytics"
-                  title="Analíticas"
-                  className="p-1.5 text-slate-600 dark:text-slate-300 hover:text-emerald-600 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                >
-                  <TrendingUp className="w-4 h-4" />
-                </Link>
-                <Link
-                  to="/admin/ganancias"
-                  title="Ganancias"
-                  className="p-1.5 text-slate-600 dark:text-slate-300 hover:text-emerald-600 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                >
-                  <DollarSign className="w-4 h-4" />
-                </Link>
+
+                <div className="relative group">
+                  <button
+                    type="button"
+                    className="text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-amber-600 dark:hover:text-amber-400 px-2.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 flex items-center gap-1 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                  >
+                    <span>Gestión</span>
+                    <ChevronDown className="w-3 h-3 text-slate-400 group-hover:rotate-180 transition-transform" />
+                  </button>
+
+                  <div className="absolute right-0 top-full mt-1.5 w-56 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl py-2 hidden group-hover:block z-50 animate-in fade-in-50 zoom-in-95">
+                    <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                      Administración Clínica
+                    </div>
+                    <Link
+                      to="/admin/sugerencias"
+                      className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    >
+                      <MessageSquarePlus className="w-4 h-4 text-emerald-500" />
+                      <span>Sugerencias</span>
+                    </Link>
+                    <Link
+                      to="/admin/noticias"
+                      className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    >
+                      <Newspaper className="w-4 h-4 text-blue-500" />
+                      <span>Noticias y Banners</span>
+                    </Link>
+                    <Link
+                      to="/admin/cambios-temporales"
+                      className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    >
+                      <RotateCcw className="w-4 h-4 text-amber-500" />
+                      <span>Cambios Temporales</span>
+                    </Link>
+                    <Link
+                      to="/admin/auditoria"
+                      className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    >
+                      <FileText className="w-4 h-4 text-purple-500" />
+                      <span>Auditoría</span>
+                    </Link>
+                    <Link
+                      to="/admin/ajustes"
+                      className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    >
+                      <Settings className="w-4 h-4 text-rose-500" />
+                      <span>Ajustes</span>
+                    </Link>
+
+                    <div className="border-t border-slate-100 dark:border-slate-800 my-1" />
+                    <Link
+                      to="/admin/usuarios"
+                      className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    >
+                      <Users className="w-4 h-4 text-indigo-500" />
+                      <span>Usuarios y Roles</span>
+                    </Link>
+                    <Link
+                      to="/admin/analytics"
+                      className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    >
+                      <TrendingUp className="w-4 h-4 text-teal-500" />
+                      <span>Analíticas</span>
+                    </Link>
+                    <Link
+                      to="/admin/ganancias"
+                      className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    >
+                      <DollarSign className="w-4 h-4 text-green-500" />
+                      <span>Ganancias</span>
+                    </Link>
+                  </div>
+                </div>
               </div>
             )}
 
@@ -384,34 +449,80 @@ export const Navbar: React.FC = () => {
             )}
 
             {user?.rol === 'ADMIN' && (
-              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2">
+              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+                <span className="block px-2 text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                  Panel Administrador
+                </span>
                 <Link
                   to="/admin/dashboard"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block py-2 text-sm font-semibold text-amber-700"
+                  className="block py-1.5 px-2 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-amber-600"
                 >
-                  Panel Administrador
+                  Dashboard Principal
                 </Link>
                 <Link
-                  to="/admin/analytics"
+                  to="/admin/sugerencias"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block py-2 text-sm font-semibold text-slate-700 dark:text-slate-300"
+                  className="flex items-center gap-2 py-1.5 px-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-emerald-600"
                 >
-                  Analíticas
+                  <MessageSquarePlus className="w-3.5 h-3.5 text-emerald-500" />
+                  <span>Sugerencias</span>
                 </Link>
                 <Link
-                  to="/admin/ganancias"
+                  to="/admin/noticias"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block py-2 text-sm font-semibold text-slate-700 dark:text-slate-300"
+                  className="flex items-center gap-2 py-1.5 px-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-blue-600"
                 >
-                  Ganancias y Finanzas
+                  <Newspaper className="w-3.5 h-3.5 text-blue-500" />
+                  <span>Noticias</span>
+                </Link>
+                <Link
+                  to="/admin/cambios-temporales"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-2 py-1.5 px-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-amber-600"
+                >
+                  <RotateCcw className="w-3.5 h-3.5 text-amber-500" />
+                  <span>Cambios Temporales</span>
+                </Link>
+                <Link
+                  to="/admin/auditoria"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-2 py-1.5 px-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-purple-600"
+                >
+                  <FileText className="w-3.5 h-3.5 text-purple-500" />
+                  <span>Auditoría</span>
+                </Link>
+                <Link
+                  to="/admin/ajustes"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-2 py-1.5 px-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-rose-600"
+                >
+                  <Settings className="w-3.5 h-3.5 text-rose-500" />
+                  <span>Ajustes</span>
                 </Link>
                 <Link
                   to="/admin/usuarios"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block py-2 text-sm font-semibold text-slate-700 dark:text-slate-300"
+                  className="flex items-center gap-2 py-1.5 px-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-indigo-600"
                 >
-                  Usuarios y Roles
+                  <Users className="w-3.5 h-3.5 text-indigo-500" />
+                  <span>Usuarios y Roles</span>
+                </Link>
+                <Link
+                  to="/admin/analytics"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-2 py-1.5 px-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-teal-600"
+                >
+                  <TrendingUp className="w-3.5 h-3.5 text-teal-500" />
+                  <span>Analíticas</span>
+                </Link>
+                <Link
+                  to="/admin/ganancias"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-2 py-1.5 px-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-green-600"
+                >
+                  <DollarSign className="w-3.5 h-3.5 text-green-500" />
+                  <span>Ganancias</span>
                 </Link>
               </div>
             )}
