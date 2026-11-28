@@ -17,6 +17,7 @@ import { SugerenciasModule } from './sugerencias/sugerencias.module';
 import { NoticiasModule } from './noticias/noticias.module';
 import { DoctorPortalModule } from './doctor/doctor.module';
 import { PagosModule } from './pagos/pagos.module';
+import { EmailModule } from './email/email.module';
 import { MaintenanceGuard } from './common/guards/maintenance.guard';
 
 @Module({
@@ -44,6 +45,7 @@ import { MaintenanceGuard } from './common/guards/maintenance.guard';
     NoticiasModule,
     DoctorPortalModule,
     PagosModule,
+    EmailModule,
   ],
   controllers: [AppController],
   providers: [
