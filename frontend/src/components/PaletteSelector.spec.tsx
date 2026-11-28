@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { render, screen, fireEvent, act, waitFor } from '@testing-library/react';
 import React from 'react';
 import { ThemeProvider, useTheme, PALETTES } from '../context/ThemeContext';
 import { PaletteSelector } from './PaletteSelector';
@@ -102,5 +102,44 @@ describe('PaletteSelector & ThemeContext (8 Paletas x Claro/Oscuro con Contraste
     expect(screen.getByTestId('current-palette').textContent).toBe('medianoche');
     expect(document.documentElement.getAttribute('data-palette')).toBe('medianoche');
     expect(document.documentElement.style.getPropertyValue('--color-primary-600')).toBe('#4f46e5');
+  });
+
+  it('abre al pasar el puntero (mouseEnter), cierra con retardo de 250ms (mouseLeave) y cierra con Esc', async () => {
+    vi.useFakeTimers();
+
+    render(
+      <ThemeProvider>
+        <TestConsumer />
+      </ThemeProvider>
+    );
+
+    const toggleBtn = screen.getByRole('button', { name: /Seleccionar paleta de color/i });
+    const container = toggleBtn.parentElement!;
+
+    // Pasar puntero abre el menú
+    fireEvent.mouseEnter(container);
+    expect(screen.getByText(/Paletas de Color/i)).toBeInTheDocument();
+
+    // Salir el mouse no cierra inmediatamente
+    fireEvent.mouseLeave(container);
+    expect(toggleBtn).toHaveAttribute('aria-expanded', 'true');
+
+    // Avanzar 260ms cierra el menú
+    act(() => {
+      vi.advanceTimersByTime(260);
+    });
+    expect(toggleBtn).toHaveAttribute('aria-expanded', 'false');
+
+    // Reabrir con click
+    fireEvent.click(toggleBtn);
+    expect(toggleBtn).toHaveAttribute('aria-expanded', 'true');
+
+    // Cerrar con Escape
+    act(() => {
+      fireEvent.keyDown(document, { key: 'Escape' });
+    });
+    expect(toggleBtn).toHaveAttribute('aria-expanded', 'false');
+
+    vi.useRealTimers();
   });
 });

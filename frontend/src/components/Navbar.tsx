@@ -36,6 +36,59 @@ export const Navbar: React.FC = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [adminMenuOpen, setAdminMenuOpen] = useState(false);
+  const adminMenuTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const adminMenuContainerRef = useRef<HTMLDivElement>(null);
+
+  const handleAdminMenuEnter = () => {
+    if (adminMenuTimeoutRef.current) {
+      clearTimeout(adminMenuTimeoutRef.current);
+      adminMenuTimeoutRef.current = null;
+    }
+    setAdminMenuOpen(true);
+  };
+
+  const handleAdminMenuLeave = () => {
+    if (adminMenuTimeoutRef.current) {
+      clearTimeout(adminMenuTimeoutRef.current);
+    }
+    adminMenuTimeoutRef.current = setTimeout(() => {
+      setAdminMenuOpen(false);
+    }, 250);
+  };
+
+  const handleAdminMenuToggle = () => {
+    if (adminMenuTimeoutRef.current) {
+      clearTimeout(adminMenuTimeoutRef.current);
+      adminMenuTimeoutRef.current = null;
+    }
+    setAdminMenuOpen((prev) => !prev);
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setAdminMenuOpen(false);
+      }
+    };
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        adminMenuContainerRef.current &&
+        !adminMenuContainerRef.current.contains(e.target as Node)
+      ) {
+        setAdminMenuOpen(false);
+      }
+    };
+
+    if (adminMenuOpen) {
+      document.addEventListener('keydown', handleKeyDown);
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [adminMenuOpen]);
 
   const handleLogout = async () => {
     await logout();
@@ -165,78 +218,102 @@ export const Navbar: React.FC = () => {
                   <span>Admin</span>
                 </Link>
 
-                <div className="relative group">
+                <div
+                  ref={adminMenuContainerRef}
+                  onMouseEnter={handleAdminMenuEnter}
+                  onMouseLeave={handleAdminMenuLeave}
+                  className="relative"
+                >
                   <button
                     type="button"
+                    onClick={handleAdminMenuToggle}
+                    aria-expanded={adminMenuOpen}
+                    aria-label="Menú Gestión Administrador"
                     className="text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-amber-600 dark:hover:text-amber-400 px-2.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 flex items-center gap-1 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
                   >
                     <span>Gestión</span>
-                    <ChevronDown className="w-3 h-3 text-slate-400 group-hover:rotate-180 transition-transform" />
+                    <ChevronDown
+                      className={`w-3 h-3 text-slate-400 transition-transform ${
+                        adminMenuOpen ? 'rotate-180 text-amber-500' : ''
+                      }`}
+                    />
                   </button>
 
-                  <div className="absolute right-0 top-full mt-1.5 w-56 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl py-2 hidden group-hover:block z-50 animate-in fade-in-50 zoom-in-95">
-                    <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                      Administración Clínica
-                    </div>
-                    <Link
-                      to="/admin/sugerencias"
-                      className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                    >
-                      <MessageSquarePlus className="w-4 h-4 text-emerald-500" />
-                      <span>Sugerencias</span>
-                    </Link>
-                    <Link
-                      to="/admin/noticias"
-                      className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                    >
-                      <Newspaper className="w-4 h-4 text-blue-500" />
-                      <span>Noticias y Banners</span>
-                    </Link>
-                    <Link
-                      to="/admin/cambios-temporales"
-                      className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                    >
-                      <RotateCcw className="w-4 h-4 text-amber-500" />
-                      <span>Cambios Temporales</span>
-                    </Link>
-                    <Link
-                      to="/admin/auditoria"
-                      className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                    >
-                      <FileText className="w-4 h-4 text-purple-500" />
-                      <span>Auditoría</span>
-                    </Link>
-                    <Link
-                      to="/admin/ajustes"
-                      className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                    >
-                      <Settings className="w-4 h-4 text-rose-500" />
-                      <span>Ajustes</span>
-                    </Link>
+                  {adminMenuOpen && (
+                    <div className="absolute right-0 top-full pt-1 z-50">
+                      <div className="w-56 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl py-2 animate-in fade-in-50 zoom-in-95">
+                        <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                          Administración Clínica
+                        </div>
+                        <Link
+                          to="/admin/sugerencias"
+                          onClick={() => setAdminMenuOpen(false)}
+                          className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        >
+                          <MessageSquarePlus className="w-4 h-4 text-emerald-500" />
+                          <span>Sugerencias</span>
+                        </Link>
+                        <Link
+                          to="/admin/noticias"
+                          onClick={() => setAdminMenuOpen(false)}
+                          className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        >
+                          <Newspaper className="w-4 h-4 text-blue-500" />
+                          <span>Noticias y Banners</span>
+                        </Link>
+                        <Link
+                          to="/admin/cambios-temporales"
+                          onClick={() => setAdminMenuOpen(false)}
+                          className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        >
+                          <RotateCcw className="w-4 h-4 text-amber-500" />
+                          <span>Cambios Temporales</span>
+                        </Link>
+                        <Link
+                          to="/admin/auditoria"
+                          onClick={() => setAdminMenuOpen(false)}
+                          className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        >
+                          <FileText className="w-4 h-4 text-purple-500" />
+                          <span>Auditoría</span>
+                        </Link>
+                        <Link
+                          to="/admin/ajustes"
+                          onClick={() => setAdminMenuOpen(false)}
+                          className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        >
+                          <Settings className="w-4 h-4 text-rose-500" />
+                          <span>Ajustes</span>
+                        </Link>
 
-                    <div className="border-t border-slate-100 dark:border-slate-800 my-1" />
-                    <Link
-                      to="/admin/usuarios"
-                      className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                    >
-                      <Users className="w-4 h-4 text-indigo-500" />
-                      <span>Usuarios y Roles</span>
-                    </Link>
-                    <Link
-                      to="/admin/analytics"
-                      className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                    >
-                      <TrendingUp className="w-4 h-4 text-teal-500" />
-                      <span>Analíticas</span>
-                    </Link>
-                    <Link
-                      to="/admin/ganancias"
-                      className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                    >
-                      <DollarSign className="w-4 h-4 text-green-500" />
-                      <span>Ganancias</span>
-                    </Link>
-                  </div>
+                        <div className="border-t border-slate-100 dark:border-slate-800 my-1" />
+                        <Link
+                          to="/admin/usuarios"
+                          onClick={() => setAdminMenuOpen(false)}
+                          className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        >
+                          <Users className="w-4 h-4 text-indigo-500" />
+                          <span>Usuarios y Roles</span>
+                        </Link>
+                        <Link
+                          to="/admin/analytics"
+                          onClick={() => setAdminMenuOpen(false)}
+                          className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        >
+                          <TrendingUp className="w-4 h-4 text-teal-500" />
+                          <span>Analíticas</span>
+                        </Link>
+                        <Link
+                          to="/admin/ganancias"
+                          onClick={() => setAdminMenuOpen(false)}
+                          className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        >
+                          <DollarSign className="w-4 h-4 text-green-500" />
+                          <span>Ganancias</span>
+                        </Link>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             )}
