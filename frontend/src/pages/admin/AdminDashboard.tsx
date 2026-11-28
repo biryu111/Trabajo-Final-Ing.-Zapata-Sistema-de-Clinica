@@ -25,7 +25,12 @@ import {
   UserCheck,
 } from 'lucide-react';
 
-const COLORS = ['#2ECC71', '#FACC15', '#FB7185', '#3B82F6'];
+const COLORS = [
+  'var(--color-primary-500, #2ECC71)',
+  'var(--color-secondary-500, #14B8A6)',
+  'var(--color-accent-400, #FB7185)',
+  '#FACC15',
+];
 
 export const AdminDashboard: React.FC = () => {
   const { showToast } = useAuth();
@@ -172,7 +177,7 @@ export const AdminDashboard: React.FC = () => {
                 <XAxis dataKey="nombre" stroke="#64748b" fontSize={11} />
                 <YAxis stroke="#64748b" fontSize={11} />
                 <Tooltip />
-                <Bar dataKey="totalCitas" fill="#16A34A" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="totalCitas" fill="var(--color-primary-600, #16A34A)" radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

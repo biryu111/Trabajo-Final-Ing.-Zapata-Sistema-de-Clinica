@@ -28,7 +28,12 @@ import {
   BarChart2,
 } from 'lucide-react';
 
-const DONUT_COLORS = ['#3b82f6', '#10b981', '#ef4444', '#f59e0b'];
+const DONUT_COLORS = [
+  'var(--color-primary-500, #10b981)',
+  'var(--color-secondary-500, #14b8a6)',
+  'var(--color-accent-500, #0284c7)',
+  '#f59e0b',
+];
 
 export const AdminAnalyticsPage: React.FC = () => {
   const [data, setData] = useState<AnalyticsData | null>(null);
@@ -178,7 +183,7 @@ export const AdminAnalyticsPage: React.FC = () => {
                   type="monotone"
                   dataKey="cantidad"
                   name="Citas"
-                  stroke="#0284c7"
+                  stroke="var(--color-primary-600, #0284c7)"
                   strokeWidth={3}
                   dot={{ r: 4 }}
                   activeDot={{ r: 6 }}
@@ -236,7 +241,7 @@ export const AdminAnalyticsPage: React.FC = () => {
                 <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11 }} />
                 <YAxis dataKey="nombre" type="category" tick={{ fontSize: 11 }} width={120} />
                 <Tooltip />
-                <Bar dataKey="cantidad" name="Consultas" fill="#10b981" radius={[0, 8, 8, 0]} />
+                <Bar dataKey="cantidad" name="Consultas" fill="var(--color-primary-500, #10b981)" radius={[0, 8, 8, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -278,7 +283,7 @@ export const AdminAnalyticsPage: React.FC = () => {
               <XAxis dataKey="hora" tick={{ fontSize: 11 }} />
               <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
               <Tooltip />
-              <Bar dataKey="cantidad" name="Citas por Hora" fill="#6366f1" radius={[8, 8, 0, 0]} />
+              <Bar dataKey="cantidad" name="Citas por Hora" fill="var(--color-secondary-600, #6366f1)" radius={[8, 8, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

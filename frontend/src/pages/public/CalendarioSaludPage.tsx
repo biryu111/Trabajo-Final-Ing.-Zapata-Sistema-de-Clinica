@@ -73,7 +73,7 @@ export const CalendarioSaludPage: React.FC = () => {
             >
               <div
                 className="absolute top-0 left-0 right-0 h-1.5"
-                style={{ backgroundColor: ev.color || '#10B981' }}
+                style={{ backgroundColor: ev.color || 'var(--color-primary-500, #10B981)' }}
               />
 
               <div className="space-y-3">

@@ -25,7 +25,16 @@ import {
 import { adminApi } from '../../services/api';
 import { GananciasData } from '../../types';
 
-const COLORS = ['#10B981', '#06B6D4', '#6366F1', '#EC4899', '#F59E0B', '#8B5CF6', '#3B82F6', '#14B8A6'];
+const COLORS = [
+  'var(--color-primary-500, #10B981)',
+  'var(--color-secondary-500, #06B6D4)',
+  'var(--color-accent-500, #6366F1)',
+  'var(--color-primary-700, #047857)',
+  '#F59E0B',
+  '#8B5CF6',
+  '#3B82F6',
+  'var(--color-secondary-600, #14B8A6)',
+];
 
 export const AdminGananciasPage: React.FC = () => {
   const [data, setData] = useState<GananciasData | null>(null);
@@ -200,8 +209,8 @@ export const AdminGananciasPage: React.FC = () => {
                   <AreaChart data={data.serie}>
                     <defs>
                       <linearGradient id="colorIngresos" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#10B981" stopOpacity={0.4} />
-                        <stop offset="95%" stopColor="#10B981" stopOpacity={0.0} />
+                        <stop offset="5%" stopColor="var(--color-primary-500, #10B981)" stopOpacity={0.4} />
+                        <stop offset="95%" stopColor="var(--color-primary-500, #10B981)" stopOpacity={0.0} />
                       </linearGradient>
                     </defs>
                     <XAxis
@@ -232,7 +241,7 @@ export const AdminGananciasPage: React.FC = () => {
                     <Area
                       type="monotone"
                       dataKey="total"
-                      stroke="#10B981"
+                      stroke="var(--color-primary-500, #10B981)"
                       strokeWidth={3}
                       fillOpacity={1}
                       fill="url(#colorIngresos)"

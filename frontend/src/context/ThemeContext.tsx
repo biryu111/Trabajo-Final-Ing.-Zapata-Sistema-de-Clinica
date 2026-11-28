@@ -291,6 +291,17 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     root.style.setProperty('--color-secondary-500', colors.secondary500);
     root.style.setProperty('--color-secondary-600', colors.secondary600);
     root.style.setProperty('--color-secondary-700', colors.secondary700);
+    root.style.setProperty('--color-accent-400', colors[400]);
+    root.style.setProperty('--color-accent-500', colors.secondary500);
+    root.style.setProperty('--color-accent-600', colors.secondary600);
+
+    const hexToRgb = (hex: string) => {
+      const clean = hex.replace('#', '');
+      const bigint = parseInt(clean, 16);
+      return `${(bigint >> 16) & 255}, ${(bigint >> 8) & 255}, ${bigint & 255}`;
+    };
+    root.style.setProperty('--color-primary-rgb', hexToRgb(colors[600]));
+    root.style.setProperty('--color-secondary-rgb', hexToRgb(colors.secondary600));
   }, [palette]);
 
   const toggleTheme = () => {

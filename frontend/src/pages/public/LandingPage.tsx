@@ -255,7 +255,7 @@ export const LandingPage: React.FC = () => {
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
                 Tu salud en manos de{' '}
-                <span className="bg-gradient-to-r from-emerald-600 via-teal-500 to-sky-600 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-primary-600 via-secondary-500 to-accent-500 bg-clip-text text-transparent">
                   especialistas dedicados
                 </span>
               </h1>
@@ -828,7 +828,7 @@ export const LandingPage: React.FC = () => {
 
       {/* 10. Llamada Final (CTA) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-700 text-white p-8 sm:p-12 lg:p-16 text-center shadow-xl relative overflow-hidden">
+        <div className="rounded-3xl bg-gradient-to-r from-primary-600 via-secondary-600 to-accent-600 text-white p-8 sm:p-12 lg:p-16 text-center shadow-xl relative overflow-hidden">
           <div className="relative z-10 max-w-2xl mx-auto space-y-4">
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
               ¿Listo para probar la plataforma de gestión clínica?
