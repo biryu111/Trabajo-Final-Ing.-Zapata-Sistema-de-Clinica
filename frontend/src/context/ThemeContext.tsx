@@ -17,6 +17,13 @@ export type Palette =
   | 'jardin-lavanda'
   | 'galaxia';
 
+export interface BackgroundThemeColors {
+  from: string;
+  via: string;
+  to: string;
+  glow: string;
+}
+
 export interface PaletteOption {
   id: Palette;
   name: string;
@@ -42,6 +49,10 @@ export interface PaletteOption {
     accent400?: string;
     accent500?: string;
     accent600?: string;
+  };
+  background: {
+    light: BackgroundThemeColors;
+    dark: BackgroundThemeColors;
   };
 }
 
@@ -69,6 +80,10 @@ export const PALETTES: PaletteOption[] = [
       secondary600: '#0d9488',
       secondary700: '#0f766e',
     },
+    background: {
+      light: { from: '#ecfdf5', via: '#f0fdfa', to: '#f8fafc', glow: '#d1fae5' },
+      dark: { from: '#022c22', via: '#042f2e', to: '#02120e', glow: '#064e3b' },
+    },
   },
   {
     id: 'oceano',
@@ -92,6 +107,10 @@ export const PALETTES: PaletteOption[] = [
       secondary500: '#06b6d4',
       secondary600: '#0891b2',
       secondary700: '#0e7490',
+    },
+    background: {
+      light: { from: '#f0f9ff', via: '#ecfeff', to: '#f8fafc', glow: '#e0f2fe' },
+      dark: { from: '#082f49', via: '#083344', to: '#031321', glow: '#0c4a6e' },
     },
   },
   {
@@ -117,6 +136,10 @@ export const PALETTES: PaletteOption[] = [
       secondary600: '#d97706',
       secondary700: '#b45309',
     },
+    background: {
+      light: { from: '#fff7ed', via: '#fefce8', to: '#fafaf9', glow: '#ffedd5' },
+      dark: { from: '#2c0f05', via: '#2c1a05', to: '#140702', glow: '#431407' },
+    },
   },
   {
     id: 'violeta',
@@ -140,6 +163,10 @@ export const PALETTES: PaletteOption[] = [
       secondary500: '#6366f1',
       secondary600: '#4f46e5',
       secondary700: '#4338ca',
+    },
+    background: {
+      light: { from: '#f5f3ff', via: '#eef2ff', to: '#fafafa', glow: '#ede9fe' },
+      dark: { from: '#1e0b3d', via: '#171042', to: '#0c041c', glow: '#2e1065' },
     },
   },
   {
@@ -165,6 +192,10 @@ export const PALETTES: PaletteOption[] = [
       secondary600: '#059669',
       secondary700: '#047857',
     },
+    background: {
+      light: { from: '#f0fdf4', via: '#ecfdf5', to: '#f8fafc', glow: '#dcfce7' },
+      dark: { from: '#042612', via: '#03271a', to: '#021207', glow: '#052e16' },
+    },
   },
   {
     id: 'rosa',
@@ -188,6 +219,10 @@ export const PALETTES: PaletteOption[] = [
       secondary500: '#ec4899',
       secondary600: '#db2777',
       secondary700: '#be185d',
+    },
+    background: {
+      light: { from: '#fff1f2', via: '#fdf2f8', to: '#fafaf9', glow: '#ffe4e6' },
+      dark: { from: '#310310', via: '#2e051a', to: '#170107', glow: '#4c0519' },
     },
   },
   {
@@ -213,6 +248,10 @@ export const PALETTES: PaletteOption[] = [
       secondary600: '#b45309',
       secondary700: '#92400e',
     },
+    background: {
+      light: { from: '#fefce8', via: '#fffbeb', to: '#fafaf9', glow: '#fef9c3' },
+      dark: { from: '#2b1704', via: '#2b1a03', to: '#140a02', glow: '#422006' },
+    },
   },
   {
     id: 'medianoche',
@@ -236,6 +275,10 @@ export const PALETTES: PaletteOption[] = [
       secondary500: '#3b82f6',
       secondary600: '#2563eb',
       secondary700: '#1d4ed8',
+    },
+    background: {
+      light: { from: '#eef2ff', via: '#eff6ff', to: '#f8fafc', glow: '#e0e7ff' },
+      dark: { from: '#121038', via: '#0c1c3d', to: '#060517', glow: '#1e1b4b' },
     },
   },
   {
@@ -264,6 +307,10 @@ export const PALETTES: PaletteOption[] = [
       accent500: '#ec4899',
       accent600: '#db2777',
     },
+    background: {
+      light: { from: '#ecfdf5', via: '#f5f3ff', to: '#f8fafc', glow: '#fdf2f8' },
+      dark: { from: '#02231b', via: '#180931', to: '#030d10', glow: '#220826' },
+    },
   },
   {
     id: 'atardecer-andino',
@@ -290,6 +337,10 @@ export const PALETTES: PaletteOption[] = [
       accent400: '#818cf8',
       accent500: '#6366f1',
       accent600: '#4f46e5',
+    },
+    background: {
+      light: { from: '#fff7ed', via: '#fdf2f8', to: '#fafaf9', glow: '#eef2ff' },
+      dark: { from: '#2e0d04', via: '#26051c', to: '#110508', glow: '#0d0c2b' },
     },
   },
   {
@@ -318,6 +369,10 @@ export const PALETTES: PaletteOption[] = [
       accent500: '#f43f5e',
       accent600: '#e11d48',
     },
+    background: {
+      light: { from: '#f0fdfa', via: '#fff1f2', to: '#f8fafc', glow: '#f0f9ff' },
+      dark: { from: '#022421', via: '#29060b', to: '#020e17', glow: '#041f33' },
+    },
   },
   {
     id: 'jardin-lavanda',
@@ -345,6 +400,10 @@ export const PALETTES: PaletteOption[] = [
       accent500: '#f43f5e',
       accent600: '#e11d48',
     },
+    background: {
+      light: { from: '#f5f3ff', via: '#f0fdf4', to: '#fffdf7', glow: '#fdf2f8' },
+      dark: { from: '#190a36', via: '#062110', to: '#0d061c', glow: '#24051a' },
+    },
   },
   {
     id: 'galaxia',
@@ -371,6 +430,10 @@ export const PALETTES: PaletteOption[] = [
       accent400: '#22d3ee',
       accent500: '#06b6d4',
       accent600: '#0891b2',
+    },
+    background: {
+      light: { from: '#eef2ff', via: '#f5f3ff', to: '#f8fafc', glow: '#ecfeff' },
+      dark: { from: '#0c1033', via: '#1a0833', to: '#030412', glow: '#022733' },
     },
   },
 ];
@@ -417,7 +480,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [theme]);
 
-  // Manejo de paleta de colores activa y variables CSS
+  // Manejo de paleta de colores activa y variables CSS (incluyendo fondo temático por modo)
   useEffect(() => {
     try {
       localStorage.setItem('theme-palette', palette);
@@ -427,7 +490,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     root.setAttribute('data-palette', palette);
 
     const activeConfig = PALETTES.find((p) => p.id === palette) || PALETTES[0];
-    const { colors } = activeConfig;
+    const { colors, background } = activeConfig;
 
     root.style.setProperty('--color-primary-50', colors[50]);
     root.style.setProperty('--color-primary-100', colors[100]);
@@ -451,6 +514,13 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       `linear-gradient(135deg, ${activeConfig.swatches.join(', ')})`
     );
 
+    // Fondo temático suave en capas según modo claro / oscuro
+    const bgColors = theme === 'dark' ? background.dark : background.light;
+    root.style.setProperty('--bg-from', bgColors.from);
+    root.style.setProperty('--bg-via', bgColors.via);
+    root.style.setProperty('--bg-to', bgColors.to);
+    root.style.setProperty('--bg-glow', bgColors.glow);
+
     const hexToRgb = (hex: string) => {
       const clean = hex.replace('#', '');
       const bigint = parseInt(clean, 16);
@@ -458,7 +528,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     };
     root.style.setProperty('--color-primary-rgb', hexToRgb(colors[600]));
     root.style.setProperty('--color-secondary-rgb', hexToRgb(colors.secondary600));
-  }, [palette]);
+  }, [palette, theme]);
 
   const toggleTheme = () => {
     setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));

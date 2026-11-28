@@ -23,18 +23,33 @@
   --color-accent-600: #0d9488;
   --color-primary-rgb: 5, 150, 105;
   --color-secondary-rgb: 13, 148, 136;
+
+  /* Variables de Fondo Temático en Modo Claro (por defecto Esmeralda) */
+  --bg-from: #ecfdf5;
+  --bg-via: #f0fdfa;
+  --bg-to: #f8fafc;
+  --bg-glow: #d1fae5;
+}
+
+.dark {
+  /* Variables de Fondo Temático en Modo Oscuro (por defecto Esmeralda Oscuro) */
+  --bg-from: #022c22;
+  --bg-via: #042f2e;
+  --bg-to: #02120e;
+  --bg-glow: #064e3b;
 }
 
 @layer base {
   body {
     font-family: 'Inter', sans-serif;
     color: #0f172a;
-    background-color: #f8fafc;
+    background-color: var(--bg-to);
+    min-height: 100vh;
   }
 
   .dark body {
     color: #f8fafc;
-    background-color: #0b1120;
+    background-color: var(--bg-to);
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -69,17 +84,70 @@
   }
 }
 
-/* Glassmorphism custom classes */
-.glass-card {
-  background: rgba(255, 255, 255, 0.85);
+/* Fondo temático en capas fijo (no se mueve con el scroll, sin imágenes pesadas) */
+.theme-bg-fixed {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  background-color: var(--bg-to);
+  background-image:
+    radial-gradient(circle at 12% 15%, var(--bg-glow) 0%, transparent 45%),
+    radial-gradient(circle at 88% 20%, var(--bg-from) 0%, transparent 50%),
+    radial-gradient(circle at 50% 85%, var(--bg-via) 0%, transparent 55%);
+  background-attachment: fixed;
+  transition: background-color 0.3s ease, background-image 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-bg-fixed {
+    transition: none !important;
+  }
+}
+
+/* Tarjetas y paneles translúcidos con backdrop-blur y borde sutil del color primario */
+.glass-card,
+.card-themed,
+.theme-card {
+  background-color: rgba(255, 255, 255, 0.84);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.18);
+}
+
+.dark .glass-card,
+.dark .card-themed,
+.dark .theme-card {
+  background-color: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.25);
 }
 
 .glass-pill {
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(8px);
+}
+
+/* Bordes sutiles en tarjetas y separadores con tinte del color primario */
+.border-slate-200 {
+  border-color: rgba(var(--color-primary-rgb), 0.16);
+}
+.dark .border-slate-800 {
+  border-color: rgba(var(--color-primary-rgb), 0.22);
+}
+
+/* Transluscencia y desenfoque sutil en tarjetas estándar sin perder legibilidad */
+.bg-white:not(input):not(textarea):not(select):not(button):not([role="menu"]):not([role="listbox"]):not([role="option"]) {
+  background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.dark .bg-slate-900:not(input):not(textarea):not(select):not(button):not([role="menu"]):not([role="listbox"]):not([role="option"]) {
+  background-color: rgba(15, 23, 42, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 /* Custom scrollbar */
@@ -88,12 +156,12 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: rgba(var(--color-primary-rgb), 0.05);
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: rgba(var(--color-primary-rgb), 0.25);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: rgba(var(--color-primary-rgb), 0.4);
 }

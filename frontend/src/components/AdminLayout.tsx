@@ -92,9 +92,9 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   const currentItem = ADMIN_NAV_ITEMS.find((item) => item.path === location.pathname);
 
   return (
-    <div className="flex-1 flex flex-col md:flex-row min-h-[calc(100vh-5rem)] w-full bg-slate-50 dark:bg-slate-950 transition-colors duration-200">
+    <div className="flex-1 flex flex-col md:flex-row min-h-[calc(100vh-5rem)] w-full bg-transparent transition-colors duration-200">
       {/* Sub-barra superior en móvil con trigger para Drawer */}
-      <div className="md:hidden flex items-center justify-between px-4 py-3 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-xs">
+      <div className="md:hidden flex items-center justify-between px-4 py-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-primary-500/20 dark:border-primary-500/30 shadow-xs">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 rounded-lg bg-amber-500/10 dark:bg-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400">
             <Shield className="w-4 h-4" />
@@ -113,7 +113,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
           type="button"
           onClick={() => setMobileDrawerOpen(true)}
           aria-label="Abrir menú de administración"
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors shadow-2xs"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/60 dark:bg-slate-800/60 backdrop-blur-sm text-slate-700 dark:text-slate-300 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors shadow-2xs"
         >
           <Menu className="w-4 h-4 text-amber-500" />
           <span>Opciones</span>
@@ -131,9 +131,9 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
           />
 
           {/* Panel Drawer */}
-          <div className="relative w-72 max-w-[85vw] bg-white dark:bg-slate-900 h-full shadow-2xl flex flex-col border-r border-slate-200 dark:border-slate-800 z-10 animate-in slide-in-from-left duration-200">
+          <div className="relative w-72 max-w-[85vw] bg-white/95 dark:bg-slate-900/95 backdrop-blur-md h-full shadow-2xl flex flex-col border-r border-primary-500/20 dark:border-primary-500/30 z-10 animate-in slide-in-from-left duration-200">
             {/* Header del drawer */}
-            <div className="flex items-center justify-between p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
+            <div className="flex items-center justify-between p-4 border-b border-primary-500/20 dark:border-primary-500/30 bg-white/40 dark:bg-slate-900/40">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-600 flex items-center justify-center text-white shadow-xs">
                   <Shield className="w-4 h-4" />
@@ -182,7 +182,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
             </nav>
 
             {/* Footer del drawer */}
-            <div className="p-3 border-t border-slate-200 dark:border-slate-800 text-center">
+            <div className="p-3 border-t border-primary-500/20 dark:border-primary-500/30 text-center">
               <span className="text-[11px] text-slate-400 dark:text-slate-500">
                 Clínica Salud (UNSCH) &copy; 2026
               </span>
@@ -191,10 +191,10 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
         </div>
       )}
 
-      {/* Barra Lateral Izquierda Desktop (Colapsable) */}
+      {/* Barra Lateral Izquierda Desktop (Colapsable con fondo translúcido y borde sutil) */}
       <aside
         aria-label="Barra lateral de administración"
-        className={`hidden md:flex flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-all duration-300 shrink-0 select-none ${
+        className={`hidden md:flex flex-col border-r border-primary-500/20 dark:border-primary-500/30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md transition-all duration-300 shrink-0 select-none ${
           collapsed ? 'w-20' : 'w-64'
         }`}
       >
