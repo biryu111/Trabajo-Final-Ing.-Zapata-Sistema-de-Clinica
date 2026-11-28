@@ -10,7 +10,12 @@ export type Palette =
   | 'bosque'
   | 'rosa'
   | 'dorado'
-  | 'medianoche';
+  | 'medianoche'
+  | 'aurora-boreal'
+  | 'atardecer-andino'
+  | 'lagoon-tropical'
+  | 'jardin-lavanda'
+  | 'galaxia';
 
 export interface PaletteOption {
   id: Palette;
@@ -18,6 +23,7 @@ export interface PaletteOption {
   description: string;
   previewColor: string;
   secondaryColor: string;
+  swatches: string[];
   colors: {
     50: string;
     100: string;
@@ -33,6 +39,9 @@ export interface PaletteOption {
     secondary500: string;
     secondary600: string;
     secondary700: string;
+    accent400?: string;
+    accent500?: string;
+    accent600?: string;
   };
 }
 
@@ -43,6 +52,7 @@ export const PALETTES: PaletteOption[] = [
     description: 'Paleta clínica por defecto, fresca y profesional',
     previewColor: '#059669',
     secondaryColor: '#0d9488',
+    swatches: ['#059669', '#10b981', '#0d9488'],
     colors: {
       50: '#ecfdf5',
       100: '#d1fae5',
@@ -66,6 +76,7 @@ export const PALETTES: PaletteOption[] = [
     description: 'Azul marítimo profundo, tranquilidad y confianza',
     previewColor: '#0284c7',
     secondaryColor: '#0891b2',
+    swatches: ['#0284c7', '#0ea5e9', '#0891b2'],
     colors: {
       50: '#f0f9ff',
       100: '#e0f2fe',
@@ -89,6 +100,7 @@ export const PALETTES: PaletteOption[] = [
     description: 'Cálido naranja y ámbar, dinamismo y cercanía',
     previewColor: '#ea580c',
     secondaryColor: '#d97706',
+    swatches: ['#ea580c', '#f97316', '#d97706'],
     colors: {
       50: '#fff7ed',
       100: '#ffedd5',
@@ -112,6 +124,7 @@ export const PALETTES: PaletteOption[] = [
     description: 'Púrpura y lavanda elegante, innovación médica',
     previewColor: '#7c3aed',
     secondaryColor: '#4f46e5',
+    swatches: ['#7c3aed', '#8b5cf6', '#4f46e5'],
     colors: {
       50: '#f5f3ff',
       100: '#ede9fe',
@@ -135,6 +148,7 @@ export const PALETTES: PaletteOption[] = [
     description: 'Verde orgánico y natural, serenidad y salud',
     previewColor: '#15803d',
     secondaryColor: '#047857',
+    swatches: ['#15803d', '#16a34a', '#047857'],
     colors: {
       50: '#f0fdf4',
       100: '#dcfce7',
@@ -158,6 +172,7 @@ export const PALETTES: PaletteOption[] = [
     description: 'Rosa y magenta cálido, empatía y cuidado humanizado',
     previewColor: '#e11d48',
     secondaryColor: '#db2777',
+    swatches: ['#e11d48', '#f43f5e', '#db2777'],
     colors: {
       50: '#fff1f2',
       100: '#ffe4e6',
@@ -181,6 +196,7 @@ export const PALETTES: PaletteOption[] = [
     description: 'Tonos ocres y dorados, distinción y calidez',
     previewColor: '#ca8a04',
     secondaryColor: '#b45309',
+    swatches: ['#ca8a04', '#eab308', '#b45309'],
     colors: {
       50: '#fefce8',
       100: '#fef9c3',
@@ -204,6 +220,7 @@ export const PALETTES: PaletteOption[] = [
     description: 'Índigo y azul nocturno de alto contraste, precisión',
     previewColor: '#4338ca',
     secondaryColor: '#2563eb',
+    swatches: ['#4338ca', '#4f46e5', '#2563eb'],
     colors: {
       50: '#eef2ff',
       100: '#e0e7ff',
@@ -219,6 +236,141 @@ export const PALETTES: PaletteOption[] = [
       secondary500: '#3b82f6',
       secondary600: '#2563eb',
       secondary700: '#1d4ed8',
+    },
+  },
+  {
+    id: 'aurora-boreal',
+    name: 'Aurora Boreal',
+    description: 'Verde menta, turquesa, violeta y rosa polar',
+    previewColor: '#059669',
+    secondaryColor: '#7c3aed',
+    swatches: ['#34d399', '#14b8a6', '#8b5cf6', '#ec4899'],
+    colors: {
+      50: '#ecfdf5',
+      100: '#d1fae5',
+      200: '#a7f3d0',
+      300: '#6ee7b7',
+      400: '#34d399',
+      500: '#10b981',
+      600: '#059669',
+      700: '#047857',
+      800: '#065f46',
+      900: '#064e3b',
+      950: '#022c22',
+      secondary500: '#8b5cf6',
+      secondary600: '#7c3aed',
+      secondary700: '#6d28d9',
+      accent400: '#f472b6',
+      accent500: '#ec4899',
+      accent600: '#db2777',
+    },
+  },
+  {
+    id: 'atardecer-andino',
+    name: 'Atardecer Andino',
+    description: 'Fusión de naranja, magenta, índigo y dorado',
+    previewColor: '#ea580c',
+    secondaryColor: '#db2777',
+    swatches: ['#f97316', '#ec4899', '#4f46e5', '#eab308'],
+    colors: {
+      50: '#fff7ed',
+      100: '#ffedd5',
+      200: '#fed7aa',
+      300: '#fdba74',
+      400: '#fb923c',
+      500: '#f97316',
+      600: '#ea580c',
+      700: '#c2410c',
+      800: '#9a3412',
+      900: '#7c2d12',
+      950: '#431407',
+      secondary500: '#ec4899',
+      secondary600: '#db2777',
+      secondary700: '#be185d',
+      accent400: '#818cf8',
+      accent500: '#6366f1',
+      accent600: '#4f46e5',
+    },
+  },
+  {
+    id: 'lagoon-tropical',
+    name: 'Lagoon Tropical',
+    description: 'Turquesa, coral, amarillo cálido y azul caribeño',
+    previewColor: '#0d9488',
+    secondaryColor: '#0284c7',
+    swatches: ['#14b8a6', '#f43f5e', '#facc15', '#0284c7'],
+    colors: {
+      50: '#f0fdfa',
+      100: '#ccfbf1',
+      200: '#99f6e4',
+      300: '#5eead4',
+      400: '#2dd4bf',
+      500: '#14b8a6',
+      600: '#0d9488',
+      700: '#0f766e',
+      800: '#115e59',
+      900: '#134e4a',
+      950: '#042f2e',
+      secondary500: '#0ea5e9',
+      secondary600: '#0284c7',
+      secondary700: '#0369a1',
+      accent400: '#fb7185',
+      accent500: '#f43f5e',
+      accent600: '#e11d48',
+    },
+  },
+  {
+    id: 'jardin-lavanda',
+    name: 'Jardín Lavanda',
+    description: 'Lavanda, rosa botánico, verde salvia y crema',
+    previewColor: '#7c3aed',
+    secondaryColor: '#15803d',
+    swatches: ['#a78bfa', '#f43f5e', '#4ade80', '#fef3c7'],
+    colors: {
+      50: '#f5f3ff',
+      100: '#ede9fe',
+      200: '#ddd6fe',
+      300: '#c4b5fd',
+      400: '#a78bfa',
+      500: '#8b5cf6',
+      600: '#7c3aed',
+      700: '#6d28d9',
+      800: '#5b21b6',
+      900: '#4c1d95',
+      950: '#2e1065',
+      secondary500: '#22c55e',
+      secondary600: '#15803d',
+      secondary700: '#166534',
+      accent400: '#fb7185',
+      accent500: '#f43f5e',
+      accent600: '#e11d48',
+    },
+  },
+  {
+    id: 'galaxia',
+    name: 'Galaxia',
+    description: 'Azul noche cósmico, violeta, fucsia y cian neón',
+    previewColor: '#4338ca',
+    secondaryColor: '#c026d3',
+    swatches: ['#1e3a8a', '#7c3aed', '#d946ef', '#06b6d4'],
+    colors: {
+      50: '#eef2ff',
+      100: '#e0e7ff',
+      200: '#c7d2fe',
+      300: '#a5b4fc',
+      400: '#818cf8',
+      500: '#6366f1',
+      600: '#4f46e5',
+      700: '#4338ca',
+      800: '#3730a3',
+      900: '#312e81',
+      950: '#1e1b4b',
+      secondary500: '#d946ef',
+      secondary600: '#c026d3',
+      secondary700: '#a21caf',
+      accent400: '#22d3ee',
+      accent500: '#06b6d4',
+      accent600: '#0891b2',
     },
   },
 ];
@@ -291,9 +443,13 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     root.style.setProperty('--color-secondary-500', colors.secondary500);
     root.style.setProperty('--color-secondary-600', colors.secondary600);
     root.style.setProperty('--color-secondary-700', colors.secondary700);
-    root.style.setProperty('--color-accent-400', colors[400]);
-    root.style.setProperty('--color-accent-500', colors.secondary500);
-    root.style.setProperty('--color-accent-600', colors.secondary600);
+    root.style.setProperty('--color-accent-400', colors.accent400 || colors[400]);
+    root.style.setProperty('--color-accent-500', colors.accent500 || colors.secondary500);
+    root.style.setProperty('--color-accent-600', colors.accent600 || colors.secondary600);
+    root.style.setProperty(
+      '--gradient-theme',
+      `linear-gradient(135deg, ${activeConfig.swatches.join(', ')})`
+    );
 
     const hexToRgb = (hex: string) => {
       const clean = hex.replace('#', '');

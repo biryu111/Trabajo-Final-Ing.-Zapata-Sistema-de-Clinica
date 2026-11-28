@@ -21,8 +21,8 @@ describe('PaletteSelector & ThemeContext (8 Paletas x Claro/Oscuro con Contraste
     document.documentElement.removeAttribute('data-palette');
   });
 
-  it('cuenta con exactamente las 8 paletas requeridas con Esmeralda por defecto', () => {
-    expect(PALETTES).toHaveLength(8);
+  it('cuenta con exactamente las 13 paletas requeridas con Esmeralda por defecto', () => {
+    expect(PALETTES).toHaveLength(13);
     const paletteIds = PALETTES.map((p) => p.id);
     expect(paletteIds).toEqual([
       'esmeralda',
@@ -33,6 +33,11 @@ describe('PaletteSelector & ThemeContext (8 Paletas x Claro/Oscuro con Contraste
       'rosa',
       'dorado',
       'medianoche',
+      'aurora-boreal',
+      'atardecer-andino',
+      'lagoon-tropical',
+      'jardin-lavanda',
+      'galaxia',
     ]);
   });
 
@@ -48,7 +53,7 @@ describe('PaletteSelector & ThemeContext (8 Paletas x Claro/Oscuro con Contraste
     expect(document.documentElement.style.getPropertyValue('--color-primary-600')).toBe('#059669');
   });
 
-  it('abre el selector y lista las 8 paletas con sus nombres', () => {
+  it('abre el selector y lista las 13 paletas con sus nombres y franjas', () => {
     render(
       <ThemeProvider>
         <TestConsumer />
@@ -58,7 +63,7 @@ describe('PaletteSelector & ThemeContext (8 Paletas x Claro/Oscuro con Contraste
     const toggleBtn = screen.getByRole('button', { name: /Seleccionar paleta de color/i });
     fireEvent.click(toggleBtn);
 
-    expect(screen.getByText(/Paletas de Color \(8\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Paletas de Color \(13\)/i)).toBeInTheDocument();
     expect(screen.getByText('WCAG AA')).toBeInTheDocument();
 
     expect(screen.getByText('Esmeralda')).toBeInTheDocument();
@@ -69,6 +74,11 @@ describe('PaletteSelector & ThemeContext (8 Paletas x Claro/Oscuro con Contraste
     expect(screen.getByText('Rosa')).toBeInTheDocument();
     expect(screen.getByText('Dorado')).toBeInTheDocument();
     expect(screen.getByText('Medianoche')).toBeInTheDocument();
+    expect(screen.getByText('Aurora Boreal')).toBeInTheDocument();
+    expect(screen.getByText('Atardecer Andino')).toBeInTheDocument();
+    expect(screen.getByText('Lagoon Tropical')).toBeInTheDocument();
+    expect(screen.getByText('Jardín Lavanda')).toBeInTheDocument();
+    expect(screen.getByText('Galaxia')).toBeInTheDocument();
   });
 
   it('al seleccionar una paleta (ej. Atardecer), actualiza el estado, localStorage y variables CSS', () => {
@@ -81,13 +91,22 @@ describe('PaletteSelector & ThemeContext (8 Paletas x Claro/Oscuro con Contraste
     const toggleBtn = screen.getByRole('button', { name: /Seleccionar paleta de color/i });
     fireEvent.click(toggleBtn);
 
-    const atardecerBtn = screen.getByRole('option', { name: /Atardecer/i });
+    const atardecerBtn = screen.getAllByRole('option', { name: /Atardecer/i })[0];
     fireEvent.click(atardecerBtn);
 
     expect(screen.getByTestId('current-palette').textContent).toBe('atardecer');
     expect(localStorage.getItem('theme-palette')).toBe('atardecer');
     expect(document.documentElement.getAttribute('data-palette')).toBe('atardecer');
     expect(document.documentElement.style.getPropertyValue('--color-primary-600')).toBe('#ea580c');
+
+    // También probar seleccionar una de las nuevas paletas fusión: Galaxia
+    fireEvent.click(toggleBtn);
+    const galaxiaBtn = screen.getByRole('option', { name: /Galaxia/i });
+    fireEvent.click(galaxiaBtn);
+
+    expect(screen.getByTestId('current-palette').textContent).toBe('galaxia');
+    expect(localStorage.getItem('theme-palette')).toBe('galaxia');
+    expect(document.documentElement.style.getPropertyValue('--color-secondary-600')).toBe('#c026d3');
   });
 
   it('persiste la elección guardada en localStorage al recargar', () => {

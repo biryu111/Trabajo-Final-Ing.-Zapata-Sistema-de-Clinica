@@ -97,7 +97,7 @@ export const PaletteSelector: React.FC<{ className?: string }> = ({ className = 
               <div>
                 <h4 className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1">
                   <Sparkles className="w-3.5 h-3.5 text-primary-600" />
-                  <span>Paletas de Color (8)</span>
+                  <span>Paletas de Color ({palettes.length})</span>
                 </h4>
                 <p className="text-[10px] text-slate-500 dark:text-slate-400">
                   Contraste AA • {theme === 'dark' ? 'Modo Oscuro' : 'Modo Claro'}
@@ -108,7 +108,7 @@ export const PaletteSelector: React.FC<{ className?: string }> = ({ className = 
               </span>
             </div>
 
-            <div className="space-y-1 max-h-72 overflow-y-auto pr-1">
+            <div className="space-y-1.5 max-h-80 overflow-y-auto pr-1">
               {palettes.map((item) => {
                 const isSelected = item.id === palette;
                 return (
@@ -128,15 +128,18 @@ export const PaletteSelector: React.FC<{ className?: string }> = ({ className = 
                     }`}
                   >
                     <div className="flex items-center gap-2.5 truncate">
-                      <div className="flex -space-x-1 flex-shrink-0">
-                        <span
-                          className="w-4 h-4 rounded-full border border-white dark:border-slate-900 shadow-sm"
-                          style={{ backgroundColor: item.previewColor }}
-                        />
-                        <span
-                          className="w-4 h-4 rounded-full border border-white dark:border-slate-900 shadow-sm"
-                          style={{ backgroundColor: item.secondaryColor }}
-                        />
+                      {/* Franja de vista previa con los colores de la paleta */}
+                      <div
+                        className="flex w-10 h-5 rounded-md overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm flex-shrink-0"
+                        aria-hidden="true"
+                      >
+                        {item.swatches.map((colorHex, idx) => (
+                          <span
+                            key={idx}
+                            className="flex-1 h-full"
+                            style={{ backgroundColor: colorHex }}
+                          />
+                        ))}
                       </div>
                       <div className="truncate">
                         <p className="text-xs font-medium truncate">{item.name}</p>
