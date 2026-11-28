@@ -113,6 +113,11 @@ describe('PerfilPage (Unsaved Changes & Photo Upload)', () => {
     expect(screen.getByText(/Haz clic para seleccionar tu foto de perfil/i)).toBeInTheDocument();
     expect(screen.getByText(/Sin SVG por motivos de seguridad/i)).toBeInTheDocument();
 
+    const selectBtn = screen.getByRole('button', { name: /Seleccionar Foto/i });
+    expect(selectBtn).toBeInTheDocument();
+    expect(selectBtn).toHaveClass('bg-primary-600');
+    expect(selectBtn).toHaveClass('text-white');
+
     // Simular intento de subir un archivo SVG
     const fileInput = document.getElementById('avatar-file-upload') as HTMLInputElement;
     const fakeSvg = new File(['<svg></svg>'], 'malware.svg', { type: 'image/svg+xml' });

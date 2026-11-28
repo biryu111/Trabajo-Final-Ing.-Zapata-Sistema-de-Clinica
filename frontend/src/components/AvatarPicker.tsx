@@ -125,14 +125,14 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+      <div className="flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
         <button
           type="button"
           onClick={() => setActiveTab('presets')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+          className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
             activeTab === 'presets'
-              ? 'bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+              ? 'bg-primary-600 border-primary-600 text-white shadow-sm shadow-primary-500/20'
+              : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
           }`}
         >
           <Sparkles className="w-3.5 h-3.5" />
@@ -142,10 +142,10 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
         <button
           type="button"
           onClick={() => setActiveTab('upload')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+          className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
             activeTab === 'upload'
-              ? 'bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+              ? 'bg-primary-600 border-primary-600 text-white shadow-sm shadow-primary-500/20'
+              : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
           }`}
         >
           <Upload className="w-3.5 h-3.5" />
@@ -155,10 +155,10 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
         <button
           type="button"
           onClick={() => setActiveTab('url')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+          className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
             activeTab === 'url'
-              ? 'bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+              ? 'bg-primary-600 border-primary-600 text-white shadow-sm shadow-primary-500/20'
+              : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
           }`}
         >
           <Link className="w-3.5 h-3.5" />
@@ -214,18 +214,29 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
 
           <div
             onClick={() => fileInputRef.current?.click()}
-            className="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-primary-500 dark:hover:border-primary-500 rounded-2xl p-6 text-center cursor-pointer transition-colors bg-slate-50/50 dark:bg-slate-800/30 hover:bg-primary-50/30 dark:hover:bg-primary-950/20"
+            className="border-2 border-dashed border-primary-400/60 dark:border-primary-500/70 hover:border-primary-500 rounded-2xl p-6 text-center cursor-pointer transition-all bg-slate-50 dark:bg-slate-800/90 hover:bg-primary-50/40 dark:hover:bg-slate-800 shadow-sm"
           >
-            <div className="w-12 h-12 rounded-full bg-primary-100 dark:bg-primary-900/50 text-primary-600 dark:text-primary-300 mx-auto flex items-center justify-center mb-2">
-              <Upload className="w-6 h-6" />
+            <div className="w-14 h-14 rounded-full bg-primary-600 text-white mx-auto flex items-center justify-center mb-3 shadow-md shadow-primary-500/25">
+              <Upload className="w-6 h-6 text-white" />
             </div>
-            <p className="text-xs font-bold text-slate-800 dark:text-slate-200">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                fileInputRef.current?.click();
+              }}
+              className="px-5 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 active:scale-[0.98] text-white font-bold text-xs shadow-md shadow-primary-500/25 transition-all inline-flex items-center gap-2 mb-2 cursor-pointer"
+            >
+              <Upload className="w-4 h-4 text-white" />
+              <span>Seleccionar Foto</span>
+            </button>
+            <p className="text-xs font-bold text-slate-900 dark:text-white">
               Haz clic para seleccionar tu foto de perfil
             </p>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+            <p className="text-[11px] text-slate-600 dark:text-slate-200 mt-1 font-medium">
               Admite PNG, JPG o WEBP (máx. 5 MB). Se redimensionará automáticamente a 256 px.
             </p>
-            <p className="text-[10px] text-rose-500 font-semibold mt-0.5">
+            <p className="text-[10px] text-rose-600 dark:text-rose-400 font-bold mt-1">
               Sin SVG por motivos de seguridad.
             </p>
           </div>
