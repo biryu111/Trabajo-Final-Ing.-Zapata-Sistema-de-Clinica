@@ -26,6 +26,7 @@ export interface User {
   lockStage?: number;
   consultasGratis?: number;
   esDemo?: boolean;
+  emailVerificadoEn?: string | null;
   creadoEn: string;
 }
 

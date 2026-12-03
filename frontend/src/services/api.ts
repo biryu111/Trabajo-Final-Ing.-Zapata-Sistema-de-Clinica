@@ -99,7 +99,9 @@ api.interceptors.response.use(
     const isAuthRoute =
       originalRequest?.url?.includes('/auth/login') ||
       originalRequest?.url?.includes('/auth/refresh') ||
-      originalRequest?.url?.includes('/auth/register');
+      originalRequest?.url?.includes('/auth/register') ||
+      originalRequest?.url?.includes('/auth/verificar-correo') ||
+      originalRequest?.url?.includes('/auth/restablecer-password');
 
     if (error.response?.status === 401 && !originalRequest._retry && !isAuthRoute) {
       originalRequest._retry = true;
@@ -174,6 +176,16 @@ export const authApi = {
       localStorage.clear();
     });
   },
+  verificarCorreo: (email: string, codigo: string) =>
+    api.post<AuthResponse>('/auth/verificar-correo', { email, codigo }).then((res) => res.data),
+  reenviarCodigo: (email: string, turnstileToken?: string) =>
+    api.post<{ message: string }>('/auth/reenviar-codigo', { email, turnstileToken }).then((res) => res.data),
+  olvidePassword: (email: string, turnstileToken?: string) =>
+    api.post<{ message: string }>('/auth/olvide-password', { email, turnstileToken }).then((res) => res.data),
+  restablecerPassword: (email: string, codigo: string, nuevaPassword: string) =>
+    api
+      .post<{ message: string }>('/auth/restablecer-password', { email, codigo, nuevaPassword })
+      .then((res) => res.data),
 };
 
 // Usuarios y Perfil

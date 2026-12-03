@@ -26,8 +26,12 @@ export const RegisterPage: React.FC = () => {
 
     setSubmitting(true);
     try {
-      await register({ nombre, email, telefono, password, turnstileToken });
-      navigate('/cliente/dashboard');
+      const res = await register({ nombre, email, telefono, password, turnstileToken });
+      if (res && res.requiereVerificacion) {
+        navigate(`/verificar-correo?email=${encodeURIComponent(res.email || email)}`);
+      } else {
+        navigate('/cliente/dashboard');
+      }
     } catch {
       // Manejado en toast
     } finally {

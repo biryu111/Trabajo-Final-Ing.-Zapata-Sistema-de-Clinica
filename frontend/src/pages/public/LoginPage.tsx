@@ -100,6 +100,14 @@ export const LoginPage: React.FC = () => {
         navigate('/cliente/dashboard');
       }
     } catch (err: any) {
+      if (
+        err.response?.status === 403 &&
+        (err.response?.data?.error?.code === 'CORREO_NO_VERIFICADO' ||
+          err.response?.data?.code === 'CORREO_NO_VERIFICADO')
+      ) {
+        navigate(`/verificar-correo?email=${encodeURIComponent(email)}`);
+        return;
+      }
       if (err.response?.status === 423 || err.response?.data?.error?.code === 'CUENTA_BLOQUEADA') {
         const errorData = err.response?.data?.error || {};
         setLockout({
@@ -370,6 +378,15 @@ export const LoginPage: React.FC = () => {
                       >
                         {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                       </button>
+                    </div>
+                    <div className="flex justify-end mt-1.5">
+                      <Link
+                        to="/olvide-password"
+                        data-testid="link-olvide-password"
+                        className="text-xs font-semibold text-primary-600 dark:text-primary-400 hover:underline"
+                      >
+                        ¿Olvidaste tu contraseña?
+                      </Link>
                     </div>
                   </div>
 

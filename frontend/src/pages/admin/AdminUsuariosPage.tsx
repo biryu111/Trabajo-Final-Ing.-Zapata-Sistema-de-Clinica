@@ -83,6 +83,10 @@ export const AdminUsuariosPage: React.FC = () => {
     }
 
     if (nuevoRol === 'ADMIN') {
+      if (!targetUser.emailVerificadoEn && !targetUser.esDemo) {
+        showToast('No puedes promover a ADMIN a un usuario cuyo correo no ha sido verificado', 'error');
+        return;
+      }
       // Invariante 3: exige modal de contraseña del administrador
       setAdminPasswordModal({
         open: true,
@@ -290,6 +294,17 @@ export const AdminUsuariosPage: React.FC = () => {
                             )}
                           </div>
                           <p className="text-[11px] text-slate-400 font-normal">{u.email}</p>
+                          <div className="mt-0.5">
+                            {u.emailVerificadoEn || u.esDemo ? (
+                              <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
+                                Correo verificado ✓
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300">
+                                Sin verificar ⚠
+                              </span>
+                            )}
+                          </div>
                           {u.telefono && (
                             <p className="text-[10px] text-slate-400 font-normal">
                               Tel: {u.telefono}
@@ -314,7 +329,9 @@ export const AdminUsuariosPage: React.FC = () => {
                         >
                           <option value="CLIENTE">CLIENTE</option>
                           <option value="DOCTOR">DOCTOR</option>
-                          <option value="ADMIN">ADMIN</option>
+                          <option value="ADMIN" disabled={!u.emailVerificadoEn && !u.esDemo}>
+                            ADMIN {!u.emailVerificadoEn && !u.esDemo ? '(requiere correo verificado)' : ''}
+                          </option>
                         </select>
                       </td>
 

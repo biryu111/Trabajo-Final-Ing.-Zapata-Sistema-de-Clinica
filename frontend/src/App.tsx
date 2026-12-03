@@ -15,6 +15,8 @@ import { CookieBanner } from './components/CookieBanner';
 import { LandingPage } from './pages/public/LandingPage';
 import { LoginPage } from './pages/public/LoginPage';
 import { RegisterPage } from './pages/public/RegisterPage';
+import { VerificarCorreoPage } from './pages/public/VerificarCorreoPage';
+import { OlvidePasswordPage } from './pages/public/OlvidePasswordPage';
 import { NotFoundPage } from './pages/public/NotFoundPage';
 import { MaintenancePage } from './pages/public/MaintenancePage';
 import { NosotrosPage } from './pages/public/NosotrosPage';
@@ -82,6 +84,8 @@ const AnimatedRoutes: React.FC = () => {
           <Route path="/doctores" element={<DoctoresPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/registro" element={<RegisterPage />} />
+          <Route path="/verificar-correo" element={<VerificarCorreoPage />} />
+          <Route path="/olvide-password" element={<OlvidePasswordPage />} />
           <Route path="/mantenimiento" element={<MaintenancePage />} />
           <Route path="/nosotros" element={<NosotrosPage />} />
           <Route path="/ubicacion" element={<UbicacionPage />} />

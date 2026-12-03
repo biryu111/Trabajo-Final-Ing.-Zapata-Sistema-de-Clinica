@@ -13,7 +13,8 @@ interface AuthContextType {
   loading: boolean;
   login: (data: any) => Promise<{ requires2FA?: boolean; challengeToken?: string } | void>;
   verify2Fa: (params: { challengeToken: string; code?: string; recoveryCode?: string }) => Promise<User>;
-  register: (data: any) => Promise<void>;
+  register: (data: any) => Promise<{ requiereVerificacion?: boolean; email?: string } | void>;
+  setSession: (res: AuthResponse) => void;
   logout: () => Promise<void>;
   updateUser: (user: User) => void;
   toasts: Toast[];
@@ -98,16 +99,24 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  const setSession = (res: AuthResponse) => {
+    localStorage.setItem('accessToken', res.accessToken);
+    localStorage.setItem('refreshToken', res.refreshToken);
+    localStorage.setItem('user', JSON.stringify(res.user));
+    setUser(res.user);
+  };
+
   const register = async (data: any) => {
     try {
-      const res: AuthResponse = await authApi.register(data);
-      localStorage.setItem('accessToken', res.accessToken);
-      localStorage.setItem('refreshToken', res.refreshToken);
-      localStorage.setItem('user', JSON.stringify(res.user));
-      setUser(res.user);
+      const res: any = await authApi.register(data);
+      if (res.requiereVerificacion) {
+        showToast('Te enviamos un código de verificación a tu correo', 'info');
+        return { requiereVerificacion: true, email: res.email };
+      }
+      setSession(res);
       showToast('¡Cuenta creada exitosamente!', 'success');
     } catch (err: any) {
-      const errorMsg = err.response?.data?.error?.message || 'Error al registrar usuario';
+      const errorMsg = err.response?.data?.error?.message || err.response?.data?.message || 'Error al registrar usuario';
       showToast(Array.isArray(errorMsg) ? errorMsg.join(', ') : errorMsg, 'error');
       throw err;
     }
@@ -137,6 +146,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         login,
         verify2Fa,
         register,
+        setSession,
         logout,
         updateUser,
         toasts,
