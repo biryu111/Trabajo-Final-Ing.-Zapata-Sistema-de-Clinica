@@ -160,6 +160,10 @@ describe('Fase 1 Security Unit Tests', () => {
         { signAsync: jest.fn(), verifyAsync: jest.fn() } as any,
         { get: jest.fn(), set: jest.fn(), del: jest.fn() } as any,
         mockAudit as any,
+        // EmailCodeService mock mínimo (no se usa en estas pruebas de bloqueo)
+        {} as any,
+        // ConfigService mock (REQUIRE_EMAIL_VERIFICATION no importa en estas pruebas)
+        { get: jest.fn().mockReturnValue('false') } as any,
       );
     });
 

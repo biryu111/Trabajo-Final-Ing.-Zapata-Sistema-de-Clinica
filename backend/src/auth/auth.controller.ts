@@ -18,6 +18,10 @@ import {
   Disable2FaDto,
   RegenerateRecoveryCodesDto,
   Verify2FaDto,
+  VerificarCorreoDto,
+  ReenviarCodigoDto,
+  OlvidePasswordDto,
+  RestablecerPasswordDto,
 } from './auth.dto';
 import { TurnstileGuard } from '../common/guards/turnstile.guard';
 import { AuthGuard } from '../common/guards/auth.guard';
@@ -128,5 +132,47 @@ export class AuthController {
   async verify2Fa(@Body() dto: Verify2FaDto, @Req() req: Request) {
     const ip = getClientIp(req);
     return this.authService.verify2Fa(dto, ip);
+  }
+
+  // --- RUTAS VERIFICACIÓN CORREO Y RESET PASSWORD ---
+
+  @Post('verificar-correo')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Verificar correo con código de 6 dígitos' })
+  @ApiResponse({ status: 200, description: 'Correo verificado, tokens emitidos.' })
+  @ApiResponse({ status: 400, description: 'Código inválido, expirado o agotado.' })
+  async verificarCorreo(@Body() dto: VerificarCorreoDto, @Req() req: Request) {
+    const ip = getClientIp(req);
+    return this.authService.verificarCorreo(dto, ip);
+  }
+
+  @Post('reenviar-codigo')
+  @UseGuards(TurnstileGuard)
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Reenviar código de verificación de correo' })
+  @ApiResponse({ status: 200, description: 'Respuesta genérica (siempre 200).' })
+  async reenviarCodigo(@Body() dto: ReenviarCodigoDto, @Req() req: Request) {
+    const ip = getClientIp(req);
+    return this.authService.reenviarCodigo(dto, ip);
+  }
+
+  @Post('olvide-password')
+  @UseGuards(TurnstileGuard)
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Solicitar código para recuperar contraseña (respuesta siempre genérica)' })
+  @ApiResponse({ status: 200, description: 'Respuesta genérica (siempre 200).' })
+  async olvidaPassword(@Body() dto: OlvidePasswordDto, @Req() req: Request) {
+    const ip = getClientIp(req);
+    return this.authService.olvidaPassword(dto, ip);
+  }
+
+  @Post('restablecer-password')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Restablecer contraseña con código de correo' })
+  @ApiResponse({ status: 200, description: 'Contraseña restablecida exitosamente.' })
+  @ApiResponse({ status: 400, description: 'Código inválido, expirado o política de contraseña rechazada.' })
+  async restablecerPassword(@Body() dto: RestablecerPasswordDto, @Req() req: Request) {
+    const ip = getClientIp(req);
+    return this.authService.restablecerPassword(dto, ip);
   }
 }

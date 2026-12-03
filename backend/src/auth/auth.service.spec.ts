@@ -4,6 +4,8 @@ import { PrismaService } from '../prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
 import { AuditService } from '../audit/audit.service';
 import { JwtService } from '@nestjs/jwt';
+import { ConfigService } from '@nestjs/config';
+import { EmailCodeService } from './email-code.service';
 import { BadRequestException, UnauthorizedException } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
 
@@ -46,6 +48,23 @@ describe('AuthService (Unit Tests)', () => {
     log: jest.fn().mockResolvedValue(undefined),
   };
 
+  const mockEmailCodeService = {
+    crearYEnviarCodigo: jest.fn().mockResolvedValue(true),
+    validarCodigo: jest.fn().mockResolvedValue(true),
+    generarCodigo: jest.fn().mockReturnValue('123456'),
+    hashCodigo: jest.fn().mockReturnValue('hash'),
+    compararCodigo: jest.fn().mockReturnValue(true),
+    verificarAntiAbuso: jest.fn().mockResolvedValue(true),
+  };
+
+  const mockConfigService = {
+    // REQUIRE_EMAIL_VERIFICATION=false para que los tests existentes no cambien
+    get: jest.fn((key: string) => {
+      if (key === 'REQUIRE_EMAIL_VERIFICATION') return 'false';
+      return undefined;
+    }),
+  };
+
   beforeEach(async () => {
     jest.clearAllMocks();
 
@@ -56,6 +75,8 @@ describe('AuthService (Unit Tests)', () => {
         { provide: JwtService, useValue: mockJwtService },
         { provide: RedisService, useValue: mockRedisService },
         { provide: AuditService, useValue: mockAuditService },
+        { provide: EmailCodeService, useValue: mockEmailCodeService },
+        { provide: ConfigService, useValue: mockConfigService },
       ],
     }).compile();
 

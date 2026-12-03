@@ -7,9 +7,11 @@ import {
   Logger,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
+import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
 import { AuditService } from '../audit/audit.service';
+import { EmailCodeService } from './email-code.service';
 import {
   RegisterDto,
   LoginDto,
@@ -18,9 +20,14 @@ import {
   Disable2FaDto,
   RegenerateRecoveryCodesDto,
   Verify2FaDto,
+  VerificarCorreoDto,
+  ReenviarCodigoDto,
+  OlvidePasswordDto,
+  RestablecerPasswordDto,
 } from './auth.dto';
 import { validatePasswordPolicy } from '../common/utils/password.util';
 import { CryptoUtil } from '../common/utils/crypto.util';
+import { PropositoCodigo } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
 import { authenticator } from 'otplib';
 import * as QRCode from 'qrcode';
@@ -37,8 +44,18 @@ export class AuthService {
     private readonly jwtService: JwtService,
     private readonly redisService: RedisService,
     private readonly auditService: AuditService,
+    private readonly emailCodeService: EmailCodeService,
+    private readonly configService: ConfigService,
   ) {
     authenticator.options = { window: 1 };
+  }
+
+  private get requireEmailVerification(): boolean {
+    const env =
+      this.configService.get<string>('REQUIRE_EMAIL_VERIFICATION') ??
+      process.env.REQUIRE_EMAIL_VERIFICATION;
+    // Por defecto true (producción segura); se desactiva con 'false' explícito
+    return env !== 'false';
   }
 
   async register(dto: RegisterDto, ip?: string) {
@@ -99,11 +116,21 @@ export class AuthService {
       ip,
     });
 
-    const tokens = await this.generateTokens(user.id, user.email, user.rol, user.tokenVersion);
-    return {
-      user,
-      ...tokens,
-    };
+    // Si es ADMIN de respaldo, o cuenta demo, o verificación desactivada → emitir tokens
+    const esAdminRespaldo = assignedRole === 'ADMIN';
+    if (esAdminRespaldo || !this.requireEmailVerification) {
+      const tokens = await this.generateTokens(user.id, user.email, user.rol, user.tokenVersion);
+      return { user, ...tokens };
+    }
+
+    // Cliente normal: enviar código de verificación, NO emitir tokens aún
+    await this.emailCodeService.crearYEnviarCodigo(
+      { ...user, esDemo: false, eliminadoEn: null } as any,
+      PropositoCodigo.VERIFICAR_CORREO,
+      ip,
+    );
+
+    return { requiereVerificacion: true, email: user.email };
   }
 
   async login(dto: LoginDto, ip?: string) {
@@ -182,6 +209,31 @@ export class AuthService {
     if (!isMatch) {
       await this.handleFailedLoginAttempt(user, ip);
       throw new UnauthorizedException('Credenciales inválidas');
+    }
+
+    // 4b. Verificación de correo (solo para cuentas no-demo con verificación activa)
+    if (!user.esDemo && this.requireEmailVerification && !user.emailVerificadoEn) {
+      // Intentar reenviar código silenciosamente (ignora rate limit)
+      try {
+        await this.emailCodeService.crearYEnviarCodigo(
+          user as any,
+          PropositoCodigo.VERIFICAR_CORREO,
+          ip,
+          true, // silentRateLimit
+        );
+      } catch {
+        // Error silencioso: nunca bloqueamos el flujo por un fallo de envío
+      }
+      throw new HttpException(
+        {
+          statusCode: HttpStatus.FORBIDDEN,
+          error: {
+            code: 'CORREO_NO_VERIFICADO',
+            message: 'Debes verificar tu correo antes de iniciar sesión. Revisa tu bandeja de entrada.',
+          },
+        },
+        HttpStatus.FORBIDDEN,
+      );
     }
 
     // 5. Si tiene 2FA activo, emitir token temporal de desafío (5 minutos, scope: 2fa)
@@ -641,6 +693,156 @@ export class AuthService {
       await this.redisService.set(`blacklist:${refreshToken}`, 'true', 2592000);
     }
     return { message: 'Sesión cerrada exitosamente' };
+  }
+
+  // --- MÉTODOS VERIFICACIÓN CORREO Y RESET PASSWORD ---
+
+  async verificarCorreo(dto: VerificarCorreoDto, ip?: string) {
+    const emailNormalized = dto.email.toLowerCase().trim();
+    const user = await this.prisma.usuario.findUnique({
+      where: { email: emailNormalized },
+    });
+
+    if (!user || !user.activo || user.eliminadoEn) {
+      throw new BadRequestException('El código es inválido o ya ha sido utilizado.');
+    }
+
+    if (user.emailVerificadoEn) {
+      // Ya verificado: emitir tokens directamente
+      const tokens = await this.generateTokens(user.id, user.email, user.rol, user.tokenVersion);
+      const { passwordHash, twoFactorSecretEnc, ...userWithoutSecrets } = user;
+      return { user: userWithoutSecrets, ...tokens };
+    }
+
+    // Validar código
+    await this.emailCodeService.validarCodigo(
+      user.id,
+      PropositoCodigo.VERIFICAR_CORREO,
+      dto.codigo,
+      ip,
+    );
+
+    // Marcar correo como verificado
+    const updatedUser = await this.prisma.usuario.update({
+      where: { id: user.id },
+      data: { emailVerificadoEn: new Date() },
+    });
+
+    await this.auditService.log({
+      actorId: user.id,
+      accion: 'CORREO_VERIFICADO',
+      entidad: 'Usuario',
+      entidadId: user.id,
+      detalle: { email: user.email },
+      ip,
+    });
+
+    const tokens = await this.generateTokens(updatedUser.id, updatedUser.email, updatedUser.rol, updatedUser.tokenVersion);
+    const { passwordHash, twoFactorSecretEnc, ...userWithoutSecrets } = updatedUser;
+    return { user: userWithoutSecrets, ...tokens };
+  }
+
+  async reenviarCodigo(dto: ReenviarCodigoDto, ip?: string) {
+    const emailNormalized = dto.email.toLowerCase().trim();
+    // Respuesta siempre genérica (no revelar si el correo existe)
+    const genericResponse = {
+      message: 'Si el correo existe en nuestro sistema, recibirás un código de verificación.',
+    };
+
+    try {
+      const user = await this.prisma.usuario.findUnique({
+        where: { email: emailNormalized },
+      });
+      if (user && user.activo && !user.eliminadoEn && !user.emailVerificadoEn) {
+        await this.emailCodeService.crearYEnviarCodigo(
+          user as any,
+          PropositoCodigo.VERIFICAR_CORREO,
+          ip,
+        );
+      }
+    } catch (error) {
+      // Rate limit o cualquier error: igual devolvemos genérico
+      // Pero sí propagamos el 429 de rate limit para que el frontend muestre el countdown
+      if (error?.status === HttpStatus.TOO_MANY_REQUESTS) {
+        throw error;
+      }
+    }
+
+    return genericResponse;
+  }
+
+  async olvidaPassword(dto: OlvidePasswordDto, ip?: string) {
+    const emailNormalized = dto.email.toLowerCase().trim();
+    // Respuesta siempre genérica
+    const genericResponse = {
+      message: 'Si el correo existe en nuestro sistema, recibirás un código para restablecer tu contraseña.',
+    };
+
+    try {
+      const user = await this.prisma.usuario.findUnique({
+        where: { email: emailNormalized },
+      });
+      if (user && user.activo && !user.eliminadoEn) {
+        await this.emailCodeService.crearYEnviarCodigo(
+          user as any,
+          PropositoCodigo.RESTABLECER_PASSWORD,
+          ip,
+        );
+      }
+    } catch (error) {
+      if (error?.status === HttpStatus.TOO_MANY_REQUESTS) {
+        throw error;
+      }
+    }
+
+    return genericResponse;
+  }
+
+  async restablecerPassword(dto: RestablecerPasswordDto, ip?: string) {
+    const emailNormalized = dto.email.toLowerCase().trim();
+    const user = await this.prisma.usuario.findUnique({
+      where: { email: emailNormalized },
+    });
+
+    if (!user || !user.activo || user.eliminadoEn) {
+      throw new BadRequestException('El código es inválido o ya ha sido utilizado.');
+    }
+
+    // Validar política de nueva contraseña
+    validatePasswordPolicy(dto.nuevaPassword);
+
+    // Validar código de restablecimiento
+    await this.emailCodeService.validarCodigo(
+      user.id,
+      PropositoCodigo.RESTABLECER_PASSWORD,
+      dto.codigo,
+      ip,
+    );
+
+    const passwordHash = await bcrypt.hash(dto.nuevaPassword, 10);
+
+    // Actualizar contraseña e incrementar tokenVersion (invalida todas las sesiones)
+    await this.prisma.usuario.update({
+      where: { id: user.id },
+      data: {
+        passwordHash,
+        tokenVersion: { increment: 1 },
+      },
+    });
+
+    // Invalidar caché Redis
+    await this.redisService.del(`usuario:auth:${user.id}`);
+
+    await this.auditService.log({
+      actorId: user.id,
+      accion: 'PASSWORD_RESTABLECIDA',
+      entidad: 'Usuario',
+      entidadId: user.id,
+      detalle: { email: user.email },
+      ip,
+    });
+
+    return { message: 'Contraseña restablecida exitosamente. Ya puedes iniciar sesión con tu nueva contraseña.' };
   }
 
   private async generateTokens(userId: string, email: string, rol: string, tokenVersion: number = 0) {

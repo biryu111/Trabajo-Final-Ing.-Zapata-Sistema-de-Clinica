@@ -98,3 +98,57 @@ export class Verify2FaDto {
   @IsString()
   recoveryCode?: string;
 }
+
+export class VerificarCorreoDto {
+  @ApiProperty({ example: 'juan.perez@gmail.com', description: 'Correo electrónico a verificar' })
+  @IsEmail({}, { message: 'Formato de correo inválido' })
+  @IsNotEmpty({ message: 'El correo es obligatorio' })
+  email: string;
+
+  @ApiProperty({ example: '123456', description: 'Código de 6 dígitos recibido por correo' })
+  @IsString()
+  @IsNotEmpty({ message: 'El código de verificación es obligatorio' })
+  codigo: string;
+}
+
+export class ReenviarCodigoDto {
+  @ApiProperty({ example: 'juan.perez@gmail.com', description: 'Correo electrónico' })
+  @IsEmail({}, { message: 'Formato de correo inválido' })
+  @IsNotEmpty({ message: 'El correo es obligatorio' })
+  email: string;
+
+  @ApiPropertyOptional({ description: 'Token de respuesta de Cloudflare Turnstile' })
+  @IsOptional()
+  @IsString()
+  turnstileToken?: string;
+}
+
+export class OlvidePasswordDto {
+  @ApiProperty({ example: 'juan.perez@gmail.com', description: 'Correo electrónico registrado' })
+  @IsEmail({}, { message: 'Formato de correo inválido' })
+  @IsNotEmpty({ message: 'El correo es obligatorio' })
+  email: string;
+
+  @ApiPropertyOptional({ description: 'Token de respuesta de Cloudflare Turnstile' })
+  @IsOptional()
+  @IsString()
+  turnstileToken?: string;
+}
+
+export class RestablecerPasswordDto {
+  @ApiProperty({ example: 'juan.perez@gmail.com', description: 'Correo electrónico registrado' })
+  @IsEmail({}, { message: 'Formato de correo inválido' })
+  @IsNotEmpty({ message: 'El correo es obligatorio' })
+  email: string;
+
+  @ApiProperty({ example: '123456', description: 'Código de 6 dígitos recibido por correo' })
+  @IsString()
+  @IsNotEmpty({ message: 'El código es obligatorio' })
+  codigo: string;
+
+  @ApiProperty({ example: 'NuevaPassword123!', description: 'Nueva contraseña segura' })
+  @IsString()
+  @MinLength(8, { message: 'La nueva contraseña debe tener al menos 8 caracteres' })
+  nuevaPassword: string;
+}
+

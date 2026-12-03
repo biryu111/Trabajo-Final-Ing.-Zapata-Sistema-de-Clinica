@@ -4,6 +4,7 @@ import * as request from 'supertest';
 import { AppModule } from '../src/app.module';
 import { PrismaService } from '../src/prisma/prisma.service';
 import { RedisService } from '../src/redis/redis.service';
+import { EmailService } from '../src/email/email.service';
 import { HttpExceptionFilter } from '../src/common/filters/http-exception.filter';
 
 jest.setTimeout(30000);
@@ -18,6 +19,7 @@ describe('Backend Integration Tests (Supertest API)', () => {
     doctores: [] as any[],
     citas: [] as any[],
     recoveryCodes: [] as any[],
+    codigosCorreo: [] as any[],
     cache: new Map<string, string>(),
   };
 
@@ -51,6 +53,8 @@ describe('Backend Integration Tests (Supertest API)', () => {
           twoFactorEnabled: false,
           twoFactorSecretEnc: null,
           twoFactorLastStep: null,
+          emailVerificadoEn: data.emailVerificadoEn ?? null,
+          esDemo: data.esDemo ?? false,
           eliminadoEn: null,
           creadoEn: new Date(),
         };
@@ -238,6 +242,57 @@ describe('Backend Integration Tests (Supertest API)', () => {
       findMany: jest.fn().mockResolvedValue([]),
       findUnique: jest.fn().mockResolvedValue(null),
     },
+    codigoCorreo: {
+      findFirst: jest.fn(async ({ where }: any) => {
+        const matches = memoryStore.codigosCorreo
+          .filter(
+            (c) =>
+              (!where.usuarioId || c.usuarioId === where.usuarioId) &&
+              (!where.proposito || c.proposito === where.proposito) &&
+              (where.usadoEn === null ? c.usadoEn === null : true),
+          )
+          .sort((a, b) => b.creadoEn.getTime() - a.creadoEn.getTime());
+        return matches[0] || null;
+      }),
+      count: jest.fn(async ({ where }: any) => {
+        return memoryStore.codigosCorreo.filter(
+          (c) =>
+            (!where.usuarioId || c.usuarioId === where.usuarioId) &&
+            (!where.proposito || c.proposito === where.proposito) &&
+            (!where.creadoEn?.gte || c.creadoEn >= where.creadoEn.gte),
+        ).length;
+      }),
+      updateMany: jest.fn(async ({ where, data }: any) => {
+        let count = 0;
+        memoryStore.codigosCorreo.forEach((c) => {
+          if (where.usuarioId && c.usuarioId !== where.usuarioId) return;
+          if (where.proposito && c.proposito !== where.proposito) return;
+          if (where.usadoEn === null && c.usadoEn !== null) return;
+          Object.assign(c, data);
+          count++;
+        });
+        return { count };
+      }),
+      create: jest.fn(async ({ data }: any) => {
+        const item = {
+          id: 'cc-' + (memoryStore.codigosCorreo.length + 1),
+          usuarioId: data.usuarioId,
+          proposito: data.proposito,
+          codigoHash: data.codigoHash,
+          expiraEn: data.expiraEn,
+          intentos: data.intentos ?? 0,
+          usadoEn: null,
+          creadoEn: new Date(),
+        };
+        memoryStore.codigosCorreo.push(item);
+        return item;
+      }),
+      update: jest.fn(async ({ where, data }: any) => {
+        const item = memoryStore.codigosCorreo.find((c) => c.id === where.id);
+        if (item) Object.assign(item, data);
+        return item;
+      }),
+    },
     $transaction: jest.fn(async (cbOrList: any) => {
       if (Array.isArray(cbOrList)) {
         return Promise.all(cbOrList);
@@ -257,7 +312,12 @@ describe('Backend Integration Tests (Supertest API)', () => {
     delByPattern: jest.fn(async () => {}),
   };
 
+  let emailService: EmailService;
+
   beforeAll(async () => {
+    process.env.REQUIRE_EMAIL_VERIFICATION = 'false';
+    process.env.EMAIL_CODE_PEPPER = 'test-pepper-integracion-2026';
+
     // Inicializar datos base
     memoryStore.especialidades.push({ id: 'esp-int-1', nombre: 'Medicina General' });
     memoryStore.doctores.push({
@@ -286,6 +346,7 @@ describe('Backend Integration Tests (Supertest API)', () => {
       }),
     );
     app.useGlobalFilters(new HttpExceptionFilter());
+    emailService = moduleFixture.get<EmailService>(EmailService);
 
     await app.init();
   });
@@ -614,6 +675,138 @@ describe('Backend Integration Tests (Supertest API)', () => {
         .get('/citas/mias')
         .set('Authorization', `Bearer ${token}`)
         .expect(401);
+    });
+  });
+
+  describe('8. Verificación de correo con Resend y recuperación de contraseña', () => {
+    let codigoCapturado = '';
+    let spyEnviar: jest.SpyInstance;
+    const verifEmail = 'verif.usuario@clinica.com';
+    const verifPass = 'Password123!';
+    const nuevaPass = 'NuevaPass456!';
+
+    beforeAll(() => {
+      process.env.REQUIRE_EMAIL_VERIFICATION = 'true';
+      spyEnviar = jest.spyOn(emailService, 'enviar').mockImplementation(async (payload) => {
+        const match = payload.texto.match(/\b(\d{6})\b/);
+        if (match) {
+          codigoCapturado = match[1];
+        }
+        return { success: true, id: 'mock-email-id' };
+      });
+    });
+
+    afterAll(() => {
+      process.env.REQUIRE_EMAIL_VERIFICATION = 'false';
+      spyEnviar.mockRestore();
+    });
+
+    it('POST /auth/register con verificación activa devuelve requiereVerificacion: true sin tokens', async () => {
+      const res = await request(app.getHttpServer())
+        .post('/auth/register')
+        .send({
+          nombre: 'Usuario Verif',
+          email: verifEmail,
+          password: verifPass,
+          telefono: '+51999111222',
+          turnstileToken: 'XXXX.DUMMY.TOKEN.XXXX',
+        })
+        .expect(201);
+
+      expect(res.body.requiereVerificacion).toBe(true);
+      expect(res.body.accessToken).toBeUndefined();
+      expect(codigoCapturado).toMatch(/^\d{6}$/);
+    });
+
+    it('POST /auth/login antes de verificar correo devuelve 403 CORREO_NO_VERIFICADO', async () => {
+      const res = await request(app.getHttpServer())
+        .post('/auth/login')
+        .send({
+          email: verifEmail,
+          password: verifPass,
+          turnstileToken: 'XXXX.DUMMY.TOKEN.XXXX',
+        })
+        .expect(403);
+
+      expect(res.body.error?.code).toBe('CORREO_NO_VERIFICADO');
+    });
+
+    it('POST /auth/reenviar-codigo siempre devuelve 200 genérico exista o no el correo', async () => {
+      const resNoExiste = await request(app.getHttpServer())
+        .post('/auth/reenviar-codigo')
+        .send({
+          email: 'no.existe.jamás@clinica.com',
+          turnstileToken: 'XXXX.DUMMY.TOKEN.XXXX',
+        })
+        .expect(200);
+
+      expect(resNoExiste.body.message).toContain('Si el correo existe');
+    });
+
+    it('POST /auth/verificar-correo rechaza código incorrecto y luego acepta el válido emitiendo tokens', async () => {
+      // Código erróneo
+      await request(app.getHttpServer())
+        .post('/auth/verificar-correo')
+        .send({
+          email: verifEmail,
+          codigo: '000000',
+        })
+        .expect(400);
+
+      // Código válido capturado
+      const resOk = await request(app.getHttpServer())
+        .post('/auth/verificar-correo')
+        .send({
+          email: verifEmail,
+          codigo: codigoCapturado,
+        })
+        .expect(200);
+
+      expect(resOk.body).toHaveProperty('accessToken');
+      expect(resOk.body).toHaveProperty('refreshToken');
+      expect(resOk.body.user.emailVerificadoEn).toBeTruthy();
+    });
+
+    it('POST /auth/olvide-password + POST /auth/restablecer-password actualiza contraseña e incrementa tokenVersion', async () => {
+      const userAntes = memoryStore.usuarios.find((u) => u.email === verifEmail);
+      const versionAntes = userAntes.tokenVersion;
+
+      // Solicitar código (genérico)
+      const resOlvide = await request(app.getHttpServer())
+        .post('/auth/olvide-password')
+        .send({
+          email: verifEmail,
+          turnstileToken: 'XXXX.DUMMY.TOKEN.XXXX',
+        })
+        .expect(200);
+
+      expect(resOlvide.body.message).toContain('Si el correo existe');
+      expect(codigoCapturado).toMatch(/^\d{6}$/);
+
+      // Restablecer contraseña
+      await request(app.getHttpServer())
+        .post('/auth/restablecer-password')
+        .send({
+          email: verifEmail,
+          codigo: codigoCapturado,
+          nuevaPassword: nuevaPass,
+        })
+        .expect(200);
+
+      const userDespues = memoryStore.usuarios.find((u) => u.email === verifEmail);
+      expect(userDespues.tokenVersion).toBe(versionAntes + 1);
+
+      // Login con la nueva contraseña funciona
+      const resLogin = await request(app.getHttpServer())
+        .post('/auth/login')
+        .send({
+          email: verifEmail,
+          password: nuevaPass,
+          turnstileToken: 'XXXX.DUMMY.TOKEN.XXXX',
+        })
+        .expect(200);
+
+      expect(resLogin.body).toHaveProperty('accessToken');
     });
   });
 });
