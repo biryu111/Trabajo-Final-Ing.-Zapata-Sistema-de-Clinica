@@ -737,6 +737,21 @@ export class AuthService {
       ip,
     });
 
+    // Si tiene 2FA activo, no debe saltarse el segundo factor tras verificar correo
+    if (updatedUser.twoFactorEnabled) {
+      const challengeToken = await this.jwtService.signAsync(
+        { sub: updatedUser.id, email: updatedUser.email, scope: '2fa' },
+        {
+          secret: process.env.JWT_SECRET || 'super-secret-jwt-key-clinica-2026',
+          expiresIn: '5m',
+        },
+      );
+      return {
+        requires2FA: true,
+        challengeToken,
+      };
+    }
+
     const tokens = await this.generateTokens(updatedUser.id, updatedUser.email, updatedUser.rol, updatedUser.tokenVersion);
     const { passwordHash, twoFactorSecretEnc, ...userWithoutSecrets } = updatedUser;
     return { user: userWithoutSecrets, ...tokens };
@@ -821,12 +836,13 @@ export class AuthService {
 
     const passwordHash = await bcrypt.hash(dto.nuevaPassword, 10);
 
-    // Actualizar contraseña e incrementar tokenVersion (invalida todas las sesiones)
+    // Actualizar contraseña, incrementar tokenVersion y marcar correo verificado si estaba pendiente
     await this.prisma.usuario.update({
       where: { id: user.id },
       data: {
         passwordHash,
         tokenVersion: { increment: 1 },
+        emailVerificadoEn: user.emailVerificadoEn ?? new Date(),
       },
     });
 

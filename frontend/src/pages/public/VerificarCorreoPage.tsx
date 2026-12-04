@@ -47,7 +47,12 @@ export const VerificarCorreoPage: React.FC = () => {
     setSubmitting(true);
     setErrorMsg(null);
     try {
-      const res = await authApi.verificarCorreo(email, codigo);
+      const res: any = await authApi.verificarCorreo(email, codigo);
+      if (res?.requires2FA) {
+        showToast('¡Correo verificado! Ahora inicia sesión ingresando tu código 2FA.', 'info');
+        navigate('/login');
+        return;
+      }
       setSession(res);
       showToast('¡Correo verificado exitosamente! Bienvenido.', 'success');
       if (res.user?.rol === 'ADMIN') {

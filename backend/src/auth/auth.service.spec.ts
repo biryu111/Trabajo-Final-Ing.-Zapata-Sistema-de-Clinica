@@ -291,4 +291,91 @@ describe('AuthService (Unit Tests)', () => {
       expect(res).toEqual({ message: 'Sesión cerrada exitosamente' });
     });
   });
+
+  describe('Verificación de correo y orden con 2FA (Sección 10.3)', () => {
+    it('ADMIN con 2FA y correo sin verificar exige verificación de correo ANTES del 2FA', async () => {
+      mockConfigService.get.mockImplementation((key: string) => {
+        if (key === 'REQUIRE_EMAIL_VERIFICATION') return 'true';
+        return undefined;
+      });
+
+      const adminSinVerificar = {
+        id: 'adm-1',
+        email: 'admin@clinica.com',
+        passwordHash: 'hashed_pw',
+        rol: 'ADMIN',
+        activo: true,
+        esDemo: false,
+        emailVerificadoEn: null,
+        twoFactorEnabled: true,
+        eliminadoEn: null,
+      };
+      prisma.usuario.findUnique.mockResolvedValue(adminSinVerificar);
+      (bcrypt.compare as jest.Mock).mockResolvedValue(true);
+
+      await expect(
+        service.login({ email: 'admin@clinica.com', password: 'Password123!' }),
+      ).rejects.toMatchObject({ status: 403 });
+
+      expect(mockEmailCodeService.crearYEnviarCodigo).toHaveBeenCalledTimes(1);
+    });
+
+    it('cuenta ya verificada con 2FA no vuelve a pedir código por correo y pasa directo al 2FA', async () => {
+      mockConfigService.get.mockImplementation((key: string) => {
+        if (key === 'REQUIRE_EMAIL_VERIFICATION') return 'true';
+        return undefined;
+      });
+
+      const adminVerificado = {
+        id: 'adm-1',
+        email: 'admin@clinica.com',
+        passwordHash: 'hashed_pw',
+        rol: 'ADMIN',
+        activo: true,
+        esDemo: false,
+        emailVerificadoEn: new Date('2026-11-28T00:00:00Z'),
+        twoFactorEnabled: true,
+        eliminadoEn: null,
+      };
+      prisma.usuario.findUnique.mockResolvedValue(adminVerificado);
+      (bcrypt.compare as jest.Mock).mockResolvedValue(true);
+      jwtService.signAsync.mockResolvedValueOnce('challenge_2fa_tok');
+
+      const res: any = await service.login({
+        email: 'admin@clinica.com',
+        password: 'Password123!',
+      });
+
+      expect(mockEmailCodeService.crearYEnviarCodigo).not.toHaveBeenCalled();
+      expect(res).toEqual({ requires2FA: true, challengeToken: 'challenge_2fa_tok' });
+    });
+
+    it('restablecerPassword marca emailVerificadoEn cuando estaba nulo', async () => {
+      prisma.usuario.findUnique.mockResolvedValue({
+        id: 'u-unverified',
+        email: 'unverified@clinica.com',
+        activo: true,
+        eliminadoEn: null,
+        emailVerificadoEn: null,
+      });
+      (bcrypt.hash as jest.Mock).mockResolvedValue('new_hashed_pw');
+      prisma.usuario.update.mockResolvedValue({});
+
+      await service.restablecerPassword({
+        email: 'unverified@clinica.com',
+        codigo: '123456',
+        nuevaPassword: 'NewPassword123!',
+      });
+
+      expect(prisma.usuario.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: { id: 'u-unverified' },
+          data: expect.objectContaining({
+            passwordHash: 'new_hashed_pw',
+            emailVerificadoEn: expect.any(Date),
+          }),
+        }),
+      );
+    });
+  });
 });
