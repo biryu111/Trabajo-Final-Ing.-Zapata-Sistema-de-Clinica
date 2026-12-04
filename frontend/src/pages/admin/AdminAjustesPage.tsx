@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { adminApi } from '../../services/api';
-import { Settings, Wrench, ShieldAlert, CheckCircle, AlertCircle, RefreshCw } from 'lucide-react';
+import { Settings, Wrench, ShieldAlert, CheckCircle, AlertCircle, RefreshCw, Bot } from 'lucide-react';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
 
 export const AdminAjustesPage: React.FC = () => {
@@ -15,12 +15,22 @@ export const AdminAjustesPage: React.FC = () => {
     nuevoEstado: boolean;
   }>({ open: false, nuevoEstado: false });
 
+  // Ajustes globales del Asistente IA
+  const [aiActivo, setAiActivo] = useState(true);
+  const [aiTopeGlobal, setAiTopeGlobal] = useState(200);
+  const [savingAi, setSavingAi] = useState(false);
+
   const loadMantenimiento = async () => {
     try {
       setLoading(true);
-      const res = await adminApi.getMantenimiento();
+      const [res, aiRes] = await Promise.all([
+        adminApi.getMantenimiento(),
+        adminApi.getAjustesAsistente().catch(() => ({ activo: true, topeGlobalDiario: 200 })),
+      ]);
       setActivo(res.activo || false);
       setMensaje(res.mensaje || '');
+      setAiActivo(aiRes.activo);
+      setAiTopeGlobal(aiRes.topeGlobalDiario);
     } catch (err) {
       console.error(err);
     } finally {
@@ -150,6 +160,86 @@ export const AdminAjustesPage: React.FC = () => {
           <span className="text-[11px] text-texto-suave">
             Protegido por MaintenanceGuard global
           </span>
+        </div>
+      </div>
+
+      {/* Tarjeta de Control Global del Asistente Virtual IA */}
+      <div className="surface-card rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
+        <div className="flex items-start justify-between gap-4">
+          <div className="space-y-1">
+            <h2 className="text-lg font-bold text-texto-fuerte flex items-center gap-2">
+              <Bot className="w-5 h-5 text-primary-600 dark:text-primary-400" />
+              Asistente Virtual de IA (Interruptor y Tope Global)
+            </h2>
+            <p className="text-xs text-texto-suave max-w-xl leading-relaxed">
+              Controla el encendido general del asistente IA y el máximo de mensajes diarios entre todos los usuarios (incluidos administradores) para proteger la cuota del proveedor.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setAiActivo((prev) => !prev)}
+            disabled={loading || savingAi}
+            aria-label="Interruptor general del Asistente IA"
+            className={`relative inline-flex h-7 w-14 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
+              aiActivo ? 'bg-primary-600' : 'bg-slate-400 dark:bg-slate-700'
+            }`}
+          >
+            <span
+              className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                aiActivo ? 'translate-x-7' : 'translate-x-0'
+              }`}
+            />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-texto-normal mb-1.5">
+              Tope Global Diario (mensajes/día)
+            </label>
+            <input
+              type="number"
+              min={1}
+              max={100000}
+              value={aiTopeGlobal}
+              onChange={(e) => setAiTopeGlobal(Math.max(1, Number(e.target.value) || 1))}
+              className="w-full px-4 py-2.5 text-xs rounded-xl border border-borde outline-none focus:ring-2 focus:ring-primary-500"
+            />
+          </div>
+
+          <div className="flex justify-end">
+            <button
+              type="button"
+              disabled={loading || savingAi}
+              onClick={async () => {
+                try {
+                  setSavingAi(true);
+                  const updated = await adminApi.actualizarAjustesAsistente({
+                    activo: aiActivo,
+                    topeGlobalDiario: aiTopeGlobal,
+                  });
+                  setAiActivo(updated.activo);
+                  setAiTopeGlobal(updated.topeGlobalDiario);
+                  setFeedback({
+                    type: 'success',
+                    text: `Configuración del Asistente IA guardada (${updated.activo ? 'Encendido' : 'Apagado'}, tope ${updated.topeGlobalDiario}/día).`,
+                  });
+                  setTimeout(() => setFeedback(null), 4000);
+                } catch (err: any) {
+                  setFeedback({
+                    type: 'error',
+                    text: err.response?.data?.message || 'Error al guardar ajustes del Asistente IA',
+                  });
+                } finally {
+                  setSavingAi(false);
+                }
+              }}
+              className="px-5 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-sobre-primario text-xs font-bold shadow transition disabled:opacity-50"
+            >
+              {savingAi ? 'Guardando...' : 'Guardar ajustes de IA'}
+            </button>
+          </div>
         </div>
       </div>
 

@@ -27,6 +27,9 @@ export interface User {
   consultasGratis?: number;
   esDemo?: boolean;
   emailVerificadoEn?: string | null;
+  asistenteActivo?: boolean;
+  asistenteCupoDiario?: number;
+  asistenteVenceEn?: string | null;
   creadoEn: string;
 }
 

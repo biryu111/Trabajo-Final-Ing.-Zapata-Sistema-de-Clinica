@@ -329,6 +329,61 @@ export const adminApi = {
     api.put<{ activo: boolean; mensaje?: string }>('/admin/ajustes/mantenimiento', data).then((res) => res.data),
   getGanancias: (params?: { agrupar?: string; desde?: string; hasta?: string }) =>
     api.get<GananciasData>('/admin/ganancias', { params }).then((res) => res.data),
+  actualizarAsistenteUsuario: (
+    id: string,
+    data: { activo: boolean; cupoDiario?: number; venceEn?: string | null },
+  ) => api.patch<User>(`/admin/usuarios/${id}/asistente`, data).then((res) => res.data),
+  getUsoAsistente: () =>
+    api
+      .get<{
+        fecha: string;
+        asistenteActivo: boolean;
+        topeGlobalDiario: number;
+        totalMensajesHoy: number;
+        totalTokensEntrada: number;
+        totalTokensSalida: number;
+        porUsuario: Array<{
+          usuarioId: string;
+          nombre: string;
+          email: string;
+          rol: string;
+          mensajes: number;
+          cupoDiario: number;
+          tokensEntrada: number;
+          tokensSalida: number;
+        }>;
+      }>('/admin/asistente/uso')
+      .then((res) => res.data),
+  getAjustesAsistente: () =>
+    api.get<{ activo: boolean; topeGlobalDiario: number }>('/admin/ajustes/asistente').then((res) => res.data),
+  actualizarAjustesAsistente: (data: { activo: boolean; topeGlobalDiario: number }) =>
+    api
+      .patch<{ activo: boolean; topeGlobalDiario: number }>('/admin/ajustes/asistente', data)
+      .then((res) => res.data),
+};
+
+// Asistente Virtual IA (VIP)
+export const asistenteApi = {
+  getEstado: () =>
+    api
+      .get<{
+        disponible: boolean;
+        motivo: 'SIN_ACCESO' | 'VENCIDO' | 'APAGADO' | 'TOPE_GLOBAL' | 'CUPO_AGOTADO' | 'SIN_PROVEEDOR' | null;
+        restantesHoy: number;
+        cupoDiario: number;
+        venceEn: string | null;
+      }>('/asistente/estado')
+      .then((res) => res.data),
+  enviarMensaje: (
+    mensaje: string,
+    historial?: Array<{ role: 'user' | 'assistant'; content: string }>,
+  ) =>
+    api
+      .post<{ respuesta: string; restantesHoy: number }>('/asistente/mensaje', {
+        mensaje,
+        historial,
+      })
+      .then((res) => res.data),
 };
 
 // Pasarela de Pagos DEMO

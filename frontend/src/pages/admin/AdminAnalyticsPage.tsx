@@ -26,6 +26,7 @@ import {
   RefreshCw,
   PieChart as PieIcon,
   BarChart2,
+  Bot,
 } from 'lucide-react';
 
 const DONUT_COLORS = [
@@ -40,15 +41,25 @@ export const AdminAnalyticsPage: React.FC = () => {
   const [desde, setDesde] = useState('');
   const [hasta, setHasta] = useState('');
   const [loading, setLoading] = useState(true);
+  const [usoAi, setUsoAi] = useState<{
+    totalMensajesHoy: number;
+    topeGlobalDiario: number;
+    totalTokensEntrada: number;
+    totalTokensSalida: number;
+  } | null>(null);
 
   const loadAnalytics = async () => {
     try {
       setLoading(true);
-      const res = await adminApi.getAnalytics({
-        desde: desde || undefined,
-        hasta: hasta || undefined,
-      });
+      const [res, aiRes] = await Promise.all([
+        adminApi.getAnalytics({
+          desde: desde || undefined,
+          hasta: hasta || undefined,
+        }),
+        adminApi.getUsoAsistente().catch(() => null),
+      ]);
       setData(res);
+      if (aiRes) setUsoAi(aiRes);
     } catch (err) {
       console.error('Error al cargar analíticas:', err);
     } finally {
@@ -151,13 +162,16 @@ export const AdminAnalyticsPage: React.FC = () => {
 
           <div className="p-5 rounded-3xl surface-card shadow-sm flex items-center gap-4">
             <div className="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400">
-              <Clock className="w-6 h-6" />
+              <Bot className="w-6 h-6" />
             </div>
             <div>
-              <p className="text-xs font-semibold text-texto-suave uppercase">Caché Redis</p>
-              <h3 className="text-sm font-bold text-texto-fuerte mt-1">
-                Optimizado (5 min)
+              <p className="text-xs font-semibold text-texto-suave uppercase">Uso de IA Hoy</p>
+              <h3 className="text-lg font-black text-texto-fuerte mt-0.5">
+                {usoAi ? `${usoAi.totalMensajesHoy} / ${usoAi.topeGlobalDiario} msg` : '0 msg'}
               </h3>
+              <p className="text-[11px] text-texto-suave">
+                {usoAi ? `${usoAi.totalTokensEntrada + usoAi.totalTokensSalida} tokens` : 'Sin consumo'}
+              </p>
             </div>
           </div>
         </div>

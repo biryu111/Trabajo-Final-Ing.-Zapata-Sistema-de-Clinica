@@ -15,6 +15,7 @@ import {
   ExternalLink,
   KeyRound,
   AlertTriangle,
+  Bot,
 } from 'lucide-react';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { Link } from 'react-router-dom';
@@ -36,6 +37,25 @@ export const AdminUsuariosPage: React.FC = () => {
     targetUserName: string;
     password: '';
   }>({ open: false, targetUserId: '', targetUserName: '', password: '' });
+
+  // Modal de acceso VIP al Asistente IA
+  const [aiModal, setAiModal] = useState<{
+    open: boolean;
+    userId: string;
+    userName: string;
+    activo: boolean;
+    cupoDiario: number;
+    venceEn: string | null;
+    saving: boolean;
+  }>({
+    open: false,
+    userId: '',
+    userName: '',
+    activo: false,
+    cupoDiario: 20,
+    venceEn: null,
+    saving: false,
+  });
 
   // Dialogo de confirmación genérico de 5 segundos
   const [confirmDialog, setConfirmDialog] = useState<{
@@ -386,6 +406,32 @@ export const AdminUsuariosPage: React.FC = () => {
                             </button>
                           )}
 
+                          {/* Acceso VIP Asistente IA */}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setAiModal({
+                                open: true,
+                                userId: u.id,
+                                userName: u.nombre,
+                                activo: Boolean(u.asistenteActivo || u.rol === 'ADMIN'),
+                                cupoDiario: u.asistenteCupoDiario || (u.rol === 'ADMIN' ? 100 : 20),
+                                venceEn: u.asistenteVenceEn || null,
+                                saving: false,
+                              })
+                            }
+                            title="Configurar acceso VIP al Asistente IA"
+                            data-testid={`btn-ia-vip-${u.id}`}
+                            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 border transition-colors ${
+                              u.asistenteActivo || u.rol === 'ADMIN'
+                                ? 'bg-primary-600 text-sobre-primario border-primary-600'
+                                : 'bg-superficie text-texto-suave border-borde hover:bg-superficie-elevada'
+                            }`}
+                          >
+                            <Bot className="w-3.5 h-3.5" />
+                            <span>{u.asistenteActivo || u.rol === 'ADMIN' ? 'IA VIP' : 'IA'}</span>
+                          </button>
+
                           {/* Activar / Desactivar */}
                           <button
                             disabled={isCurrent}
@@ -532,6 +578,136 @@ export const AdminUsuariosPage: React.FC = () => {
       )}
 
       {/* ConfirmDialog con cuenta regresiva de 5 segundos */}
+      {aiModal.open && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="surface-elevated rounded-3xl p-6 max-w-md w-full space-y-4 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-borde pb-3">
+              <div className="flex items-center gap-2.5">
+                <Bot className="w-5 h-5 text-primary-600 dark:text-primary-400" />
+                <div>
+                  <h3 className="text-sm font-bold text-texto-fuerte">
+                    Acceso al Asistente IA (VIP)
+                  </h3>
+                  <p className="text-[11px] text-texto-suave">{aiModal.userName}</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAiModal((prev) => ({ ...prev, open: false }))}
+                className="text-texto-suave hover:text-texto-fuerte text-sm font-bold"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="space-y-4 text-xs">
+              <label className="flex items-center justify-between p-3 rounded-xl bg-superficie border border-borde cursor-pointer">
+                <span className="font-bold text-texto-fuerte">Acceso al Asistente IA</span>
+                <input
+                  type="checkbox"
+                  checked={aiModal.activo}
+                  onChange={(e) => setAiModal((prev) => ({ ...prev, activo: e.target.checked }))}
+                  className="w-4 h-4 accent-primary-600"
+                />
+              </label>
+
+              <div>
+                <label className="block font-bold text-texto-normal mb-1">
+                  Cupo diario (1 a 100 mensajes)
+                </label>
+                <input
+                  type="number"
+                  min={1}
+                  max={100}
+                  value={aiModal.cupoDiario}
+                  onChange={(e) =>
+                    setAiModal((prev) => ({
+                      ...prev,
+                      cupoDiario: Math.max(1, Math.min(100, Number(e.target.value) || 1)),
+                    }))
+                  }
+                  className="w-full px-3 py-2 rounded-xl border border-borde outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block font-bold text-texto-normal mb-1.5">
+                  Vencimiento del acceso
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  {[
+                    { label: '1 día', days: 1 },
+                    { label: '7 días', days: 7 },
+                    { label: '30 días', days: 30 },
+                    { label: 'Sin vencimiento', days: null },
+                  ].map((opt) => (
+                    <button
+                      key={opt.label}
+                      type="button"
+                      onClick={() =>
+                        setAiModal((prev) => ({
+                          ...prev,
+                          venceEn:
+                            opt.days === null
+                              ? null
+                              : new Date(Date.now() + opt.days * 24 * 60 * 60 * 1000).toISOString(),
+                        }))
+                      }
+                      className="px-3 py-2 rounded-xl border border-borde bg-superficie hover:bg-superficie-elevada text-texto-normal font-semibold transition-colors"
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+                <p className="text-[11px] text-texto-suave mt-1.5">
+                  Actual:{' '}
+                  {aiModal.venceEn
+                    ? new Date(aiModal.venceEn).toLocaleDateString('es-PE', {
+                        day: '2-digit',
+                        month: 'short',
+                        year: 'numeric',
+                      })
+                    : 'Sin vencimiento'}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setAiModal((prev) => ({ ...prev, open: false }))}
+                className="px-4 py-2 rounded-xl border border-borde text-texto-normal text-xs font-semibold hover:bg-superficie"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                disabled={aiModal.saving}
+                onClick={async () => {
+                  try {
+                    setAiModal((prev) => ({ ...prev, saving: true }));
+                    await adminApi.actualizarAsistenteUsuario(aiModal.userId, {
+                      activo: aiModal.activo,
+                      cupoDiario: aiModal.cupoDiario,
+                      venceEn: aiModal.venceEn,
+                    });
+                    showToast('Acceso al Asistente IA actualizado', 'success');
+                    setAiModal((prev) => ({ ...prev, open: false, saving: false }));
+                    fetchUsuarios();
+                  } catch (err: any) {
+                    showToast(err.response?.data?.message || 'Error al actualizar acceso IA', 'error');
+                    setAiModal((prev) => ({ ...prev, saving: false }));
+                  }
+                }}
+                className="px-5 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-sobre-primario text-xs font-bold shadow disabled:opacity-50"
+              >
+                {aiModal.saving ? 'Guardando...' : 'Guardar'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <ConfirmDialog
         isOpen={confirmDialog.open}
         delaySeconds={5}
