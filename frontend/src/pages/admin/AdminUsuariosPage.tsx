@@ -206,12 +206,12 @@ export const AdminUsuariosPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       {/* Encabezado */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-borde pb-6">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-3xl font-extrabold text-texto-fuerte tracking-tight">
             Gestión Integral de Usuarios
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-xs text-texto-suave mt-1">
             Administración de accesos RBAC, roles (Admin, Doctor, Paciente), bloqueos de seguridad y trazabilidad.
           </p>
         </div>
@@ -257,12 +257,12 @@ export const AdminUsuariosPage: React.FC = () => {
 
       {/* Tabla */}
       {loading ? (
-        <div className="h-64 bg-slate-200 dark:bg-slate-800 rounded-3xl animate-pulse"></div>
+        <div className="h-64 bg-superficie-elevada rounded-3xl animate-pulse"></div>
       ) : (
-        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-md overflow-hidden">
+        <div className="surface-card rounded-3xl shadow-md overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs text-slate-600 dark:text-slate-300">
-              <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-100 dark:border-slate-800 text-slate-700 dark:text-slate-200 font-extrabold uppercase">
+            <table className="w-full text-left text-xs text-texto-normal">
+              <thead className="bg-superficie-elevada border-b border-borde text-texto-fuerte font-extrabold uppercase">
                 <tr>
                   <th className="px-6 py-4">Usuario</th>
                   <th className="px-6 py-4">Rol Actual</th>
@@ -271,7 +271,7 @@ export const AdminUsuariosPage: React.FC = () => {
                   <th className="px-6 py-4 text-right">Acciones de Gestión</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-borde">
                 {usuarios.map((u) => {
                   const isLocked =
                     u.permanentlyLocked ||
@@ -281,19 +281,19 @@ export const AdminUsuariosPage: React.FC = () => {
                   return (
                     <tr
                       key={u.id}
-                      className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors"
+                      className="transition-colors"
                     >
-                      <td className="px-6 py-4 font-bold text-slate-900 dark:text-white">
+                      <td className="px-6 py-4 font-bold text-texto-fuerte">
                         <div>
                           <div className="flex items-center gap-1.5">
                             <span>{u.nombre}</span>
                             {isCurrent && (
-                              <span className="text-[10px] bg-primary-100 dark:bg-primary-950 text-primary-700 dark:text-primary-300 px-1.5 py-0.2 rounded font-normal">
+                              <span className="text-[10px] bg-primary-600 text-sobre-primario px-1.5 py-0.5 rounded font-bold">
                                 Tú
                               </span>
                             )}
                           </div>
-                          <p className="text-[11px] text-slate-400 font-normal">{u.email}</p>
+                          <p className="text-[11px] text-texto-suave font-normal">{u.email}</p>
                           <div className="mt-0.5">
                             {u.emailVerificadoEn || u.esDemo ? (
                               <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
@@ -432,22 +432,22 @@ export const AdminUsuariosPage: React.FC = () => {
 
           {/* Paginación */}
           {totalPages > 1 && (
-            <div className="p-4 bg-slate-50 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
-              <span className="text-slate-500">
+            <div className="p-4 bg-superficie-elevada border-t border-borde flex items-center justify-between text-xs">
+              <span className="text-texto-suave">
                 Página {page} de {totalPages} ({total} usuarios)
               </span>
               <div className="flex gap-2">
                 <button
                   disabled={page <= 1}
                   onClick={() => setPage((p) => p - 1)}
-                  className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 disabled:opacity-40"
+                  className="px-3 py-1.5 rounded-lg border border-borde text-texto-normal hover:bg-superficie disabled:opacity-40"
                 >
                   Anterior
                 </button>
                 <button
                   disabled={page >= totalPages}
                   onClick={() => setPage((p) => p + 1)}
-                  className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 disabled:opacity-40"
+                  className="px-3 py-1.5 rounded-lg border border-borde text-texto-normal hover:bg-superficie disabled:opacity-40"
                 >
                   Siguiente
                 </button>
@@ -460,33 +460,33 @@ export const AdminUsuariosPage: React.FC = () => {
       {/* Modal de confirmación con contraseña para elevar a ADMIN (Invariante 3) */}
       {adminPasswordModal.open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 max-w-md w-full space-y-4 shadow-2xl">
+          <div className="surface-elevated rounded-3xl p-6 max-w-md w-full space-y-4 shadow-2xl">
             <div className="flex items-center gap-3 text-amber-600 dark:text-amber-400">
               <div className="p-3 rounded-full bg-amber-100 dark:bg-amber-950/60">
                 <ShieldAlert className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                <h3 className="text-base font-bold text-texto-fuerte">
                   Verificación de Seguridad Reforzada
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-texto-suave">
                   Elevación de privilegios a ADMINISTRADOR
                 </p>
               </div>
             </div>
 
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-xs text-texto-normal leading-relaxed">
               Estás a punto de conceder privilegios totales de <strong>ADMINISTRADOR</strong> a{' '}
               <strong>{adminPasswordModal.targetUserName}</strong>. Por política de seguridad (Invariante 3), debes confirmar tu contraseña actual.
             </p>
 
             <form onSubmit={handleConfirmElevateToAdmin} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-texto-normal mb-1">
                   Tu Contraseña de Administrador
                 </label>
                 <div className="relative">
-                  <KeyRound className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+                  <KeyRound className="w-4 h-4 text-texto-suave absolute left-3.5 top-3" />
                   <input
                     type="password"
                     required
@@ -499,7 +499,7 @@ export const AdminUsuariosPage: React.FC = () => {
                         password: e.target.value,
                       }))
                     }
-                    className="w-full pl-10 pr-4 py-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full pl-10 pr-4 py-2.5 text-xs rounded-xl border border-borde outline-none focus:ring-2 focus:ring-amber-500"
                   />
                 </div>
               </div>
@@ -515,7 +515,7 @@ export const AdminUsuariosPage: React.FC = () => {
                       password: '',
                     })
                   }
-                  className="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300"
+                  className="px-4 py-2 text-xs font-semibold rounded-xl border border-borde text-texto-normal hover:bg-superficie"
                 >
                   Cancelar
                 </button>

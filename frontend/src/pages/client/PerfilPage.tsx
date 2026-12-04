@@ -155,7 +155,7 @@ export const PerfilPage: React.FC = () => {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-800 space-y-6"
+        className="surface-card p-8 rounded-3xl shadow-xl space-y-6"
       >
         {/* Encabezado con avatar actual */}
         <div className="flex items-center gap-5 border-b border-slate-100 dark:border-slate-800 pb-6">
@@ -267,9 +267,9 @@ export const PerfilPage: React.FC = () => {
           </div>
 
           {/* Cambio de Contraseña Seguro */}
-          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-4">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-              <Lock className="w-4 h-4 text-primary-600" />
+          <div className="p-4 rounded-2xl bg-superficie-elevada border border-borde space-y-4">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-texto-fuerte flex items-center gap-1.5">
+              <Lock className="w-4 h-4 text-primary-600 dark:text-primary-400" />
               Cambio de Contraseña
             </h4>
 
@@ -344,10 +344,10 @@ export const PerfilPage: React.FC = () => {
             <button
               type="submit"
               disabled={saving || !isDirty}
-              className={`w-full sm:w-auto px-6 py-2.5 rounded-xl text-white font-bold text-xs shadow-lg flex items-center justify-center gap-2 transition-all active:scale-[0.99] ${
+              className={`w-full sm:w-auto px-6 py-2.5 rounded-xl font-bold text-xs shadow-lg flex items-center justify-center gap-2 transition-all active:scale-[0.99] ${
                 isDirty
-                  ? 'bg-gradient-to-r from-primary-600 to-secondary-600 hover:from-primary-700 hover:to-secondary-700 shadow-primary-500/25 cursor-pointer'
-                  : 'bg-slate-300 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed shadow-none'
+                  ? 'bg-primary-600 hover:bg-primary-700 text-sobre-primario shadow-primary-500/25 cursor-pointer'
+                  : 'bg-slate-300 dark:bg-slate-800 text-slate-500 dark:text-slate-500 cursor-not-allowed shadow-none'
               }`}
             >
               {saving ? (
@@ -365,21 +365,21 @@ export const PerfilPage: React.FC = () => {
         {/* Modal de confirmación para descartar cambios */}
         {showDiscardModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div className="surface-elevated rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
               <div className="flex items-center gap-3 text-amber-600 dark:text-amber-400">
                 <AlertTriangle className="w-6 h-6 flex-shrink-0" />
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                <h3 className="text-base font-bold text-texto-fuerte">
                   ¿Descartar cambios sin guardar?
                 </h3>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              <p className="text-xs text-texto-normal leading-relaxed">
                 Tienes modificaciones pendientes en tu perfil (información personal, avatar o contraseña). Si cancelas, se restablecerán todos los campos a su estado anterior.
               </p>
               <div className="flex items-center justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setShowDiscardModal(false)}
-                  className="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-700 shadow-sm"
+                  className="px-4 py-2 text-xs font-semibold rounded-xl border border-borde bg-superficie text-texto-normal hover:bg-superficie-elevada shadow-sm"
                 >
                   Continuar editando
                 </button>

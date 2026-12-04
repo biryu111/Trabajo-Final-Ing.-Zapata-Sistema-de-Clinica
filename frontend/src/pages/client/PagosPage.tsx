@@ -90,11 +90,11 @@ export const PagosPage: React.FC = () => {
     <div className="max-w-6xl mx-auto px-4 py-8 space-y-8">
       {/* Encabezado */}
       <div>
-        <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-3">
-          <CreditCard className="w-8 h-8 text-emerald-500" />
+        <h1 className="text-3xl font-extrabold text-texto-fuerte tracking-tight flex items-center gap-3">
+          <CreditCard className="w-8 h-8 text-primary-600 dark:text-primary-400" />
           Mis Pagos y Ofertas
         </h1>
-        <p className="text-slate-600 dark:text-slate-400 mt-1">
+        <p className="text-texto-suave mt-1">
           Gestiona los pagos de tus citas médicas y aprovecha tus consultas gratuitas.
         </p>
         <span className="inline-block mt-2 px-3 py-1 bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-xs font-semibold rounded-full border border-amber-300 dark:border-amber-800">
@@ -110,32 +110,32 @@ export const PagosPage: React.FC = () => {
 
       {/* Tarjetas KPI */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm flex items-center justify-between">
+        <div className="surface-card rounded-3xl p-6 shadow-sm flex items-center justify-between">
           <div>
-            <p className="text-sm font-medium text-slate-500 dark:text-slate-400">Total a Pagar Pendiente</p>
-            <h2 className="text-3xl font-black text-slate-900 dark:text-white mt-1">
+            <p className="text-sm font-medium text-texto-suave">Total a Pagar Pendiente</p>
+            <h2 className="text-3xl font-black text-texto-fuerte mt-1">
               S/ {Number(data?.totalPendiente || 0).toFixed(2)}
             </h2>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-texto-suave mt-1">
               {data?.citasPendientes.length || 0} cita(s) pendiente(s) de pago
             </p>
           </div>
-          <div className="w-14 h-14 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 rounded-2xl flex items-center justify-center">
+          <div className="w-14 h-14 bg-primary-100 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300 rounded-2xl flex items-center justify-center">
             <CreditCard className="w-7 h-7" />
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-emerald-600 to-teal-700 text-white rounded-3xl p-6 shadow-sm flex items-center justify-between">
+        <div className="bg-primary-600 text-sobre-primario rounded-3xl p-6 shadow-sm flex items-center justify-between">
           <div>
-            <p className="text-sm font-medium text-emerald-100">Consultas Gratis Restantes</p>
+            <p className="text-sm font-bold opacity-90">Consultas Gratis Restantes</p>
             <h2 className="text-3xl font-black mt-1">
               {data?.consultasGratis ?? 0}
             </h2>
-            <p className="text-xs text-emerald-200 mt-1">
+            <p className="text-xs opacity-85 mt-1">
               Se aplican automáticamente al agendar tus citas
             </p>
           </div>
-          <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center">
+          <div className="w-14 h-14 bg-black/10 rounded-2xl flex items-center justify-center">
             <Gift className="w-7 h-7" />
           </div>
         </div>
@@ -179,19 +179,19 @@ export const PagosPage: React.FC = () => {
       )}
 
       {/* Citas Pendientes de Pago */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm">
-        <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+      <div className="surface-card rounded-3xl p-6 shadow-sm">
+        <h3 className="text-xl font-bold text-texto-fuerte mb-4 flex items-center gap-2">
           <Clock className="w-5 h-5 text-amber-500" />
           Citas Pendientes de Pago
         </h3>
 
         {!data?.citasPendientes || data.citasPendientes.length === 0 ? (
-          <div className="text-center py-8 text-slate-500 dark:text-slate-400">
-            <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto mb-2 opacity-80" />
+          <div className="text-center py-8 text-texto-suave">
+            <CheckCircle2 className="w-12 h-12 text-primary-500 mx-auto mb-2 opacity-80" />
             <p>No tienes citas pendientes de pago. ¡Todo al día!</p>
           </div>
         ) : (
-          <div className="divide-y divide-slate-100 dark:divide-slate-800">
+          <div className="divide-y divide-borde">
             {data.citasPendientes.map((cita) => (
               <div
                 key={cita.id}
@@ -199,14 +199,14 @@ export const PagosPage: React.FC = () => {
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-slate-900 dark:text-white">
+                    <span className="font-bold text-texto-fuerte">
                       Dr. {cita.doctor?.nombre}
                     </span>
-                    <span className="text-xs px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full">
+                    <span className="text-xs px-2.5 py-0.5 bg-superficie-elevada border border-borde text-texto-normal rounded-full">
                       {cita.doctor?.especialidad?.nombre}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  <p className="text-xs text-texto-suave mt-1">
                     Fecha: {new Date(cita.fecha).toLocaleDateString('es-PE', { timeZone: 'UTC' })} | Horario:{' '}
                     {cita.horaInicio} - {cita.horaFin}
                   </p>
@@ -214,14 +214,14 @@ export const PagosPage: React.FC = () => {
 
                 <div className="flex items-center gap-4">
                   <div className="text-right">
-                    <span className="text-xs text-slate-400 block">Monto a pagar</span>
-                    <span className="text-lg font-black text-slate-900 dark:text-white">
+                    <span className="text-xs text-texto-suave block">Monto a pagar</span>
+                    <span className="text-lg font-black text-texto-fuerte">
                       S/ {Number(cita.monto || 60).toFixed(2)}
                     </span>
                   </div>
                   <button
                     onClick={() => handleOpenPagoModal(cita)}
-                    className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl shadow-sm transition flex items-center gap-2 text-sm"
+                    className="px-5 py-2.5 bg-primary-600 hover:bg-primary-700 text-sobre-primario font-bold rounded-2xl shadow-sm transition flex items-center gap-2 text-sm"
                   >
                     <CreditCard className="w-4 h-4" />
                     Pagar Ahora
@@ -234,9 +234,9 @@ export const PagosPage: React.FC = () => {
       </div>
 
       {/* Historial de Pagos y Citas Atendidas */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm">
-        <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-          <FileText className="w-5 h-5 text-emerald-500" />
+      <div className="surface-card rounded-3xl p-6 shadow-sm">
+        <h3 className="text-xl font-bold text-texto-fuerte mb-4 flex items-center gap-2">
+          <FileText className="w-5 h-5 text-primary-500" />
           Historial de Pagos y Consultas
         </h3>
 

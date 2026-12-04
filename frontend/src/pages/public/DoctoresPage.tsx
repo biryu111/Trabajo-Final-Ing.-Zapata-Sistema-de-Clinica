@@ -67,19 +67,19 @@ export const DoctoresPage: React.FC = () => {
   });
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-10 px-4 sm:px-6 lg:px-8 space-y-8">
+    <div className="min-h-screen py-10 px-4 sm:px-6 lg:px-8 space-y-8">
       {/* Banner / Header Hero */}
       <div className="max-w-7xl mx-auto text-center space-y-4">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold border border-emerald-200 dark:border-emerald-800 shadow-sm">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-superficie-elevada text-texto-fuerte text-xs font-bold border border-borde shadow-sm">
           <Sparkles className="w-4 h-4 text-amber-500" />
           <span>Cuerpo Médico de Demostración • UNSCH 2026</span>
         </div>
 
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
-          Nuestros <span className="text-emerald-600 dark:text-emerald-400">Especialistas</span> Médicos
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-texto-fuerte tracking-tight">
+          Nuestros <span className="text-primary-600 dark:text-primary-400">Especialistas</span> Médicos
         </h1>
 
-        <p className="max-w-2xl mx-auto text-sm sm:text-base text-slate-600 dark:text-slate-400">
+        <p className="max-w-2xl mx-auto text-sm sm:text-base text-texto-suave">
           Explora la plana docente y especialistas simulados para la gestión clínica en Ayacucho.
           Filtra por especialidad, años de trayectoria y formación universitaria.
         </p>
@@ -119,8 +119,8 @@ export const DoctoresPage: React.FC = () => {
             data-testid="filtro-esp-all"
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 ${
               selectedEsp === 'ALL'
-                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/25 ring-2 ring-emerald-500/30'
-                : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-300'
+                ? 'bg-primary-600 text-sobre-primario shadow-md shadow-primary-600/25 ring-2 ring-primary-500/30'
+                : 'bg-superficie text-texto-normal border border-borde hover:bg-superficie-elevada'
             }`}
           >
             <Filter className="w-3.5 h-3.5" />
@@ -135,8 +135,8 @@ export const DoctoresPage: React.FC = () => {
               data-testid={`filtro-esp-${esp.id}`}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
                 selectedEsp === esp.id
-                  ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/25 ring-2 ring-emerald-500/30'
-                  : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-300'
+                  ? 'bg-primary-600 text-sobre-primario shadow-md shadow-primary-600/25 ring-2 ring-primary-500/30'
+                  : 'bg-superficie text-texto-normal border border-borde hover:bg-superficie-elevada'
               }`}
             >
               {esp.nombre}

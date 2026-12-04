@@ -42,18 +42,18 @@ export const AdminAuditoriaPage: React.FC = () => {
       {/* Encabezado */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-            <ShieldCheck className="w-7 h-7 text-primary-600" />
+          <h1 className="text-2xl font-black text-texto-fuerte flex items-center gap-2">
+            <ShieldCheck className="w-7 h-7 text-primary-600 dark:text-primary-400" />
             Registro Inmutable de Auditoría
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          <p className="text-sm text-texto-suave mt-1">
             Trazabilidad completa de operaciones críticas: autenticaciones, cambios de roles, bloqueos y desvíos (ISO 27001 / NIST).
           </p>
         </div>
 
         <button
           onClick={loadAuditoria}
-          className="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 self-start sm:self-auto flex items-center gap-2 text-xs font-semibold"
+          className="p-2.5 rounded-xl border border-borde bg-superficie text-texto-normal hover:bg-superficie-elevada self-start sm:self-auto flex items-center gap-2 text-xs font-semibold"
         >
           <RefreshCw className="w-4 h-4" />
           <span>Actualizar</span>
@@ -61,14 +61,14 @@ export const AdminAuditoriaPage: React.FC = () => {
       </div>
 
       {/* Filtros */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-wrap items-center gap-4 text-xs">
-        <div className="flex items-center gap-2 font-bold text-slate-700 dark:text-slate-300">
-          <Filter className="w-4 h-4 text-slate-400" />
+      <div className="surface-card rounded-2xl p-4 flex flex-wrap items-center gap-4 text-xs">
+        <div className="flex items-center gap-2 font-bold text-texto-fuerte">
+          <Filter className="w-4 h-4 text-texto-suave" />
           <span>Filtros:</span>
         </div>
 
         <div className="flex items-center gap-2">
-          <label className="text-slate-500">Acción:</label>
+          <label className="text-texto-suave font-medium">Acción:</label>
           <input
             type="text"
             placeholder="Ej. ROL_CAMBIADO, LOGIN..."
@@ -77,12 +77,12 @@ export const AdminAuditoriaPage: React.FC = () => {
               setAccion(e.target.value);
               setPage(1);
             }}
-            className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none"
+            className="px-3 py-1.5 rounded-lg border border-borde outline-none"
           />
         </div>
 
         <div className="flex items-center gap-2">
-          <label className="text-slate-500">Desde:</label>
+          <label className="text-texto-suave font-medium">Desde:</label>
           <input
             type="date"
             value={desde}
@@ -90,12 +90,12 @@ export const AdminAuditoriaPage: React.FC = () => {
               setDesde(e.target.value);
               setPage(1);
             }}
-            className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200"
+            className="px-3 py-1.5 rounded-lg border border-borde"
           />
         </div>
 
         <div className="flex items-center gap-2">
-          <label className="text-slate-500">Hasta:</label>
+          <label className="text-texto-suave font-medium">Hasta:</label>
           <input
             type="date"
             value={hasta}
@@ -103,7 +103,7 @@ export const AdminAuditoriaPage: React.FC = () => {
               setHasta(e.target.value);
               setPage(1);
             }}
-            className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200"
+            className="px-3 py-1.5 rounded-lg border border-borde"
           />
         </div>
 
@@ -123,18 +123,18 @@ export const AdminAuditoriaPage: React.FC = () => {
       </div>
 
       {/* Tabla de Auditoría */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-sm">
+      <div className="surface-card rounded-3xl overflow-hidden shadow-sm">
         {loading ? (
-          <div className="p-12 text-center text-sm text-slate-500">Cargando eventos de auditoría...</div>
+          <div className="p-12 text-center text-sm text-texto-suave">Cargando eventos de auditoría...</div>
         ) : logs.length === 0 ? (
-          <div className="p-16 text-center text-slate-500">
-            <Terminal className="w-12 h-12 mx-auto text-slate-300 dark:text-slate-700 mb-3" />
-            <p className="font-semibold">No se encontraron eventos con los filtros especificados.</p>
+          <div className="p-16 text-center text-texto-suave">
+            <Terminal className="w-12 h-12 mx-auto text-texto-suave opacity-60 mb-3" />
+            <p className="font-semibold text-texto-normal">No se encontraron eventos con los filtros especificados.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 uppercase font-semibold">
+            <table className="w-full text-left text-xs text-texto-normal">
+              <thead className="bg-superficie-elevada border-b border-borde text-texto-fuerte uppercase font-semibold">
                 <tr>
                   <th className="px-5 py-3">Fecha y Hora</th>
                   <th className="px-5 py-3">Acción</th>
@@ -143,10 +143,10 @@ export const AdminAuditoriaPage: React.FC = () => {
                   <th className="px-5 py-3">Detalle Técnico</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-borde">
                 {logs.map((item) => (
-                  <tr key={item.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
-                    <td className="px-5 py-3.5 whitespace-nowrap text-slate-600 dark:text-slate-300">
+                  <tr key={item.id}>
+                    <td className="px-5 py-3.5 whitespace-nowrap text-texto-normal">
                       {new Date(item.creadoEn).toLocaleDateString('es-PE', {
                         day: '2-digit',
                         month: 'short',
@@ -157,22 +157,22 @@ export const AdminAuditoriaPage: React.FC = () => {
                       })}
                     </td>
                     <td className="px-5 py-3.5 whitespace-nowrap">
-                      <span className="px-2.5 py-0.5 rounded-full font-mono text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+                      <span className="px-2.5 py-0.5 rounded-full font-mono text-[11px] font-bold bg-superficie-elevada border border-borde text-texto-fuerte">
                         {item.accion}
                       </span>
                     </td>
-                    <td className="px-5 py-3.5 whitespace-nowrap text-slate-600 dark:text-slate-300">
+                    <td className="px-5 py-3.5 whitespace-nowrap text-texto-normal">
                       <div className="flex items-center gap-1.5">
-                        <User className="w-3.5 h-3.5 text-primary-600" />
+                        <User className="w-3.5 h-3.5 text-primary-600 dark:text-primary-400" />
                         <span>{item.actorId ? `ID: ${item.actorId.slice(0, 8)}...` : 'Sistema'}</span>
                       </div>
-                      {item.ip && <span className="text-[10px] text-slate-400">IP: {item.ip}</span>}
+                      {item.ip && <span className="text-[10px] text-texto-suave">IP: {item.ip}</span>}
                     </td>
-                    <td className="px-5 py-3.5 whitespace-nowrap text-slate-600 dark:text-slate-300">
+                    <td className="px-5 py-3.5 whitespace-nowrap text-texto-normal">
                       {item.entidad ? (
                         <span>
                           {item.entidad}{' '}
-                          <code className="text-[10px] text-slate-400">
+                          <code className="text-[10px] text-texto-suave">
                             ({item.entidadId?.slice(0, 8)}...)
                           </code>
                         </span>
@@ -180,7 +180,7 @@ export const AdminAuditoriaPage: React.FC = () => {
                         '—'
                       )}
                     </td>
-                    <td className="px-5 py-3.5 text-slate-500 max-w-xs truncate font-mono text-[11px]">
+                    <td className="px-5 py-3.5 text-texto-suave max-w-xs truncate font-mono text-[11px]">
                       {item.detalle ? JSON.stringify(item.detalle) : '—'}
                     </td>
                   </tr>
@@ -191,22 +191,22 @@ export const AdminAuditoriaPage: React.FC = () => {
         )}
 
         {totalPages > 1 && (
-          <div className="p-4 bg-slate-50 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
-            <span className="text-slate-500">
+          <div className="p-4 bg-superficie-elevada border-t border-borde flex items-center justify-between text-xs">
+            <span className="text-texto-suave">
               Página {page} de {totalPages} ({total} eventos totales)
             </span>
             <div className="flex gap-2">
               <button
                 disabled={page <= 1}
                 onClick={() => setPage((p) => p - 1)}
-                className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 disabled:opacity-40"
+                className="px-3 py-1.5 rounded-lg border border-borde text-texto-normal hover:bg-superficie disabled:opacity-40"
               >
                 Anterior
               </button>
               <button
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => p + 1)}
-                className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 disabled:opacity-40"
+                className="px-3 py-1.5 rounded-lg border border-borde text-texto-normal hover:bg-superficie disabled:opacity-40"
               >
                 Siguiente
               </button>

@@ -72,18 +72,18 @@ export const AdminCambiosTemporalesPage: React.FC = () => {
       {/* Encabezado */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-            <History className="w-7 h-7 text-primary-600" />
+          <h1 className="text-2xl font-black text-texto-fuerte flex items-center gap-2">
+            <History className="w-7 h-7 text-primary-600 dark:text-primary-400" />
             Cambios Temporales y Deshacer Rápido
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          <p className="text-sm text-texto-suave mt-1">
             Ventana de seguridad de 10 minutos para revertir acciones administrativas críticas sin pérdida de integridad.
           </p>
         </div>
 
         <button
           onClick={loadCambios}
-          className="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 self-start sm:self-auto flex items-center gap-2 text-xs font-semibold"
+          className="p-2.5 rounded-xl border border-borde bg-superficie text-texto-normal hover:bg-superficie-elevada self-start sm:self-auto flex items-center gap-2 text-xs font-semibold"
         >
           <RefreshCw className="w-4 h-4" />
           <span>Actualizar</span>
@@ -116,23 +116,23 @@ export const AdminCambiosTemporalesPage: React.FC = () => {
       </div>
 
       {/* Tabla de Cambios */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-sm">
+      <div className="surface-card rounded-3xl overflow-hidden shadow-sm">
         {loading && cambios.length === 0 ? (
-          <div className="p-12 text-center text-sm text-slate-500">
+          <div className="p-12 text-center text-sm text-texto-suave">
             Cargando cambios temporales vigentes...
           </div>
         ) : cambios.length === 0 ? (
-          <div className="p-16 text-center text-slate-500">
+          <div className="p-16 text-center text-texto-suave">
             <ShieldCheck className="w-12 h-12 mx-auto text-emerald-500 mb-3" />
-            <p className="font-semibold text-slate-800 dark:text-slate-200">
+            <p className="font-semibold text-texto-fuerte">
               No hay cambios reversibles activos en los últimos 10 minutos.
             </p>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-texto-suave mt-1">
               Todas las operaciones recientes ya fueron consolidadas definitivamente en la base de datos y registradas en Auditoría.
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-slate-100 dark:divide-slate-800">
+          <div className="divide-y divide-borde">
             {cambios.map((cambio) => {
               const remainingStr = getRemainingTime(cambio.expiraEn);
               const isExpired = remainingStr === 'Expirado';
@@ -140,23 +140,23 @@ export const AdminCambiosTemporalesPage: React.FC = () => {
               return (
                 <div
                   key={cambio.id}
-                  className="p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors"
+                  className="p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:bg-superficie-elevada transition-colors"
                 >
                   <div className="space-y-1.5 flex-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary-50 dark:bg-primary-950 text-primary-700 dark:text-primary-300 border border-primary-200 dark:border-primary-800">
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary-600 text-sobre-primario">
                         {cambio.tipo}
                       </span>
-                      <span className="text-xs text-slate-500">
-                        Entidad: <strong>{cambio.entidad}</strong>
+                      <span className="text-xs text-texto-suave">
+                        Entidad: <strong className="text-texto-normal">{cambio.entidad}</strong>
                       </span>
                     </div>
 
-                    <p className="text-sm font-bold text-slate-900 dark:text-white">
+                    <p className="text-sm font-bold text-texto-fuerte">
                       {cambio.descripcion}
                     </p>
 
-                    <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400">
+                    <div className="flex flex-wrap items-center gap-4 text-xs text-texto-suave">
                       <span>
                         Registrado:{' '}
                         {new Date(cambio.creadoEn).toLocaleTimeString('es-PE', {

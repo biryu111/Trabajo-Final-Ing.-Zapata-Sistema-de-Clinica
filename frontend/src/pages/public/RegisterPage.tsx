@@ -175,7 +175,7 @@ export const RegisterPage: React.FC = () => {
               type="submit"
               disabled={submitting || !aceptaTerminos || !turnstileToken}
               data-testid="btn-register-submit"
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2 disabled:opacity-75"
+              className="w-full py-3.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-sobre-primario font-bold text-sm shadow-lg shadow-primary-500/25 transition-all flex items-center justify-center gap-2 disabled:opacity-75"
             >
               {submitting ? (
                 <Loader2 className="w-5 h-5 animate-spin" />

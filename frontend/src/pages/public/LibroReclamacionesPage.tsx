@@ -32,7 +32,7 @@ export const LibroReclamacionesPage: React.FC = () => {
 
   return (
     <PageTransition>
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-12 px-4 sm:px-6 lg:px-8 text-slate-800 dark:text-slate-100 transition-colors">
+      <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8 text-texto-normal transition-colors">
         <div className="max-w-3xl mx-auto">
           
           {/* Top Banner Alert */}

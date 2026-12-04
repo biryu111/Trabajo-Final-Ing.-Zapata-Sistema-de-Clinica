@@ -401,7 +401,7 @@ export const LoginPage: React.FC = () => {
                     type="submit"
                     disabled={submitting || !turnstileToken || (lockout?.permanente ?? false) || (lockout?.remainingSeconds ?? 0) > 0}
                     data-testid="btn-login-submit"
-                    className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="w-full py-3.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-sobre-primario font-bold text-sm shadow-lg shadow-primary-500/25 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     {submitting ? (
                       <Loader2 className="w-5 h-5 animate-spin" />

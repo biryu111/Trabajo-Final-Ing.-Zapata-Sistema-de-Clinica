@@ -73,11 +73,11 @@ export const AdminGananciasPage: React.FC = () => {
       {/* Encabezado */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-3">
-            <DollarSign className="w-8 h-8 text-emerald-500" />
+          <h1 className="text-3xl font-extrabold text-texto-fuerte tracking-tight flex items-center gap-3">
+            <DollarSign className="w-8 h-8 text-primary-600 dark:text-primary-400" />
             Panel de Ganancias
           </h1>
-          <p className="text-slate-600 dark:text-slate-400 mt-1">
+          <p className="text-texto-suave mt-1">
             Análisis financiero y métricas de facturación por servicios médicos.
           </p>
           <span className="inline-block mt-2 px-3 py-1 bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-xs font-semibold rounded-full border border-amber-300 dark:border-amber-800">
@@ -87,7 +87,7 @@ export const AdminGananciasPage: React.FC = () => {
 
         <button
           onClick={fetchGanancias}
-          className="self-start sm:self-auto px-4 py-2 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-2xl text-xs font-semibold flex items-center gap-2 transition"
+          className="self-start sm:self-auto px-4 py-2 border border-borde bg-superficie hover:bg-superficie-elevada text-texto-normal rounded-2xl text-xs font-semibold flex items-center gap-2 transition"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           Actualizar
@@ -95,13 +95,13 @@ export const AdminGananciasPage: React.FC = () => {
       </div>
 
       {/* Filtros de periodo y rango */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm">
+      <div className="surface-card rounded-3xl p-6 shadow-sm">
         <form onSubmit={handleApplyFilter} className="flex flex-wrap items-end gap-4">
           <div>
-            <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+            <label className="block text-xs font-bold text-texto-suave mb-1.5">
               Agrupar por
             </label>
-            <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl">
+            <div className="flex bg-superficie-elevada border border-borde p-1 rounded-2xl">
               {(['dia', 'semana', 'mes', 'anio'] as const).map((opt) => (
                 <button
                   key={opt}
@@ -109,8 +109,8 @@ export const AdminGananciasPage: React.FC = () => {
                   onClick={() => setAgrupar(opt)}
                   className={`px-3 py-1.5 text-xs font-bold rounded-xl capitalize transition ${
                     agrupar === opt
-                      ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-primary-600 text-sobre-primario shadow-sm'
+                      : 'text-texto-suave hover:text-texto-fuerte'
                   }`}
                 >
                   {opt === 'anio' ? 'Año' : opt === 'dia' ? 'Día' : opt}
@@ -120,32 +120,32 @@ export const AdminGananciasPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+            <label className="block text-xs font-bold text-texto-suave mb-1.5">
               Desde
             </label>
             <input
               type="date"
               value={desde}
               onChange={(e) => setDesde(e.target.value)}
-              className="px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white"
+              className="px-3 py-2 border border-borde rounded-xl text-xs font-medium"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+            <label className="block text-xs font-bold text-texto-suave mb-1.5">
               Hasta
             </label>
             <input
               type="date"
               value={hasta}
               onChange={(e) => setHasta(e.target.value)}
-              className="px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white"
+              className="px-3 py-2 border border-borde rounded-xl text-xs font-medium"
             />
           </div>
 
           <button
             type="submit"
-            className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-sm transition flex items-center gap-1.5"
+            className="px-5 py-2.5 bg-primary-600 hover:bg-primary-700 text-sobre-primario text-xs font-bold rounded-xl shadow-sm transition flex items-center gap-1.5"
           >
             <Filter className="w-3.5 h-3.5" />
             Filtrar
@@ -161,9 +161,9 @@ export const AdminGananciasPage: React.FC = () => {
         <>
           {/* Tarjetas KPI */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm">
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Total en el Periodo</p>
-              <h2 className="text-3xl font-black text-slate-900 dark:text-white mt-1">
+            <div className="surface-card rounded-3xl p-6 shadow-sm">
+              <p className="text-xs font-semibold text-texto-suave">Total en el Periodo</p>
+              <h2 className="text-3xl font-black text-texto-fuerte mt-1">
                 S/ {Number(data?.totalPeriodo || 0).toFixed(2)}
               </h2>
               <div className="flex items-center gap-1 mt-2 text-xs font-bold">
@@ -180,27 +180,27 @@ export const AdminGananciasPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm">
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Ticket Promedio</p>
-              <h2 className="text-3xl font-black text-slate-900 dark:text-white mt-1">
+            <div className="surface-card rounded-3xl p-6 shadow-sm">
+              <p className="text-xs font-semibold text-texto-suave">Ticket Promedio</p>
+              <h2 className="text-3xl font-black text-texto-fuerte mt-1">
                 S/ {Number(data?.ticketPromedio || 0).toFixed(2)}
               </h2>
-              <p className="text-xs text-slate-500 mt-2">Por consulta pagada en el periodo</p>
+              <p className="text-xs text-texto-suave mt-2">Por consulta pagada en el periodo</p>
             </div>
 
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm">
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Especialidades Activas</p>
-              <h2 className="text-3xl font-black text-slate-900 dark:text-white mt-1">
+            <div className="surface-card rounded-3xl p-6 shadow-sm">
+              <p className="text-xs font-semibold text-texto-suave">Especialidades Activas</p>
+              <h2 className="text-3xl font-black text-texto-fuerte mt-1">
                 {data?.desglosePorEspecialidad?.length || 0}
               </h2>
-              <p className="text-xs text-slate-500 mt-2">Con ingresos generados</p>
+              <p className="text-xs text-texto-suave mt-2">Con ingresos generados</p>
             </div>
           </div>
 
           {/* Gráfico Serie Temporal */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-              <BarChart3 className="w-5 h-5 text-emerald-500" />
+          <div className="surface-card rounded-3xl p-6 shadow-sm">
+            <h3 className="text-lg font-bold text-texto-fuerte mb-4 flex items-center gap-2">
+              <BarChart3 className="w-5 h-5 text-primary-600 dark:text-primary-400" />
               Evolución de Ingresos en el Tiempo
             </h3>
             <div className="h-72 w-full">
@@ -259,9 +259,9 @@ export const AdminGananciasPage: React.FC = () => {
           {/* Grillas de Desglose: Especialidades y Doctores */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Dona por especialidad */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-                <PieIcon className="w-5 h-5 text-teal-500" />
+            <div className="surface-card rounded-3xl p-6 shadow-sm">
+              <h3 className="text-lg font-bold text-texto-fuerte mb-4 flex items-center gap-2">
+                <PieIcon className="w-5 h-5 text-secondary-500" />
                 Ingresos por Especialidad
               </h3>
               <div className="h-64 w-full">
@@ -306,28 +306,28 @@ export const AdminGananciasPage: React.FC = () => {
             </div>
 
             {/* Top Doctores con Mayores Ingresos */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+            <div className="surface-card rounded-3xl p-6 shadow-sm">
+              <h3 className="text-lg font-bold text-texto-fuerte mb-4 flex items-center gap-2">
                 <Award className="w-5 h-5 text-amber-500" />
                 Top Doctores por Facturación
               </h3>
-              <div className="divide-y divide-slate-100 dark:divide-slate-800">
+              <div className="divide-y divide-borde">
                 {data?.desglosePorDoctor && data.desglosePorDoctor.length > 0 ? (
                   data.desglosePorDoctor.map((doc, idx) => (
                     <div key={idx} className="py-3 flex items-center justify-between text-sm">
                       <div className="flex items-center gap-3">
-                        <span className="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs flex items-center justify-center">
+                        <span className="w-6 h-6 rounded-full bg-superficie-elevada border border-borde text-texto-fuerte font-bold text-xs flex items-center justify-center">
                           {idx + 1}
                         </span>
-                        <span className="font-semibold text-slate-900 dark:text-white">{doc.nombre}</span>
+                        <span className="font-semibold text-texto-fuerte">{doc.nombre}</span>
                       </div>
-                      <span className="font-black text-slate-900 dark:text-white">
+                      <span className="font-black text-texto-fuerte">
                         S/ {Number(doc.total).toFixed(2)}
                       </span>
                     </div>
                   ))
                 ) : (
-                  <p className="text-center py-8 text-slate-400 text-sm">
+                  <p className="text-center py-8 text-texto-suave text-sm">
                     No se registran datos en el periodo.
                   </p>
                 )}
