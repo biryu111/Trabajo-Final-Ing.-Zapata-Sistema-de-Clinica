@@ -20,6 +20,8 @@ describe('Backend Integration Tests (Supertest API)', () => {
     citas: [] as any[],
     recoveryCodes: [] as any[],
     codigosCorreo: [] as any[],
+    asistenteUsos: [] as any[],
+    configuraciones: new Map<string, any>(),
     cache: new Map<string, string>(),
   };
 
@@ -55,6 +57,9 @@ describe('Backend Integration Tests (Supertest API)', () => {
           twoFactorLastStep: null,
           emailVerificadoEn: data.emailVerificadoEn ?? null,
           esDemo: data.esDemo ?? false,
+          asistenteActivo: data.asistenteActivo ?? false,
+          asistenteCupoDiario: data.asistenteCupoDiario ?? 20,
+          asistenteVenceEn: data.asistenteVenceEn ?? null,
           eliminadoEn: null,
           creadoEn: new Date(),
         };
@@ -215,8 +220,17 @@ describe('Backend Integration Tests (Supertest API)', () => {
       findMany: jest.fn().mockResolvedValue([]),
     },
     configuracion: {
-      findUnique: jest.fn().mockResolvedValue(null),
-      upsert: jest.fn().mockResolvedValue({ clave: 'mantenimiento', valor: { activo: false } }),
+      findUnique: jest.fn(async ({ where }: any) => {
+        if (!memoryStore.configuraciones.has(where.clave)) return null;
+        return { clave: where.clave, valor: memoryStore.configuraciones.get(where.clave) };
+      }),
+      upsert: jest.fn(async ({ where, update, create }: any) => {
+        const val = memoryStore.configuraciones.has(where.clave)
+          ? update.valor
+          : create.valor;
+        memoryStore.configuraciones.set(where.clave, val);
+        return { clave: where.clave, valor: val };
+      }),
     },
     cambioTemporal: {
       create: jest.fn().mockResolvedValue({ id: 'ct-1' }),
@@ -293,6 +307,70 @@ describe('Backend Integration Tests (Supertest API)', () => {
         return item;
       }),
     },
+    asistenteUso: {
+      findUnique: jest.fn(async ({ where }: any) => {
+        const { usuarioId, fecha } = where.usuarioId_fecha;
+        const fechaKey = new Date(fecha).toISOString().split('T')[0];
+        return (
+          memoryStore.asistenteUsos.find(
+            (u) => u.usuarioId === usuarioId && u.fechaKey === fechaKey,
+          ) || null
+        );
+      }),
+      findMany: jest.fn(async () => memoryStore.asistenteUsos),
+      aggregate: jest.fn(async ({ where }: any) => {
+        const fechaKey = new Date(where.fecha).toISOString().split('T')[0];
+        const sum = memoryStore.asistenteUsos
+          .filter((u) => u.fechaKey === fechaKey)
+          .reduce((acc, u) => acc + u.mensajes, 0);
+        return { _sum: { mensajes: sum } };
+      }),
+      upsert: jest.fn(async ({ where, create }: any) => {
+        const { usuarioId, fecha } = where.usuarioId_fecha;
+        const fechaKey = new Date(fecha).toISOString().split('T')[0];
+        let row = memoryStore.asistenteUsos.find(
+          (u) => u.usuarioId === usuarioId && u.fechaKey === fechaKey,
+        );
+        if (!row) {
+          row = {
+            id: 'au-' + (memoryStore.asistenteUsos.length + 1),
+            usuarioId,
+            fecha: new Date(fecha),
+            fechaKey,
+            mensajes: create.mensajes ?? 0,
+            tokensEntrada: 0,
+            tokensSalida: 0,
+          };
+          memoryStore.asistenteUsos.push(row);
+        }
+        return row;
+      }),
+      updateMany: jest.fn(async ({ where, data }: any) => {
+        const fechaKey = new Date(where.fecha).toISOString().split('T')[0];
+        let count = 0;
+        for (const row of memoryStore.asistenteUsos) {
+          if (row.usuarioId !== where.usuarioId || row.fechaKey !== fechaKey) continue;
+          if (where.mensajes?.lt !== undefined && !(row.mensajes < where.mensajes.lt)) continue;
+          if (where.mensajes?.gt !== undefined && !(row.mensajes > where.mensajes.gt)) continue;
+          if (data.mensajes?.increment) row.mensajes += data.mensajes.increment;
+          if (data.mensajes?.decrement) row.mensajes -= data.mensajes.decrement;
+          count++;
+        }
+        return { count };
+      }),
+      update: jest.fn(async ({ where, data }: any) => {
+        const { usuarioId, fecha } = where.usuarioId_fecha;
+        const fechaKey = new Date(fecha).toISOString().split('T')[0];
+        const row = memoryStore.asistenteUsos.find(
+          (u) => u.usuarioId === usuarioId && u.fechaKey === fechaKey,
+        );
+        if (row) {
+          if (data.tokensEntrada?.increment) row.tokensEntrada += data.tokensEntrada.increment;
+          if (data.tokensSalida?.increment) row.tokensSalida += data.tokensSalida.increment;
+        }
+        return row;
+      }),
+    },
     $transaction: jest.fn(async (cbOrList: any) => {
       if (Array.isArray(cbOrList)) {
         return Promise.all(cbOrList);
@@ -317,6 +395,7 @@ describe('Backend Integration Tests (Supertest API)', () => {
   beforeAll(async () => {
     process.env.REQUIRE_EMAIL_VERIFICATION = 'false';
     process.env.EMAIL_CODE_PEPPER = 'test-pepper-integracion-2026';
+    process.env.AI_PROVIDER = 'mock';
 
     // Inicializar datos base
     memoryStore.especialidades.push({ id: 'esp-int-1', nombre: 'Medicina General' });
@@ -807,6 +886,89 @@ describe('Backend Integration Tests (Supertest API)', () => {
         .expect(200);
 
       expect(resLogin.body).toHaveProperty('accessToken');
+    });
+  });
+
+  describe('9. Asistente Virtual IA VIP (acceso, cupos, tope global y RBAC admin)', () => {
+    it('rechaza con 403 ASISTENTE_SIN_ACCESO a un usuario sin invitación VIP', async () => {
+      const resEstado = await request(app.getHttpServer())
+        .get('/asistente/estado')
+        .set('Authorization', `Bearer ${tokenUserA}`)
+        .expect(200);
+
+      expect(resEstado.body.disponible).toBe(false);
+      expect(resEstado.body.motivo).toBe('SIN_ACCESO');
+
+      const resMsg = await request(app.getHttpServer())
+        .post('/asistente/mensaje')
+        .set('Authorization', `Bearer ${tokenUserA}`)
+        .send({ mensaje: '¿Qué especialidades hay?' })
+        .expect(403);
+
+      expect(resMsg.body.error?.code).toBe('ASISTENTE_SIN_ACCESO');
+    });
+
+    it('un CLIENTE no puede acceder a los endpoints de administración del asistente (403)', async () => {
+      await request(app.getHttpServer())
+        .get('/admin/asistente/uso')
+        .set('Authorization', `Bearer ${tokenUserA}`)
+        .expect(403);
+
+      await request(app.getHttpServer())
+        .patch('/admin/ajustes/asistente')
+        .set('Authorization', `Bearer ${tokenUserA}`)
+        .send({ activo: false, topeGlobalDiario: 10 })
+        .expect(403);
+    });
+
+    it('permite responder a usuario VIP, controla cupo diario (429), tope global (429) e interruptor (503)', async () => {
+      // Habilitar VIP con cupo 1 para userA
+      const userA = memoryStore.usuarios.find((u) => u.email === 'paciente.alfa@clinica.com');
+      userA.asistenteActivo = true;
+      userA.asistenteCupoDiario = 1;
+      memoryStore.configuraciones.set('asistente_activo', true);
+      memoryStore.configuraciones.set('asistente_tope_global_diario', 200);
+
+      // 1. Primer mensaje exitoso (200)
+      const resOk = await request(app.getHttpServer())
+        .post('/asistente/mensaje')
+        .set('Authorization', `Bearer ${tokenUserA}`)
+        .send({ mensaje: '¿Dónde están ubicados?' })
+        .expect(200);
+
+      expect(resOk.body.respuesta).toBeTruthy();
+      expect(resOk.body.restantesHoy).toBe(0);
+
+      // 2. Segundo mensaje excede cupo diario -> 429 CUPO_AGOTADO
+      const resCupo = await request(app.getHttpServer())
+        .post('/asistente/mensaje')
+        .set('Authorization', `Bearer ${tokenUserA}`)
+        .send({ mensaje: 'Otro mensaje' })
+        .expect(429);
+
+      expect(resCupo.body.error?.code).toBe('CUPO_AGOTADO');
+
+      // 3. Ampliar cupo a 5 pero fijar tope global en 1 -> 429 TOPE_GLOBAL
+      userA.asistenteCupoDiario = 5;
+      memoryStore.configuraciones.set('asistente_tope_global_diario', 1);
+
+      const resTope = await request(app.getHttpServer())
+        .post('/asistente/mensaje')
+        .set('Authorization', `Bearer ${tokenUserA}`)
+        .send({ mensaje: 'Probando tope global' })
+        .expect(429);
+
+      expect(resTope.body.error?.code).toBe('TOPE_GLOBAL');
+
+      // 4. Apagar interruptor global -> 503 ASISTENTE_NO_DISPONIBLE
+      memoryStore.configuraciones.set('asistente_activo', false);
+      const resOff = await request(app.getHttpServer())
+        .post('/asistente/mensaje')
+        .set('Authorization', `Bearer ${tokenUserA}`)
+        .send({ mensaje: 'Con interruptor apagado' })
+        .expect(503);
+
+      expect(resOff.body.error?.code).toBe('ASISTENTE_NO_DISPONIBLE');
     });
   });
 });

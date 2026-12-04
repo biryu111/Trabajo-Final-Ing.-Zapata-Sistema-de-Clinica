@@ -51,6 +51,8 @@ jobs:
       EMAIL_CODE_PEPPER: "test-email-code-pepper-valor-para-tests-ci"
       RESEND_API_KEY: ""
       EMAIL_FROM: "no-reply@clinicasaludbienestarintegral.site"
+      AI_PROVIDER: "mock"
+      AI_API_KEY: ""
       ADMIN_EMAIL: ""
     steps:
       - uses: actions/checkout@v4
