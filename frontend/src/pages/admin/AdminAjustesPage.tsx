@@ -90,10 +90,10 @@ export const AdminAjustesPage: React.FC = () => {
 
       {feedback && (
         <div
-          className={`p-4 rounded-2xl text-xs flex items-center gap-2 ${
+          className={`p-4 rounded-2xl text-xs font-medium flex items-center gap-2 ${
             feedback.type === 'success'
-              ? 'bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
-              : 'bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-300'
+              ? 'alerta-exito'
+              : 'alerta-error'
           }`}
         >
           {feedback.type === 'success' ? (

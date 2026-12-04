@@ -85,12 +85,29 @@
   input::placeholder,
   textarea::placeholder {
     color: var(--texto-suave);
-    opacity: 0.85;
+    opacity: 1;
+  }
+
+  select {
+    background-color: var(--superficie-elevada-solida);
+    color: var(--texto-fuerte);
+    border-color: var(--borde);
+  }
+
+  select:focus {
+    outline: none;
+    border-color: var(--color-primary-500);
+    box-shadow: 0 0 0 2px rgba(var(--color-primary-rgb), 0.28);
   }
 
   select option {
     background-color: var(--superficie-solida);
     color: var(--texto-normal);
+  }
+
+  select option:checked {
+    background-color: var(--color-primary-600);
+    color: var(--texto-sobre-primario);
   }
 
   /* Tablas legibles por defecto en claro y oscuro */
@@ -161,6 +178,51 @@
   background-color: var(--superficie-elevada);
   color: var(--texto-fuerte);
   backdrop-filter: blur(8px);
+}
+
+/* Cuadros de aviso, información, éxito y error con contraste >= 4.5:1 en claro y oscuro */
+.alerta-info {
+  background-color: rgba(2, 132, 199, 0.12);
+  border: 1px solid rgba(2, 132, 199, 0.35);
+  color: #0c4a6e;
+}
+.dark .alerta-info {
+  background-color: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.42);
+  color: #e0f2fe;
+}
+
+.alerta-exito {
+  background-color: rgba(5, 150, 105, 0.12);
+  border: 1px solid rgba(5, 150, 105, 0.35);
+  color: #064e3b;
+}
+.dark .alerta-exito {
+  background-color: rgba(52, 211, 153, 0.16);
+  border-color: rgba(52, 211, 153, 0.42);
+  color: #d1fae5;
+}
+
+.alerta-aviso {
+  background-color: rgba(217, 119, 6, 0.14);
+  border: 1px solid rgba(217, 119, 6, 0.40);
+  color: #78350f;
+}
+.dark .alerta-aviso {
+  background-color: rgba(251, 191, 36, 0.16);
+  border-color: rgba(251, 191, 36, 0.42);
+  color: #fef3c7;
+}
+
+.alerta-error {
+  background-color: rgba(225, 29, 72, 0.12);
+  border: 1px solid rgba(225, 29, 72, 0.35);
+  color: #881337;
+}
+.dark .alerta-error {
+  background-color: rgba(251, 113, 133, 0.16);
+  border-color: rgba(251, 113, 133, 0.42);
+  color: #ffe4e6;
 }
 
 /* Red de seguridad de baja especificidad para tarjetas heredadas en modo oscuro */

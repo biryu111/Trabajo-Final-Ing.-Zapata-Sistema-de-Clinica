@@ -258,7 +258,8 @@ export const AdminUsuariosPage: React.FC = () => {
               setRolFiltro(e.target.value);
               setPage(1);
             }}
-            className="px-3 py-2 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 rounded-xl text-xs outline-none focus:ring-2 focus:ring-primary-500 text-slate-900 dark:text-white"
+            aria-label="Filtrar por rol"
+            className="px-3 py-2 border border-borde bg-superficie-elevada rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-primary-500 text-texto-fuerte"
           >
             <option value="">Todos los roles</option>
             <option value="ADMIN">ADMIN</option>
@@ -338,14 +339,11 @@ export const AdminUsuariosPage: React.FC = () => {
                         <select
                           disabled={isCurrent}
                           value={u.rol}
+                          aria-label={`Rol de ${u.nombre}`}
                           onChange={(e) => handleCambiarRol(u, e.target.value as Rol)}
-                          className={`px-2.5 py-1 rounded-xl text-xs font-bold outline-none border transition-colors ${
-                            u.rol === 'ADMIN'
-                              ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-300'
-                              : u.rol === 'DOCTOR'
-                              ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-300 border-blue-300'
-                              : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border-emerald-300'
-                          } ${isCurrent ? 'cursor-not-allowed opacity-70' : 'cursor-pointer'}`}
+                          className={`px-2.5 py-1 rounded-xl text-xs font-bold outline-none border transition-colors bg-superficie-elevada text-texto-fuerte border-borde focus:ring-2 focus:ring-primary-500 ${
+                            isCurrent ? 'cursor-not-allowed opacity-70' : 'cursor-pointer'
+                          }`}
                         >
                           <option value="CLIENTE">CLIENTE</option>
                           <option value="DOCTOR">DOCTOR</option>

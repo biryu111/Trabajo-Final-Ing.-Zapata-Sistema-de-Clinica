@@ -128,6 +128,83 @@ describe('Legibilidad y Tokens Semánticos en las 26 combinaciones (13 paletas �
     expect(totalChecks).toBe(260);
   });
 
+  it('garantiza contraste >= 4.5:1 en cuadros de alerta (info, exito, aviso, error) y >= 3:1 en deshabilitados en las 26 combinaciones', () => {
+    const blendRgbaOverHex = (
+      rgba: [number, number, number, number],
+      bgHex: string,
+    ): string => {
+      const clean = bgHex.replace('#', '');
+      const bgR = parseInt(clean.slice(0, 2), 16);
+      const bgG = parseInt(clean.slice(2, 4), 16);
+      const bgB = parseInt(clean.slice(4, 6), 16);
+      const [r, g, b, a] = rgba;
+      const outR = Math.round(r * a + bgR * (1 - a));
+      const outG = Math.round(g * a + bgG * (1 - a));
+      const outB = Math.round(b * a + bgB * (1 - a));
+      return `#${[outR, outG, outB].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+    };
+
+    const alertSpecs = {
+      light: [
+        { name: 'alerta-info', bg: [2, 132, 199, 0.12] as [number, number, number, number], text: '#0c4a6e' },
+        { name: 'alerta-exito', bg: [5, 150, 105, 0.12] as [number, number, number, number], text: '#064e3b' },
+        { name: 'alerta-aviso', bg: [217, 119, 6, 0.14] as [number, number, number, number], text: '#78350f' },
+        { name: 'alerta-error', bg: [225, 29, 72, 0.12] as [number, number, number, number], text: '#881337' },
+      ],
+      dark: [
+        { name: 'alerta-info', bg: [56, 189, 248, 0.16] as [number, number, number, number], text: '#e0f2fe' },
+        { name: 'alerta-exito', bg: [52, 211, 153, 0.16] as [number, number, number, number], text: '#d1fae5' },
+        { name: 'alerta-aviso', bg: [251, 191, 36, 0.16] as [number, number, number, number], text: '#fef3c7' },
+        { name: 'alerta-error', bg: [251, 113, 133, 0.16] as [number, number, number, number], text: '#ffe4e6' },
+      ],
+    };
+
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <ThemeProvider>{children}</ThemeProvider>
+    );
+    const { result } = renderHook(() => useTheme(), { wrapper });
+    const root = document.documentElement;
+
+    for (const palette of PALETTES) {
+      for (const mode of ['light', 'dark'] as const) {
+        act(() => {
+          result.current.setPalette(palette.id);
+          result.current.setTheme(mode);
+        });
+
+        const superficieSolida = root.style.getPropertyValue('--superficie-solida').trim();
+        const textoSuave = root.style.getPropertyValue('--texto-suave').trim();
+
+        for (const alert of alertSpecs[mode]) {
+          const blendedBg = blendRgbaOverHex(alert.bg, superficieSolida);
+          const ratio = getContrastRatio(alert.text, blendedBg);
+          expect(
+            ratio,
+            `[${palette.id}/${mode}] ${alert.name} contraste ${ratio.toFixed(2)}:1 (< 4.5)`,
+          ).toBeGreaterThanOrEqual(4.5);
+        }
+
+        // Botones deshabilitados / placeholders usando --texto-suave sobre --superficie-solida >= 3:1
+        const disabledRatio = getContrastRatio(textoSuave, superficieSolida);
+        expect(disabledRatio).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+
+    // Verificar uso de clases seguras en Login, Registro, Verificar correo, Recuperar contraseña y Usuarios y Roles
+    const extraPages = [
+      'pages/public/LoginPage.tsx',
+      'pages/public/RegisterPage.tsx',
+      'pages/public/VerificarCorreoPage.tsx',
+      'pages/public/OlvidePasswordPage.tsx',
+      'pages/admin/AdminUsuariosPage.tsx',
+    ];
+    for (const p of extraPages) {
+      const content = pageSources[`../${p}`];
+      expect(content).toBeDefined();
+      expect(content).not.toMatch(/bg-primary-50\s+dark:bg-primary-950\/40/);
+    }
+  });
+
   it('las pantallas clave públicas, cliente y admin no usan superficies claras fijas ni fondos opacos que rompan el modo oscuro', () => {
     const pagesToCheck = [
       'pages/public/LoginPage.tsx',

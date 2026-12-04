@@ -150,7 +150,7 @@ export const VerificarCorreoPage: React.FC = () => {
           <div
             role="alert"
             data-testid="verificacion-error"
-            className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-200 text-xs flex items-start gap-2"
+            className="p-3 rounded-xl alerta-error text-xs font-medium flex items-start gap-2"
           >
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{errorMsg}</span>
@@ -202,7 +202,7 @@ export const VerificarCorreoPage: React.FC = () => {
               onClick={handleReenviar}
               disabled={cooldown > 0 || resending}
               data-testid="btn-reenviar-codigo"
-              className="inline-flex items-center gap-1.5 font-bold text-primary-600 dark:text-primary-400 hover:underline disabled:opacity-50 disabled:no-underline disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-1.5 font-bold text-primary-700 dark:text-primary-300 hover:underline disabled:text-texto-suave disabled:no-underline disabled:cursor-not-allowed"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${resending ? 'animate-spin' : ''}`} />
               {cooldown > 0 ? `Reenviar en ${cooldown}s` : 'Reenviar código'}
@@ -212,7 +212,7 @@ export const VerificarCorreoPage: React.FC = () => {
               type="button"
               onClick={() => navigate('/registro')}
               data-testid="btn-cambiar-correo"
-              className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 font-semibold"
+              className="inline-flex items-center gap-1 text-texto-normal hover:text-primary-600 dark:hover:text-primary-400 font-semibold hover:underline"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Cambiar correo</span>

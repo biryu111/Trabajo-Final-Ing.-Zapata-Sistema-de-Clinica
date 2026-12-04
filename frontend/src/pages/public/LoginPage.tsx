@@ -292,7 +292,7 @@ export const LoginPage: React.FC = () => {
                   <p className="text-xs text-slate-500 dark:text-slate-400">
                     Ingresa a tu cuenta para agendar y gestionar tus citas
                   </p>
-                  <div className="p-2.5 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-xl text-[11px] text-amber-900 dark:text-amber-200 leading-snug">
+                  <div className="p-2.5 alerta-aviso rounded-xl text-[11px] leading-snug">
                     ⚠️ <strong>Proyecto universitario UNSCH:</strong> Sitio de demostración académica. No uses contraseñas ni datos sensibles reales.
                   </div>
                 </div>
@@ -303,23 +303,23 @@ export const LoginPage: React.FC = () => {
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     data-testid="banner-cuenta-bloqueada"
-                    className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 space-y-2"
+                    className="p-4 rounded-2xl alerta-error space-y-2"
                   >
                     <div className="flex items-start gap-3">
-                      <ShieldAlert className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+                      <ShieldAlert className="w-5 h-5 shrink-0 mt-0.5" />
                       <div className="text-xs space-y-1">
-                        <p className="font-extrabold text-rose-900 dark:text-rose-100">
+                        <p className="font-extrabold">
                           {lockout.permanente
                             ? 'Cuenta bloqueada permanentemente'
                             : 'Cuenta bloqueada temporalmente'}
                         </p>
-                        <p className="text-rose-700 dark:text-rose-300 leading-relaxed">
+                        <p className="leading-relaxed">
                           {lockout.permanente
                             ? 'La cuenta ha sido bloqueada de forma permanente tras reiterados intentos fallidos. Contacte a un administrador para su liberación.'
                             : 'Has superado el límite de intentos fallidos. Por seguridad, la cuenta permanecerá bloqueada.'}
                         </p>
                         {!lockout.permanente && (
-                          <div className="flex items-center gap-1.5 font-bold text-rose-900 dark:text-rose-100 pt-1">
+                          <div className="flex items-center gap-1.5 font-bold pt-1">
                             <RotateCcw className="w-3.5 h-3.5 animate-spin" />
                             <span>
                               Podrás intentar de nuevo en:{' '}

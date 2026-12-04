@@ -54,7 +54,7 @@ export const RegisterPage: React.FC = () => {
             </div>
             <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Registro de Paciente</h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">Crea tu cuenta gratuita para agendar tus citas médicas</p>
-            <div className="p-2.5 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-xl text-[11px] text-amber-900 dark:text-amber-200 leading-snug">
+            <div className="p-2.5 alerta-aviso rounded-xl text-[11px] leading-snug">
               ⚠️ <strong>Proyecto universitario UNSCH:</strong> Sitio de demostración. No ingreses contraseñas habituales ni datos sensibles reales.
             </div>
           </div>

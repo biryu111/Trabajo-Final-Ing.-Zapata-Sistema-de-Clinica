@@ -36,9 +36,9 @@ export const LibroReclamacionesPage: React.FC = () => {
         <div className="max-w-3xl mx-auto">
           
           {/* Top Banner Alert */}
-          <div className="mb-8 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800/60 flex items-start gap-3">
-            <Info className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
-            <div className="text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+          <div className="mb-8 p-4 rounded-2xl alerta-aviso flex items-start gap-3">
+            <Info className="w-5 h-5 flex-shrink-0 mt-0.5" />
+            <div className="text-xs sm:text-sm">
               <span className="font-bold">Formulario Demostrativo Académico:</span> Este libro de reclamaciones virtual
               es una simulación técnica elaborada según los requisitos de la Ley N.° 29571 (Código de Protección y Defensa del Consumidor de Perú). Al ser un proyecto universitario de la UNSCH, ningún reclamo será tramitado ante INDECOPI ni SUSALUD.
             </div>

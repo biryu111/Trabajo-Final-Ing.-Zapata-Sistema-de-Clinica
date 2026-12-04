@@ -120,7 +120,7 @@ export const OlvidePasswordPage: React.FC = () => {
         </div>
 
         {infoMsg && (
-          <div className="p-3 rounded-xl bg-primary-50 dark:bg-primary-950/40 border border-primary-200 dark:border-primary-800 text-primary-800 dark:text-primary-200 text-xs">
+          <div className="p-3 rounded-xl alerta-info text-xs font-medium">
             {infoMsg}
           </div>
         )}
@@ -128,7 +128,7 @@ export const OlvidePasswordPage: React.FC = () => {
         {errorMsg && (
           <div
             role="alert"
-            className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-200 text-xs flex items-start gap-2"
+            className="p-3 rounded-xl alerta-error text-xs font-medium flex items-start gap-2"
           >
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{errorMsg}</span>
@@ -250,7 +250,7 @@ export const OlvidePasswordPage: React.FC = () => {
                 type="button"
                 onClick={handleReenviar}
                 disabled={cooldown > 0 || submitting}
-                className="inline-flex items-center gap-1.5 font-bold text-primary-600 dark:text-primary-400 hover:underline disabled:opacity-50 disabled:no-underline"
+                className="inline-flex items-center gap-1.5 font-bold text-primary-700 dark:text-primary-300 hover:underline disabled:text-texto-suave disabled:no-underline disabled:cursor-not-allowed"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 {cooldown > 0 ? `Reenviar en ${cooldown}s` : 'Reenviar código'}
@@ -259,7 +259,7 @@ export const OlvidePasswordPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setStep('EMAIL')}
-                className="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 font-semibold"
+                className="text-texto-normal hover:text-primary-600 dark:hover:text-primary-400 font-semibold hover:underline"
               >
                 Cambiar correo
               </button>

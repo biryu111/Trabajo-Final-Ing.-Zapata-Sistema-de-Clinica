@@ -97,13 +97,13 @@ export const PagosPage: React.FC = () => {
         <p className="text-texto-suave mt-1">
           Gestiona los pagos de tus citas médicas y aprovecha tus consultas gratuitas.
         </p>
-        <span className="inline-block mt-2 px-3 py-1 bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-xs font-semibold rounded-full border border-amber-300 dark:border-amber-800">
+        <span className="inline-block mt-2 px-3 py-1 alerta-aviso text-xs font-semibold rounded-full">
           Precios ficticios de demostración
         </span>
       </div>
 
       {error && (
-        <div className="p-4 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 rounded-2xl text-rose-700 dark:text-rose-300 text-sm">
+        <div className="p-4 alerta-error rounded-2xl text-sm font-medium">
           {error}
         </div>
       )}
