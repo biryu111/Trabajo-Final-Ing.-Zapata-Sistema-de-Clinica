@@ -28,6 +28,7 @@ describe('AppController (Unit Tests)', () => {
   const mockRedis = {
     get: jest.fn().mockResolvedValue(null),
     set: jest.fn().mockResolvedValue(undefined),
+    getHealthStatus: jest.fn().mockReturnValue('ok'),
   };
 
   beforeEach(async () => {
@@ -49,9 +50,10 @@ describe('AppController (Unit Tests)', () => {
     expect(controller).toBeDefined();
   });
 
-  it('getHealth retorna status ok y nombre del servicio', () => {
+  it('getHealth retorna status ok, estado de redis y nombre del servicio', () => {
     const res = controller.getHealth();
     expect(res.status).toBe('ok');
+    expect(res.redis).toBe('ok');
     expect(res.service).toBe('Sistema de Gestión Clínica Backend API');
   });
 

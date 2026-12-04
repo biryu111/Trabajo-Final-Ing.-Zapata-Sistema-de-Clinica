@@ -18,6 +18,7 @@ export class AppController {
     return {
       status: 'ok',
       service: 'Sistema de Gestión Clínica Backend API',
+      redis: this.redisService.getHealthStatus ? this.redisService.getHealthStatus() : 'ok',
       timestamp: new Date().toISOString(),
     };
   }
