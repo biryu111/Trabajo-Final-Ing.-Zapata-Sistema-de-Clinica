@@ -83,6 +83,11 @@ model Usuario {
   consultasGratis     Int            @default(3)
   esDemo              Boolean        @default(false)
 
+  // Asistente IA VIP Fase 7 (Extra/14)
+  asistenteActivo     Boolean        @default(false)
+  asistenteCupoDiario Int            @default(20) // 1 a 100
+  asistenteVenceEn    DateTime?
+
   // Relaciones
   citas               Cita[]         @relation("PacienteCitas")
   doctorPerfil        Doctor?        @relation("UsuarioDoctor")
@@ -91,6 +96,7 @@ model Usuario {
   notificaciones      Notificacion[]
   sugerencias         Sugerencia[]
   pagos               Pago[]
+  asistenteUsos       AsistenteUso[]
 }
 
 model CodigoCorreo {
@@ -312,5 +318,19 @@ model EventoSalud {
   esCampanaGratuita Boolean  @default(false)
   creadoEn          DateTime @default(now())
 
+  @@index([fecha])
+}
+
+model AsistenteUso {
+  id             String   @id @default(uuid())
+  usuarioId      String
+  fecha          DateTime @db.Date // día en zona America/Lima
+  mensajes       Int      @default(0)
+  tokensEntrada  Int      @default(0)
+  tokensSalida   Int      @default(0)
+
+  usuario        Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@unique([usuarioId, fecha])
   @@index([fecha])
 }

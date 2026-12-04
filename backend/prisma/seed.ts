@@ -526,6 +526,19 @@ async function main() {
   }
   console.log('✓ 10 Eventos del calendario de salud verificados.');
 
+  // 5. Configuración inicial del Asistente Virtual IA (Fase 7 - Extra/14)
+  await prisma.configuracion.upsert({
+    where: { clave: 'asistente_activo' },
+    update: {},
+    create: { clave: 'asistente_activo', valor: true },
+  });
+  await prisma.configuracion.upsert({
+    where: { clave: 'asistente_tope_global_diario' },
+    update: {},
+    create: { clave: 'asistente_tope_global_diario', valor: 200 },
+  });
+  console.log('✓ Configuración inicial del Asistente IA verificada.');
+
   console.log('--- Seeding seguro de Fase 4 completado exitosamente ---');
 }
 
