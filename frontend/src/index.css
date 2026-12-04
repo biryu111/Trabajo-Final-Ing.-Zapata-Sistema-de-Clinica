@@ -29,6 +29,17 @@
   --bg-via: #f0fdfa;
   --bg-to: #f8fafc;
   --bg-glow: #d1fae5;
+
+  /* Tokens Semánticos de Legibilidad (Modo Claro por defecto) */
+  --texto-fuerte: #022c22;
+  --texto-normal: #0f172a;
+  --texto-suave: #475569;
+  --superficie: rgba(255, 255, 255, 0.90);
+  --superficie-solida: #ffffff;
+  --superficie-elevada: rgba(244, 253, 249, 0.96);
+  --superficie-elevada-solida: #f4fdf9;
+  --borde: rgba(5, 150, 105, 0.22);
+  --texto-sobre-primario: #090d16;
 }
 
 .dark {
@@ -37,50 +48,71 @@
   --bg-via: #042f2e;
   --bg-to: #02120e;
   --bg-glow: #064e3b;
+
+  /* Tokens Semánticos de Legibilidad (Modo Oscuro) */
+  --texto-fuerte: #a7f3d0;
+  --texto-normal: #f1f5f9;
+  --texto-suave: #cbd5e1;
+  --superficie: rgba(7, 18, 22, 0.88);
+  --superficie-solida: #071216;
+  --superficie-elevada: rgba(11, 27, 30, 0.94);
+  --superficie-elevada-solida: #0b1b1e;
+  --borde: rgba(5, 150, 105, 0.30);
+  --texto-sobre-primario: #090d16;
 }
 
 @layer base {
   body {
     font-family: 'Inter', sans-serif;
-    color: #0f172a;
+    color: var(--texto-normal);
     background-color: var(--bg-to);
     min-height: 100vh;
-  }
-
-  .dark body {
-    color: #f8fafc;
-    background-color: var(--bg-to);
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Plus Jakarta Sans', sans-serif;
   }
 
-  /* Form controls base theming for accessibility & dark mode */
+  /* Controles de formulario accesibles en ambos modos y todas las paletas */
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]):not([type="file"]),
   textarea,
   select {
-    background-color: #ffffff;
-    color: #0f172a;
-    border-color: #cbd5e1;
+    background-color: var(--superficie-elevada-solida);
+    color: var(--texto-normal);
+    border-color: var(--borde);
   }
 
-  .dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]):not([type="file"]),
-  .dark textarea,
-  .dark select {
-    background-color: #1e293b !important;
-    color: #f8fafc !important;
-    border-color: #334155 !important;
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--texto-suave);
+    opacity: 0.85;
   }
 
-  .dark input::placeholder,
-  .dark textarea::placeholder {
-    color: #94a3b8 !important;
+  select option {
+    background-color: var(--superficie-solida);
+    color: var(--texto-normal);
   }
 
-  .dark select option {
-    background-color: #1e293b;
-    color: #f8fafc;
+  /* Tablas legibles por defecto en claro y oscuro */
+  table {
+    color: var(--texto-normal);
+  }
+
+  thead {
+    background-color: var(--superficie-elevada);
+    color: var(--texto-fuerte);
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: rgba(var(--color-primary-rgb), 0.03);
+  }
+
+  .dark tbody tr:nth-child(even) {
+    background-color: rgba(var(--color-primary-rgb), 0.06);
+  }
+
+  tbody tr:hover {
+    background-color: rgba(var(--color-primary-rgb), 0.08);
   }
 }
 
@@ -108,46 +140,50 @@
 /* Tarjetas y paneles translúcidos con backdrop-blur y borde sutil del color primario */
 .glass-card,
 .card-themed,
-.theme-card {
-  background-color: rgba(255, 255, 255, 0.84);
+.theme-card,
+.surface-card {
+  background-color: var(--superficie);
+  color: var(--texto-normal);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(var(--color-primary-rgb), 0.18);
+  border: 1px solid var(--borde);
 }
 
-.dark .glass-card,
-.dark .card-themed,
-.dark .theme-card {
-  background-color: rgba(15, 23, 42, 0.82);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(var(--color-primary-rgb), 0.25);
+.surface-elevated {
+  background-color: var(--superficie-elevada);
+  color: var(--texto-normal);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--borde);
 }
 
 .glass-pill {
-  background: rgba(255, 255, 255, 0.9);
+  background-color: var(--superficie-elevada);
+  color: var(--texto-fuerte);
   backdrop-filter: blur(8px);
 }
 
-/* Bordes sutiles en tarjetas y separadores con tinte del color primario */
-.border-slate-200 {
-  border-color: rgba(var(--color-primary-rgb), 0.16);
-}
-.dark .border-slate-800 {
-  border-color: rgba(var(--color-primary-rgb), 0.22);
-}
-
-/* Transluscencia y desenfoque sutil en tarjetas estándar sin perder legibilidad */
-.bg-white:not(input):not(textarea):not(select):not(button):not([role="menu"]):not([role="listbox"]):not([role="option"]) {
-  background-color: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.dark .bg-slate-900:not(input):not(textarea):not(select):not(button):not([role="menu"]):not([role="listbox"]):not([role="option"]) {
-  background-color: rgba(15, 23, 42, 0.84);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+/* Red de seguridad de baja especificidad para tarjetas heredadas en modo oscuro */
+@layer utilities {
+  :where(.dark .bg-white):not(input):not(textarea):not(select):not(button) {
+    background-color: var(--superficie);
+  }
+  :where(.dark .bg-slate-50):not(input):not(textarea):not(select):not(button),
+  :where(.dark .bg-slate-100):not(input):not(textarea):not(select):not(button) {
+    background-color: var(--superficie-elevada);
+  }
+  :where(.dark .text-slate-900),
+  :where(.dark .text-slate-800) {
+    color: var(--texto-fuerte);
+  }
+  :where(.dark .text-slate-700),
+  :where(.dark .text-slate-600) {
+    color: var(--texto-normal);
+  }
+  :where(.dark .text-slate-500),
+  :where(.dark .text-slate-400) {
+    color: var(--texto-suave);
+  }
 }
 
 /* Custom scrollbar */

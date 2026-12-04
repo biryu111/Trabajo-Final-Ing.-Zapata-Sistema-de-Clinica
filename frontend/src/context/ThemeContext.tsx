@@ -526,8 +526,66 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const bigint = parseInt(clean, 16);
       return `${(bigint >> 16) & 255}, ${(bigint >> 8) & 255}, ${bigint & 255}`;
     };
-    root.style.setProperty('--color-primary-rgb', hexToRgb(colors[600]));
+
+    const mixHex = (hexA: string, hexB: string, weightA: number): string => {
+      const parse = (h: string) => {
+        const c = h.replace('#', '');
+        return [parseInt(c.slice(0, 2), 16), parseInt(c.slice(2, 4), 16), parseInt(c.slice(4, 6), 16)];
+      };
+      const [r1, g1, b1] = parse(hexA);
+      const [r2, g2, b2] = parse(hexB);
+      const r = Math.round(r1 * weightA + r2 * (1 - weightA));
+      const g = Math.round(g1 * weightA + g2 * (1 - weightA));
+      const b = Math.round(b1 * weightA + b2 * (1 - weightA));
+      return `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+    };
+
+    const getLum = (hex: string): number => {
+      const c = hex.replace('#', '');
+      const rgb = [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16) / 255);
+      const [r, g, b] = rgb.map((v) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+
+    const contrast = (h1: string, h2: string): number => {
+      const l1 = getLum(h1);
+      const l2 = getLum(h2);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    };
+
+    const textoSobrePrimario =
+      contrast(colors[600], '#ffffff') >= 4.5 ||
+      contrast(colors[600], '#ffffff') >= contrast(colors[600], '#090d16')
+        ? '#ffffff'
+        : '#090d16';
+
+    const primaryRgb = hexToRgb(colors[600]);
+    root.style.setProperty('--color-primary-rgb', primaryRgb);
     root.style.setProperty('--color-secondary-rgb', hexToRgb(colors.secondary600));
+    root.style.setProperty('--texto-sobre-primario', textoSobrePrimario);
+
+    if (theme === 'dark') {
+      const superficieDarkHex = mixHex(colors[950], '#090d16', 0.32);
+      const elevadaDarkHex = mixHex(colors[950], '#111827', 0.45);
+      root.style.setProperty('--texto-fuerte', colors[200]);
+      root.style.setProperty('--texto-normal', '#f1f5f9');
+      root.style.setProperty('--texto-suave', '#cbd5e1');
+      root.style.setProperty('--superficie', `rgba(${hexToRgb(superficieDarkHex)}, 0.88)`);
+      root.style.setProperty('--superficie-solida', superficieDarkHex);
+      root.style.setProperty('--superficie-elevada', `rgba(${hexToRgb(elevadaDarkHex)}, 0.94)`);
+      root.style.setProperty('--superficie-elevada-solida', elevadaDarkHex);
+      root.style.setProperty('--borde', `rgba(${primaryRgb}, 0.30)`);
+    } else {
+      const elevadaLightHex = mixHex(colors[50], '#ffffff', 0.65);
+      root.style.setProperty('--texto-fuerte', colors[950]);
+      root.style.setProperty('--texto-normal', '#0f172a');
+      root.style.setProperty('--texto-suave', '#475569');
+      root.style.setProperty('--superficie', 'rgba(255, 255, 255, 0.90)');
+      root.style.setProperty('--superficie-solida', '#ffffff');
+      root.style.setProperty('--superficie-elevada', `rgba(${hexToRgb(elevadaLightHex)}, 0.96)`);
+      root.style.setProperty('--superficie-elevada-solida', elevadaLightHex);
+      root.style.setProperty('--borde', `rgba(${primaryRgb}, 0.22)`);
+    }
   }, [palette, theme]);
 
   const toggleTheme = () => {

@@ -8,6 +8,17 @@ export default {
   theme: {
     extend: {
       colors: {
+        texto: {
+          fuerte: 'var(--texto-fuerte, #0f172a)',
+          normal: 'var(--texto-normal, #0f172a)',
+          suave: 'var(--texto-suave, #475569)',
+        },
+        'sobre-primario': 'var(--texto-sobre-primario, #ffffff)',
+        superficie: {
+          DEFAULT: 'var(--superficie, rgba(255, 255, 255, 0.90))',
+          elevada: 'var(--superficie-elevada, #f8fafc)',
+        },
+        borde: 'var(--borde, rgba(5, 150, 105, 0.22))',
         primary: {
           50: 'var(--color-primary-50, #ecfdf5)',
           100: 'var(--color-primary-100, #d1fae5)',
