@@ -1,0 +1,169 @@
+import { describe, it, expect, beforeEach } from 'vitest';
+import { renderHook, act } from '@testing-library/react';
+import React from 'react';
+import { PALETTES, ThemeProvider, useTheme } from './ThemeContext';
+
+const pageSources = import.meta.glob('../pages/**/*.tsx', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
+/**
+ * Cálculo de luminancia relativa sRGB según estándar W3C WCAG 2.1
+ */
+function getRelativeLuminance(hex: string): number {
+  const cleanHex = hex.replace('#', '').trim();
+  const r = parseInt(cleanHex.substring(0, 2), 16) / 255;
+  const g = parseInt(cleanHex.substring(2, 4), 16) / 255;
+  const b = parseInt(cleanHex.substring(4, 6), 16) / 255;
+
+  const [rLin, gLin, bLin] = [r, g, b].map((val) =>
+    val <= 0.04045 ? val / 12.92 : Math.pow((val + 0.055) / 1.055, 2.4)
+  );
+
+  return 0.2126 * rLin + 0.7152 * gLin + 0.0722 * bLin;
+}
+
+/**
+ * Ratio de contraste WCAG 2.1 (mínimo AA para texto normal = 4.5:1)
+ */
+function getContrastRatio(hex1: string, hex2: string): number {
+  const lum1 = getRelativeLuminance(hex1);
+  const lum2 = getRelativeLuminance(hex2);
+  const lighter = Math.max(lum1, lum2);
+  const darker = Math.min(lum1, lum2);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+describe('Legibilidad y Tokens Semánticos en las 26 combinaciones (13 paletas × claro/oscuro)', () => {
+  const WCAG_AA = 4.5;
+
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('define todos los tokens semánticos y garantiza contraste >= 4.5:1 en las 26 combinaciones', () => {
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <ThemeProvider>{children}</ThemeProvider>
+    );
+    const { result } = renderHook(() => useTheme(), { wrapper });
+
+    const root = document.documentElement;
+    let totalChecks = 0;
+
+    for (const palette of PALETTES) {
+      for (const mode of ['light', 'dark'] as const) {
+        act(() => {
+          result.current.setPalette(palette.id);
+          result.current.setTheme(mode);
+        });
+
+        const textoFuerte = root.style.getPropertyValue('--texto-fuerte').trim();
+        const textoNormal = root.style.getPropertyValue('--texto-normal').trim();
+        const textoSuave = root.style.getPropertyValue('--texto-suave').trim();
+        const superficieSolida = root.style.getPropertyValue('--superficie-solida').trim();
+        const elevadaSolida = root.style.getPropertyValue('--superficie-elevada-solida').trim();
+        const textoSobrePrimario = root.style.getPropertyValue('--texto-sobre-primario').trim();
+        const primary600 = root.style.getPropertyValue('--color-primary-600').trim();
+        const bgTo = root.style.getPropertyValue('--bg-to').trim();
+
+        // Todos los tokens semánticos requeridos deben estar definidos
+        expect(textoFuerte).toMatch(/^#[0-9a-fA-F]{6}$/);
+        expect(textoNormal).toMatch(/^#[0-9a-fA-F]{6}$/);
+        expect(textoSuave).toMatch(/^#[0-9a-fA-F]{6}$/);
+        expect(superficieSolida).toMatch(/^#[0-9a-fA-F]{6}$/);
+        expect(elevadaSolida).toMatch(/^#[0-9a-fA-F]{6}$/);
+        expect(textoSobrePrimario).toMatch(/^#[0-9a-fA-F]{6}$/);
+        expect(root.style.getPropertyValue('--superficie')).toBeTruthy();
+        expect(root.style.getPropertyValue('--superficie-elevada')).toBeTruthy();
+        expect(root.style.getPropertyValue('--borde')).toBeTruthy();
+
+        // En modo oscuro, la superficie nunca puede ser gris claro (luminancia < 0.08)
+        if (mode === 'dark') {
+          expect(
+            getRelativeLuminance(superficieSolida),
+            `${palette.id} dark --superficie-solida (${superficieSolida}) debe ser oscura`
+          ).toBeLessThan(0.08);
+          expect(
+            getRelativeLuminance(elevadaSolida),
+            `${palette.id} dark --superficie-elevada-solida (${elevadaSolida}) debe ser oscura`
+          ).toBeLessThan(0.08);
+        }
+
+        // Verificar contraste >= 4.5:1 de cada nivel de texto sobre superficie, superficie elevada y fondo
+        const surfaces = [
+          { name: 'superficie', hex: superficieSolida },
+          { name: 'superficie-elevada', hex: elevadaSolida },
+          { name: 'bg-to', hex: bgTo },
+        ];
+        const texts = [
+          { name: 'texto-fuerte', hex: textoFuerte },
+          { name: 'texto-normal', hex: textoNormal },
+          { name: 'texto-suave', hex: textoSuave },
+        ];
+
+        for (const s of surfaces) {
+          for (const t of texts) {
+            const ratio = getContrastRatio(t.hex, s.hex);
+            totalChecks++;
+            expect(
+              ratio,
+              `[${palette.id} / ${mode}] ${t.name} (${t.hex}) sobre ${s.name} (${s.hex}) = ${ratio.toFixed(2)}:1 (< ${WCAG_AA})`
+            ).toBeGreaterThanOrEqual(WCAG_AA);
+          }
+        }
+
+        // Verificar contraste del texto sobre el color primario sólido
+        const primaryRatio = getContrastRatio(textoSobrePrimario, primary600);
+        totalChecks++;
+        expect(
+          primaryRatio,
+          `[${palette.id} / ${mode}] --texto-sobre-primario (${textoSobrePrimario}) sobre primary-600 (${primary600}) = ${primaryRatio.toFixed(2)}:1 (< ${WCAG_AA})`
+        ).toBeGreaterThanOrEqual(WCAG_AA);
+      }
+    }
+
+    // 13 paletas * 2 modos * (3 superficies * 3 textos + 1 primario) = 260 verificaciones
+    expect(totalChecks).toBe(260);
+  });
+
+  it('las pantallas clave públicas, cliente y admin no usan superficies claras fijas ni fondos opacos que rompan el modo oscuro', () => {
+    const pagesToCheck = [
+      'pages/public/LoginPage.tsx',
+      'pages/public/RegisterPage.tsx',
+      'pages/public/DoctoresPage.tsx',
+      'pages/public/LibroReclamacionesPage.tsx',
+      'pages/client/PerfilPage.tsx',
+      'pages/client/PagosPage.tsx',
+      'pages/admin/AdminUsuariosPage.tsx',
+      'pages/admin/AdminCitasPage.tsx',
+      'pages/admin/AdminGananciasPage.tsx',
+      'pages/admin/AdminAnalyticsPage.tsx',
+      'pages/admin/AdminSugerenciasPage.tsx',
+      'pages/admin/AdminNoticiasPage.tsx',
+      'pages/admin/AdminCambiosTemporalesPage.tsx',
+      'pages/admin/AdminAuditoriaPage.tsx',
+      'pages/admin/AdminAjustesPage.tsx',
+    ];
+
+    for (const relPath of pagesToCheck) {
+      const globKey = `../${relPath}`;
+      const content = pageSources[globKey];
+      expect(content, `No se encontró el archivo ${globKey}`).toBeDefined();
+
+      // No debe existir bg-white sin dark: o sin ser reemplazado por surface-card en contenedores de tabla
+      const hasRawTableBgWhite = /className="[^"]*\bbg-white\b(?![^"]*dark:)/.test(content);
+      expect(
+        hasRawTableBgWhite,
+        `${relPath} contiene 'bg-white' sin variante oscura`
+      ).toBe(false);
+
+      // No debe haber contenedor raíz opaco bg-slate-50 dark:bg-slate-950 tapando el fondo temático
+      expect(
+        content.includes('min-h-screen bg-slate-50 dark:bg-slate-950'),
+        `${relPath} tapa el fondo temático con bg-slate-50 dark:bg-slate-950`
+      ).toBe(false);
+    }
+  });
+});
