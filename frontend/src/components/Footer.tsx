@@ -1,8 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Activity, Phone, Mail, MapPin, AlertTriangle, ShieldAlert } from 'lucide-react';
+import { useOptionalAuth } from '../context/AuthContext';
 
 export const Footer: React.FC = () => {
+  const auth = useOptionalAuth();
+  const user = auth?.user;
   return (
     <footer className="bg-slate-950 text-slate-400 border-t border-slate-800/80 pt-12 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
@@ -49,6 +52,14 @@ export const Footer: React.FC = () => {
               <li>
                 <Link to="/asistente-ia" className="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
                   Asistente de IA <span className="text-[10px]">🔒</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to={user?.rol === 'CLIENTE' ? '/cliente/sugerencias' : '/login'}
+                  className="hover:text-emerald-400 transition-colors"
+                >
+                  Sugerencias
                 </Link>
               </li>
             </ul>

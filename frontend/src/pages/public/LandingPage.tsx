@@ -826,6 +826,30 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
+      {/* 9.5 Llamado destacado a Sugerencias */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="glass-card rounded-3xl p-6 sm:p-8 border border-borde flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-primary-600/15 text-primary-600 dark:text-primary-400">
+              <Sparkles className="w-3.5 h-3.5" /> Tu opinión importa
+            </span>
+            <h3 className="text-xl sm:text-2xl font-extrabold text-texto-fuerte">
+              ¿Tienes una idea? Déjanos tu sugerencia
+            </h3>
+            <p className="text-sm text-texto-normal">
+              Ayúdanos a mejorar nuestros horarios, especialidades y atención clínica enviándonos tus comentarios o propuestas.
+            </p>
+          </div>
+          <Link
+            to={user?.rol === 'CLIENTE' ? '/cliente/sugerencias' : '/login'}
+            className="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-primary-600 hover:bg-primary-700 text-sobre-primario font-bold text-sm shadow-md transition-all"
+          >
+            <span>Sugerencias</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
+
       {/* 10. Llamada Final (CTA) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl bg-gradient-to-r from-primary-600 via-secondary-600 to-accent-600 text-white p-8 sm:p-12 lg:p-16 text-center shadow-xl relative overflow-hidden">

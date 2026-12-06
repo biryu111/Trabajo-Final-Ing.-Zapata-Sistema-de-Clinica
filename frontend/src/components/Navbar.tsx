@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -15,6 +15,9 @@ import {
   CreditCard,
   Lock,
   Sparkles,
+  MessageSquare,
+  ChevronDown,
+  User,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { NotificationBell } from './NotificationBell';
@@ -26,6 +29,33 @@ export const Navbar: React.FC = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [moreMenuOpen, setMoreMenuOpen] = useState(false);
+  const [avatarMenuOpen, setAvatarMenuOpen] = useState(false);
+  const moreMenuRef = useRef<HTMLDivElement>(null);
+  const avatarMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (moreMenuRef.current && !moreMenuRef.current.contains(event.target as Node)) {
+        setMoreMenuOpen(false);
+      }
+      if (avatarMenuRef.current && !avatarMenuRef.current.contains(event.target as Node)) {
+        setAvatarMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMoreMenuOpen(false);
+        setAvatarMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
 
   const handleLogout = async () => {
     await logout();
@@ -68,31 +98,71 @@ export const Navbar: React.FC = () => {
 
             <Link
               to="/doctores"
-              className="text-xs xl:text-sm font-semibold text-texto-normal hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1"
+              className="text-xs xl:text-sm font-semibold text-texto-normal hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1 whitespace-nowrap"
             >
               Doctores
             </Link>
 
-            <Link
-              to="/calendario-salud"
-              className="text-xs xl:text-sm font-semibold text-texto-normal hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1"
-            >
-              Calendario de Salud
-            </Link>
+            <div className="hidden xl:flex items-center gap-4">
+              <Link
+                to="/calendario-salud"
+                className="text-xs xl:text-sm font-semibold text-texto-normal hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1 whitespace-nowrap"
+              >
+                Calendario de Salud
+              </Link>
 
-            <Link
-              to="/nosotros"
-              className="text-xs xl:text-sm font-semibold text-texto-normal hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1"
-            >
-              Nosotros
-            </Link>
+              <Link
+                to="/nosotros"
+                className="text-xs xl:text-sm font-semibold text-texto-normal hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1 whitespace-nowrap"
+              >
+                Nosotros
+              </Link>
 
-            <Link
-              to="/ubicacion"
-              className="text-xs xl:text-sm font-semibold text-texto-normal hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1"
-            >
-              Ubicación
-            </Link>
+              <Link
+                to="/ubicacion"
+                className="text-xs xl:text-sm font-semibold text-texto-normal hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1 whitespace-nowrap"
+              >
+                Ubicación
+              </Link>
+            </div>
+
+            {/* Menú "Más" para pantallas medianas (lg) */}
+            <div ref={moreMenuRef} className="relative xl:hidden">
+              <button
+                type="button"
+                onClick={() => setMoreMenuOpen((prev) => !prev)}
+                aria-expanded={moreMenuOpen}
+                className="flex items-center gap-1 text-xs font-semibold text-texto-normal hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1 whitespace-nowrap"
+              >
+                <span>Más</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${moreMenuOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {moreMenuOpen && (
+                <div className="absolute left-0 mt-2 w-48 rounded-2xl bg-superficie border border-borde shadow-xl py-2 z-50">
+                  <Link
+                    to="/calendario-salud"
+                    onClick={() => setMoreMenuOpen(false)}
+                    className="block px-4 py-2 text-xs font-semibold text-texto-normal hover:bg-superficie-elevada hover:text-emerald-600"
+                  >
+                    Calendario de Salud
+                  </Link>
+                  <Link
+                    to="/nosotros"
+                    onClick={() => setMoreMenuOpen(false)}
+                    className="block px-4 py-2 text-xs font-semibold text-texto-normal hover:bg-superficie-elevada hover:text-emerald-600"
+                  >
+                    Nosotros
+                  </Link>
+                  <Link
+                    to="/ubicacion"
+                    onClick={() => setMoreMenuOpen(false)}
+                    className="block px-4 py-2 text-xs font-semibold text-texto-normal hover:bg-superficie-elevada hover:text-emerald-600"
+                  >
+                    Ubicación
+                  </Link>
+                </div>
+              )}
+            </div>
 
             {/* Asistente de IA con candado */}
             <Link
@@ -109,17 +179,24 @@ export const Navbar: React.FC = () => {
               <>
                 <Link
                   to="/cliente/citas"
-                  className="text-xs xl:text-sm font-semibold text-texto-normal hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1 flex items-center gap-1"
+                  className="text-xs xl:text-sm font-semibold text-texto-normal hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1 flex items-center gap-1 whitespace-nowrap"
                 >
                   <Calendar className="w-3.5 h-3.5 text-teal-500" />
                   <span>Mis Citas</span>
                 </Link>
                 <Link
                   to="/cliente/pagos"
-                  className="text-xs xl:text-sm font-semibold text-texto-normal hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1 flex items-center gap-1"
+                  className="text-xs xl:text-sm font-semibold text-texto-normal hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1 flex items-center gap-1 whitespace-nowrap"
                 >
                   <CreditCard className="w-3.5 h-3.5 text-emerald-500" />
                   <span>Mis Pagos</span>
+                </Link>
+                <Link
+                  to="/cliente/sugerencias"
+                  className="text-xs xl:text-sm font-semibold text-texto-normal hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1 flex items-center gap-1 whitespace-nowrap"
+                >
+                  <MessageSquare className="w-3.5 h-3.5 text-amber-500" />
+                  <span>Sugerencias</span>
                 </Link>
               </>
             )}
@@ -176,21 +253,91 @@ export const Navbar: React.FC = () => {
                   <KeyRound className="w-4 h-4" />
                 </Link>
 
-                <Link
-                  to={user.rol === 'DOCTOR' ? '/doctor/perfil' : '/cliente/perfil'}
-                  className="flex items-center gap-2 bg-superficie-elevada hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-borde rounded-full px-3 py-1.5 transition-all text-xs font-semibold text-texto-normal"
-                >
-                  <div className="w-6 h-6 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0 bg-slate-200 dark:bg-slate-700">
-                    {avatarDisplay.type === 'url' ? (
-                      <img src={avatarDisplay.src} alt="avatar" className="w-full h-full object-cover" />
-                    ) : avatarDisplay.type === 'preset' ? (
-                      <span className="text-sm">{avatarDisplay.emoji}</span>
-                    ) : (
-                      <span className="font-bold text-xs">{avatarDisplay.initials}</span>
-                    )}
-                  </div>
-                  <span className="max-w-[100px] truncate">{user.nombre}</span>
-                </Link>
+                <div ref={avatarMenuRef} className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setAvatarMenuOpen((prev) => !prev)}
+                    aria-expanded={avatarMenuOpen}
+                    aria-label="Menú de usuario"
+                    className="flex items-center gap-2 bg-superficie-elevada hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-borde rounded-full px-3 py-1.5 transition-all text-xs font-semibold text-texto-normal"
+                  >
+                    <div className="w-6 h-6 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0 bg-primary-600 text-sobre-primario">
+                      {avatarDisplay.type === 'url' ? (
+                        <img src={avatarDisplay.src} alt="avatar" className="w-full h-full object-cover" />
+                      ) : avatarDisplay.type === 'preset' ? (
+                        <span className="text-sm">{avatarDisplay.emoji}</span>
+                      ) : (
+                        <span className="font-bold text-xs">{avatarDisplay.initials}</span>
+                      )}
+                    </div>
+                    <span className="max-w-[100px] truncate">{user.nombre}</span>
+                    <ChevronDown className={`w-3.5 h-3.5 text-texto-suave transition-transform ${avatarMenuOpen ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  {avatarMenuOpen && (
+                    <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-superficie border border-borde shadow-xl py-2 z-50">
+                      <div className="px-4 py-2 border-b border-borde">
+                        <p className="text-xs font-bold text-texto-fuerte truncate">{user.nombre}</p>
+                        <p className="text-[11px] text-texto-suave uppercase">{user.rol}</p>
+                      </div>
+                      <Link
+                        to={user.rol === 'DOCTOR' ? '/doctor/perfil' : '/cliente/perfil'}
+                        onClick={() => setAvatarMenuOpen(false)}
+                        className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-texto-normal hover:bg-superficie-elevada hover:text-emerald-600"
+                      >
+                        <User className="w-3.5 h-3.5" />
+                        <span>Mi Perfil</span>
+                      </Link>
+                      {user.rol === 'CLIENTE' && (
+                        <>
+                          <Link
+                            to="/cliente/citas"
+                            onClick={() => setAvatarMenuOpen(false)}
+                            className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-texto-normal hover:bg-superficie-elevada hover:text-emerald-600"
+                          >
+                            <Calendar className="w-3.5 h-3.5 text-teal-500" />
+                            <span>Mis Citas</span>
+                          </Link>
+                          <Link
+                            to="/cliente/pagos"
+                            onClick={() => setAvatarMenuOpen(false)}
+                            className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-texto-normal hover:bg-superficie-elevada hover:text-emerald-600"
+                          >
+                            <CreditCard className="w-3.5 h-3.5 text-emerald-500" />
+                            <span>Mis Pagos</span>
+                          </Link>
+                          <Link
+                            to="/cliente/sugerencias"
+                            onClick={() => setAvatarMenuOpen(false)}
+                            className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-texto-normal hover:bg-superficie-elevada hover:text-emerald-600"
+                          >
+                            <MessageSquare className="w-3.5 h-3.5 text-amber-500" />
+                            <span>Sugerencias</span>
+                          </Link>
+                        </>
+                      )}
+                      <Link
+                        to="/seguridad/2fa"
+                        onClick={() => setAvatarMenuOpen(false)}
+                        className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-texto-normal hover:bg-superficie-elevada hover:text-emerald-600"
+                      >
+                        <KeyRound className="w-3.5 h-3.5" />
+                        <span>Seguridad y 2FA</span>
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAvatarMenuOpen(false);
+                          handleLogout();
+                        }}
+                        className="w-full flex items-center gap-2 px-4 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 border-t border-borde mt-1"
+                      >
+                        <LogOut className="w-3.5 h-3.5" />
+                        <span>Cerrar Sesión</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
 
                 <button
                   onClick={handleLogout}
@@ -315,7 +462,7 @@ export const Navbar: React.FC = () => {
                   onClick={() => setMobileMenuOpen(false)}
                   className="block py-2 text-sm font-semibold text-texto-normal"
                 >
-                  Buzón de Sugerencias
+                  Sugerencias
                 </Link>
                 <Link
                   to="/cliente/perfil"
