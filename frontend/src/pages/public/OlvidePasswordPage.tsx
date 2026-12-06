@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { KeyRound, Mail, Lock, Loader2, ArrowLeft, Eye, EyeOff, CheckCircle2, AlertCircle, RefreshCw } from 'lucide-react';
 import { authApi } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import { OtpCodeInput } from '../../components/OtpCodeInput';
-import { TurnstileWidget } from '../../components/TurnstileWidget';
+import { TurnstileWidget, TurnstileWidgetHandle } from '../../components/TurnstileWidget';
 
 export const OlvidePasswordPage: React.FC = () => {
   const navigate = useNavigate();
@@ -22,6 +22,7 @@ export const OlvidePasswordPage: React.FC = () => {
   const [cooldown, setCooldown] = useState(0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [infoMsg, setInfoMsg] = useState<string | null>(null);
+  const turnstileRef = useRef<TurnstileWidgetHandle>(null);
 
   useEffect(() => {
     if (cooldown <= 0) return;
@@ -42,6 +43,8 @@ export const OlvidePasswordPage: React.FC = () => {
       setCooldown(60);
       setStep('RESET');
     } catch (err: any) {
+      setTurnstileToken('');
+      turnstileRef.current?.reset();
       const msg =
         err.response?.data?.error?.message ||
         err.response?.data?.message ||
@@ -88,6 +91,8 @@ export const OlvidePasswordPage: React.FC = () => {
       showToast(res.message || 'Contraseña actualizada correctamente', 'success');
       navigate('/login');
     } catch (err: any) {
+      setTurnstileToken('');
+      turnstileRef.current?.reset();
       const msg =
         err.response?.data?.error?.message ||
         err.response?.data?.message ||
@@ -156,6 +161,7 @@ export const OlvidePasswordPage: React.FC = () => {
             </div>
 
             <TurnstileWidget
+              ref={turnstileRef}
               onToken={(t) => setTurnstileToken(t)}
               onExpire={() => setTurnstileToken('')}
               onError={() => setTurnstileToken('')}

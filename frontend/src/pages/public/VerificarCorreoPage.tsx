@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { MailCheck, Loader2, ArrowLeft, RefreshCw, AlertCircle, ShieldCheck } from 'lucide-react';
 import { authApi } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import { OtpCodeInput } from '../../components/OtpCodeInput';
-import { TurnstileWidget } from '../../components/TurnstileWidget';
+import { TurnstileWidget, TurnstileWidgetHandle } from '../../components/TurnstileWidget';
 
 /**
  * Enmascara parcialmente un correo electrónico: juan.perez@gmail.com -> ju***@gmail.com
@@ -31,6 +31,7 @@ export const VerificarCorreoPage: React.FC = () => {
   const [cooldown, setCooldown] = useState(60);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [turnstileToken, setTurnstileToken] = useState('');
+  const turnstileRef = useRef<TurnstileWidgetHandle>(null);
 
   useEffect(() => {
     if (cooldown <= 0) return;
@@ -82,6 +83,8 @@ export const VerificarCorreoPage: React.FC = () => {
       showToast(res.message || 'Código reenviado. Revisa tu bandeja de entrada.', 'info');
       setCooldown(60);
     } catch (err: any) {
+      setTurnstileToken('');
+      turnstileRef.current?.reset();
       const retry = err.response?.data?.retryAfterSeconds || err.response?.data?.error?.retryAfterSeconds;
       if (retry) {
         setCooldown(retry);
@@ -194,6 +197,7 @@ export const VerificarCorreoPage: React.FC = () => {
           {cooldown === 0 && (
             <div className="flex justify-center">
               <TurnstileWidget
+                ref={turnstileRef}
                 onToken={(t) => setTurnstileToken(t)}
                 onExpire={() => setTurnstileToken('')}
                 onError={() => setTurnstileToken('')}
@@ -205,7 +209,7 @@ export const VerificarCorreoPage: React.FC = () => {
             <button
               type="button"
               onClick={handleReenviar}
-              disabled={cooldown > 0 || resending}
+              disabled={cooldown > 0 || resending || !turnstileToken}
               data-testid="btn-reenviar-codigo"
               className="inline-flex items-center gap-1.5 font-bold text-primary-700 dark:text-primary-300 hover:underline disabled:text-texto-suave disabled:no-underline disabled:cursor-not-allowed"
             >

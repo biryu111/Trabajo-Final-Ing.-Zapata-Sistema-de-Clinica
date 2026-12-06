@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { motion } from 'framer-motion';
 import { User, Mail, Lock, Phone, ArrowRight, Loader2, HeartHandshake, Sparkles, ShieldCheck, Eye, EyeOff } from 'lucide-react';
 import medicalCareIllustration from '../../assets/illustrations/medical_care.svg';
-import { TurnstileWidget } from '../../components/TurnstileWidget';
+import { TurnstileWidget, TurnstileWidgetHandle } from '../../components/TurnstileWidget';
 
 export const RegisterPage: React.FC = () => {
   const { register } = useAuth();
@@ -18,6 +18,7 @@ export const RegisterPage: React.FC = () => {
   const [aceptaTerminos, setAceptaTerminos] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState<string>('');
   const [submitting, setSubmitting] = useState(false);
+  const turnstileRef = useRef<TurnstileWidgetHandle>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,7 +34,9 @@ export const RegisterPage: React.FC = () => {
         navigate('/cliente/dashboard');
       }
     } catch {
-      // Manejado en toast
+      // Token gastado tras intento enviado al servidor: reiniciar Turnstile
+      setTurnstileToken('');
+      turnstileRef.current?.reset();
     } finally {
       setSubmitting(false);
     }
@@ -166,6 +169,7 @@ export const RegisterPage: React.FC = () => {
 
             {/* Cloudflare Turnstile */}
             <TurnstileWidget
+              ref={turnstileRef}
               onToken={(token) => setTurnstileToken(token)}
               onExpire={() => setTurnstileToken('')}
               onError={() => setTurnstileToken('')}

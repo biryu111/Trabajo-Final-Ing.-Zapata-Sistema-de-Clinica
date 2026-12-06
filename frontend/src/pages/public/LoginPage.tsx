@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -17,7 +17,7 @@ import {
   EyeOff,
 } from 'lucide-react';
 import medicalCareIllustration from '../../assets/illustrations/medical_care.svg';
-import { TurnstileWidget } from '../../components/TurnstileWidget';
+import { TurnstileWidget, TurnstileWidgetHandle } from '../../components/TurnstileWidget';
 
 interface LockoutState {
   isLocked: boolean;
@@ -34,6 +34,7 @@ export const LoginPage: React.FC = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState<string>('');
   const [submitting, setSubmitting] = useState(false);
+  const turnstileRef = useRef<TurnstileWidgetHandle>(null);
 
   // Estado de bloqueo de login
   const [lockout, setLockout] = useState<LockoutState | null>(null);
@@ -100,6 +101,10 @@ export const LoginPage: React.FC = () => {
         navigate('/cliente/dashboard');
       }
     } catch (err: any) {
+      // Reiniciar Turnstile tras cualquier error del servidor (el token ya se consumió)
+      setTurnstileToken('');
+      turnstileRef.current?.reset();
+
       if (
         err.response?.status === 403 &&
         (err.response?.data?.error?.code === 'CORREO_NO_VERIFICADO' ||
@@ -392,6 +397,7 @@ export const LoginPage: React.FC = () => {
 
                   {/* Cloudflare Turnstile */}
                   <TurnstileWidget
+                    ref={turnstileRef}
                     onToken={(token) => setTurnstileToken(token)}
                     onExpire={() => setTurnstileToken('')}
                     onError={() => setTurnstileToken('')}

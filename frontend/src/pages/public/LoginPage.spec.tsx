@@ -155,4 +155,54 @@ describe('LoginPage (Form Component Test)', () => {
     fireEvent.click(toggleButton);
     expect(passwordInput).toHaveAttribute('type', 'password');
   });
+
+  it('reinicia Turnstile tras error del servidor, deshabilita envío y exige verificar de nuevo', async () => {
+    let turnstileCb: ((t: string) => void) | null = null;
+    const resetMock = vi.fn();
+    window.turnstile = {
+      render: vi.fn((_el, params) => {
+        turnstileCb = params.callback || null;
+        return 'login-widget-1';
+      }),
+      reset: resetMock,
+      remove: vi.fn(),
+    };
+
+    vi.mocked(authApi.login).mockRejectedValueOnce({
+      response: {
+        status: 401,
+        data: { error: { message: 'Credenciales inválidas' } },
+      },
+    });
+
+    renderComponent();
+
+    // Emitir token inicial
+    await waitFor(() => expect(turnstileCb).not.toBeNull());
+    turnstileCb!('TOKEN_INICIAL');
+
+    const emailInput = screen.getByTestId('input-email');
+    const passwordInput = screen.getByTestId('input-password');
+    const submitButton = screen.getByTestId('btn-login-submit');
+
+    fireEvent.change(emailInput, { target: { value: 'test@clinica.com' } });
+    fireEvent.change(passwordInput, { target: { value: 'Wrong123!' } });
+
+    await waitFor(() => expect(submitButton).not.toBeDisabled());
+    fireEvent.click(submitButton);
+
+    await waitFor(() => {
+      expect(resetMock).toHaveBeenCalledWith('login-widget-1');
+      expect(screen.getByTestId('turnstile-reverify-notice')).toHaveTextContent(
+        'Verifica de nuevo que eres humano',
+      );
+      expect(submitButton).toBeDisabled();
+    });
+
+    // Nuevo token vuelve a habilitar el botón
+    turnstileCb!('TOKEN_NUEVO');
+    await waitFor(() => expect(submitButton).not.toBeDisabled());
+
+    delete window.turnstile;
+  });
 });
