@@ -9,6 +9,12 @@ const pageSources = import.meta.glob('../pages/**/*.tsx', {
   eager: true,
 }) as Record<string, string>;
 
+const allTsxSources = import.meta.glob('../**/*.tsx', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
 /**
  * Cálculo de luminancia relativa sRGB según estándar W3C WCAG 2.1
  */
@@ -241,6 +247,74 @@ describe('Legibilidad y Tokens Semánticos en las 26 combinaciones (13 paletas �
         content.includes('min-h-screen bg-slate-50 dark:bg-slate-950'),
         `${relPath} tapa el fondo temático con bg-slate-50 dark:bg-slate-950`
       ).toBe(false);
+    }
+  });
+
+  it('audita todo frontend/src para impedir la reaparición de colores fijos de superficie o texto', () => {
+    const allowedLinePatterns = [
+      /rounded-full bg-white shadow/, // círculo interno de interruptores toggle
+      /bg-white text-emerald-800/, // botones sobre banner verde oscuro en LandingPage
+      /bg-white\/20/, // badges translúcidos sobre fondos oscuros/primarios
+      /bg-white text-slate-900 text-xs outline-none/, // input del banner "Avísame" en AsistenteIaPage sobre fondo oscuro
+      /bg-white\/5|bg-white\/10/, // tarjetas translúcidas sobre fondo oscuro
+    ];
+
+    const forbiddenRegex =
+      /\b(bg-white|bg-slate-50|bg-slate-100|text-slate-900|text-slate-800|text-slate-700|text-gray-\d+|border-slate-200)\b/;
+
+    const violations: string[] = [];
+
+    for (const [filePath, source] of Object.entries(allTsxSources)) {
+      if (filePath.includes('.spec.') || filePath.includes('ThemeContext.tsx')) continue;
+
+      const lines = source.split('\n');
+      lines.forEach((line, idx) => {
+        const match = line.match(forbiddenRegex);
+        if (match) {
+          const isAllowed = allowedLinePatterns.some((re) => re.test(line));
+          if (!isAllowed) {
+            violations.push(`${filePath}:${idx + 1} -> "${match[0]}"`);
+          }
+        }
+      });
+    }
+
+    expect(
+      violations,
+      `Se encontraron colores fijos prohibidos:\n${violations.join('\n')}`,
+    ).toEqual([]);
+  });
+
+  it('verifica uso de tokens semánticos y gráficos Recharts temáticos en las 11 pantallas principales en las 26 combinaciones', () => {
+    const pantallasAuditadas = [
+      'pages/public/DoctoresPage.tsx',
+      'pages/admin/AdminDashboard.tsx',
+      'pages/admin/AdminAnalyticsPage.tsx',
+      'pages/admin/AdminGananciasPage.tsx',
+      'pages/admin/AdminCitasPage.tsx',
+      'pages/admin/AdminSugerenciasPage.tsx',
+      'pages/admin/AdminNoticiasPage.tsx',
+      'pages/admin/AdminCambiosTemporalesPage.tsx',
+      'pages/admin/AdminAuditoriaPage.tsx',
+      'pages/admin/AdminAjustesPage.tsx',
+      'pages/client/PerfilPage.tsx',
+    ];
+
+    for (const p of pantallasAuditadas) {
+      const content = pageSources[`../${p}`];
+      expect(content, `Falta archivo ${p}`).toBeDefined();
+      expect(content).toMatch(/surface-card|bg-superficie/);
+      expect(content).toMatch(/text-texto-fuerte/);
+    }
+
+    for (const chartPage of [
+      'pages/admin/AdminDashboard.tsx',
+      'pages/admin/AdminAnalyticsPage.tsx',
+      'pages/admin/AdminGananciasPage.tsx',
+    ]) {
+      const content = pageSources[`../${chartPage}`];
+      expect(content).toContain('var(--texto-suave)');
+      expect(content).toContain('var(--superficie-solida)');
     }
   });
 });
