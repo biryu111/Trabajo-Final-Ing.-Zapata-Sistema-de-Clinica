@@ -128,4 +128,26 @@ describe('PerfilPage (Unsaved Changes & Photo Upload)', () => {
       screen.getByText(/El formato SVG no está permitido por motivos de seguridad/i)
     ).toBeInTheDocument();
   });
+
+  it('muestra las iniciales del nombre real (AG para Alan Garcia) en el avatar del perfil y la vista previa en lugar de U', () => {
+    const previousAvatarKey = mockUser.avatarKey;
+    const previousNombre = mockUser.nombre;
+    (mockUser as any).avatarKey = undefined;
+    mockUser.nombre = 'Alan Garcia';
+
+    try {
+      render(
+        <BrowserRouter>
+          <PerfilPage />
+        </BrowserRouter>
+      );
+
+      const agBadges = screen.getAllByText('AG');
+      expect(agBadges.length).toBeGreaterThanOrEqual(2);
+      expect(screen.queryByText('U')).not.toBeInTheDocument();
+    } finally {
+      (mockUser as any).avatarKey = previousAvatarKey;
+      mockUser.nombre = previousNombre;
+    }
+  });
 });

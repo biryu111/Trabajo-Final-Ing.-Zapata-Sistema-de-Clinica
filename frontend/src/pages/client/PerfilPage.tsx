@@ -208,6 +208,7 @@ export const PerfilPage: React.FC = () => {
             selectedKey={avatarKey}
             selectedUrl={avatarUrl}
             pendingFile={pendingFile}
+            userName={nombre || user?.nombre}
             onChange={(data) => {
               setAvatarKey(data.avatarKey);
               setAvatarUrl(data.avatarUrl);

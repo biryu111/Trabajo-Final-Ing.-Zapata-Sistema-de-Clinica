@@ -137,6 +137,7 @@ export const DoctorPerfilPage: React.FC = () => {
           <AvatarPicker
             selectedKey={avatarKey}
             selectedUrl={avatarUrl}
+            userName={doctor?.nombre}
             onChange={(data) => {
               setAvatarKey(data.avatarKey);
               setAvatarUrl(data.avatarUrl);

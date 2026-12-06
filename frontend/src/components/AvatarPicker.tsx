@@ -6,6 +6,7 @@ interface AvatarPickerProps {
   selectedKey?: string;
   selectedUrl?: string;
   pendingFile?: File | null;
+  userName?: string;
   onChange: (data: { avatarKey?: string; avatarUrl?: string; file?: File | null }) => void;
 }
 
@@ -13,6 +14,7 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
   selectedKey,
   selectedUrl,
   pendingFile,
+  userName,
   onChange,
 }) => {
   const [activeTab, setActiveTab] = useState<'presets' | 'upload' | 'url'>(
@@ -86,7 +88,7 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
     setUploadError('');
   };
 
-  const currentDisplay = getAvatarDisplay(selectedKey, selectedUrl, 'U');
+  const currentDisplay = getAvatarDisplay(selectedKey, selectedUrl, userName);
 
   return (
     <div className="space-y-4">

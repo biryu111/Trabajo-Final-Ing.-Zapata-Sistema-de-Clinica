@@ -39,14 +39,15 @@ export function getAvatarDisplay(
       return { type: 'preset', ...found };
     }
   }
-  const initials = userName
-    ? userName
-        .split(' ')
-        .map((n) => n[0])
-        .slice(0, 2)
-        .join('')
-        .toUpperCase()
-    : 'U';
+  const parts = (userName || '').trim().split(/\s+/).filter(Boolean);
+  const initials =
+    parts.length > 0
+      ? parts
+          .map((n) => n[0])
+          .slice(0, 2)
+          .join('')
+          .toUpperCase()
+      : 'U';
 
   return { type: 'initials', initials, bgGradient: 'from-primary-600 to-secondary-600' };
 }
