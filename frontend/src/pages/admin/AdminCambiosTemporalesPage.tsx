@@ -175,7 +175,7 @@ export const AdminCambiosTemporalesPage: React.FC = () => {
                   <button
                     disabled={isExpired || undoingId === cambio.id}
                     onClick={() => handleDeshacer(cambio.id)}
-                    className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-primary-50 dark:hover:bg-primary-950/60 text-slate-800 dark:text-slate-200 hover:text-primary-600 dark:hover:text-primary-400 border border-slate-200 dark:border-slate-700 text-xs font-bold flex items-center gap-2 transition-all disabled:opacity-40 self-end sm:self-center shadow-sm"
+                    className="px-4 py-2 rounded-xl bg-superficie-elevada hover:bg-primary-50 dark:hover:bg-primary-950/60 text-texto-fuerte hover:text-primary-600 dark:hover:text-primary-400 border border-borde text-xs font-bold flex items-center gap-2 transition-all disabled:opacity-40 self-end sm:self-center shadow-sm"
                   >
                     <RotateCcw className={`w-3.5 h-3.5 ${undoingId === cambio.id ? 'animate-spin' : ''}`} />
                     <span>{undoingId === cambio.id ? 'Revirtiendo...' : 'Deshacer Cambio'}</span>

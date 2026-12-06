@@ -33,21 +33,21 @@ export const MaintenancePage: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-6 bg-slate-50 dark:bg-slate-950">
-      <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 text-center shadow-xl">
+    <div className="min-h-screen flex items-center justify-center p-6 bg-superficie">
+      <div className="max-w-md w-full bg-superficie border border-borde rounded-3xl p-8 text-center shadow-xl">
         <div className="inline-flex p-4 rounded-3xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 mb-6">
           <Wrench className="w-12 h-12 animate-pulse" />
         </div>
 
-        <h1 className="text-2xl font-black text-slate-900 dark:text-white mb-3">
+        <h1 className="text-2xl font-black text-texto-fuerte mb-3">
           Sistema en Mantenimiento
         </h1>
 
-        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+        <p className="text-sm text-texto-normal leading-relaxed mb-6">
           {mensaje}
         </p>
 
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 mb-6 text-xs text-slate-500 dark:text-slate-400">
+        <div className="p-4 rounded-2xl bg-superficie-elevada border border-borde mb-6 text-xs text-texto-suave">
           Esta ventana se recargará automáticamente una vez concluyan las labores de actualización.
         </div>
 
@@ -62,7 +62,7 @@ export const MaintenancePage: React.FC = () => {
           </button>
           <Link
             to="/login"
-            className="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-2"
+            className="px-5 py-2.5 rounded-xl border border-borde text-texto-normal font-semibold text-xs hover:bg-superficie-elevada transition-colors flex items-center justify-center gap-2"
           >
             <ShieldAlert className="w-4 h-4" />
             <span>Acceso Administrativo</span>

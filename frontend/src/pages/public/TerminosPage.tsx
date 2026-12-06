@@ -8,7 +8,7 @@ export const TerminosPage: React.FC = () => {
         <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-xs font-bold rounded-full border border-amber-300 dark:border-amber-800">
           Documento demostrativo para fines académicos
         </span>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-texto-fuerte tracking-tight">
           Términos y Condiciones de Uso
         </h1>
         <p className="text-xs text-slate-500">Última actualización: Noviembre de 2026</p>
@@ -21,9 +21,9 @@ export const TerminosPage: React.FC = () => {
         </p>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 sm:p-10 shadow-sm space-y-8 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+      <div className="bg-superficie border border-borde rounded-3xl p-8 sm:p-10 shadow-sm space-y-8 text-xs text-texto-normal leading-relaxed">
         <section className="space-y-3">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <h2 className="text-lg font-bold text-texto-fuerte flex items-center gap-2">
             <Scale className="w-5 h-5 text-emerald-500" />
             1. Aceptación de los Términos
           </h2>
@@ -33,7 +33,7 @@ export const TerminosPage: React.FC = () => {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <h2 className="text-lg font-bold text-texto-fuerte flex items-center gap-2">
             <Shield className="w-5 h-5 text-emerald-500" />
             2. Inexistencia de Relación Médico-Paciente Real
           </h2>
@@ -43,7 +43,7 @@ export const TerminosPage: React.FC = () => {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <h2 className="text-lg font-bold text-texto-fuerte flex items-center gap-2">
             <Lock className="w-5 h-5 text-emerald-500" />
             3. Registro de Cuentas y Seguridad
           </h2>
@@ -53,7 +53,7 @@ export const TerminosPage: React.FC = () => {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <h2 className="text-lg font-bold text-texto-fuerte flex items-center gap-2">
             <FileText className="w-5 h-5 text-emerald-500" />
             4. Pasarela de Pagos Demostrativa
           </h2>
@@ -63,7 +63,7 @@ export const TerminosPage: React.FC = () => {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <h2 className="text-lg font-bold text-texto-fuerte flex items-center gap-2">
             <BookOpen className="w-5 h-5 text-emerald-500" />
             5. Propiedad Intelectual y Créditos
           </h2>

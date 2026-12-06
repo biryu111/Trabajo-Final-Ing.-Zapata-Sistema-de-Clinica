@@ -101,10 +101,10 @@ export const OtpCodeInput: React.FC<OtpCodeInputProps> = ({
           onChange={(e) => handleChange(idx, e.target.value)}
           onKeyDown={(e) => handleKeyDown(idx, e)}
           onPaste={handlePaste}
-          className={`w-11 h-13 sm:w-12 sm:h-14 text-center text-xl font-extrabold font-mono rounded-xl border bg-white dark:bg-slate-800 text-slate-900 dark:text-white outline-none transition-all ${
+          className={`w-11 h-13 sm:w-12 sm:h-14 text-center text-xl font-extrabold font-mono rounded-xl border bg-superficie-elevada text-texto-fuerte outline-none transition-all ${
             hasError
               ? 'border-rose-500 focus:ring-2 focus:ring-rose-500/30'
-              : 'border-slate-300 dark:border-slate-700 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/30'
+              : 'border-borde focus:border-primary-500 focus:ring-2 focus:ring-primary-500/30'
           } disabled:opacity-50`}
         />
       ))}

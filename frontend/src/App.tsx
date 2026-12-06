@@ -307,7 +307,7 @@ export const App: React.FC = () => {
     <ThemeProvider>
       <AuthProvider>
         <Router>
-          <div className="min-h-screen flex flex-col bg-transparent text-slate-900 dark:text-slate-100 font-sans selection:bg-primary-500 selection:text-white transition-colors duration-200 relative">
+          <div className="min-h-screen flex flex-col bg-transparent text-texto-normal font-sans selection:bg-primary-500 selection:text-white transition-colors duration-200 relative">
             {/* Fondo temático en capas fijo por paleta y modo claro/oscuro */}
             <div aria-hidden="true" className="theme-bg-fixed" />
             <UniversityNoticeBanner />

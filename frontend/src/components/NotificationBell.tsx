@@ -114,7 +114,7 @@ export const NotificationBell: React.FC = () => {
       <button
         onClick={toggleOpen}
         aria-label="Notificaciones"
-        className="relative p-2 text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors"
+        className="relative p-2 text-texto-normal hover:text-primary-600 dark:hover:text-primary-400 hover:bg-superficie-elevada rounded-full transition-colors"
       >
         <Bell className="w-5 h-5" />
         {unreadCount > 0 && (
@@ -129,11 +129,11 @@ export const NotificationBell: React.FC = () => {
 
       {/* Popover desplegable */}
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl z-50 overflow-hidden animate-fade-in">
+        <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-superficie border border-borde rounded-2xl shadow-2xl z-50 overflow-hidden animate-fade-in">
           {/* Header del popover */}
-          <div className="flex items-center justify-between px-4 py-3 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800">
+          <div className="flex items-center justify-between px-4 py-3 bg-superficie-elevada border-b border-borde">
             <div className="flex items-center gap-2">
-              <span className="font-semibold text-sm text-slate-800 dark:text-slate-100">
+              <span className="font-semibold text-sm text-texto-fuerte">
                 Notificaciones
               </span>
               {unreadCount > 0 && (
@@ -154,13 +154,13 @@ export const NotificationBell: React.FC = () => {
           </div>
 
           {/* Lista de notificaciones */}
-          <div className="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800">
+          <div className="max-h-80 overflow-y-auto divide-y divide-borde">
             {loading ? (
-              <div className="p-6 text-center text-sm text-slate-500 dark:text-slate-400">
+              <div className="p-6 text-center text-sm text-texto-suave">
                 Cargando notificaciones...
               </div>
             ) : notifications.length === 0 ? (
-              <div className="p-8 text-center text-sm text-slate-500 dark:text-slate-400">
+              <div className="p-8 text-center text-sm text-texto-suave">
                 No tienes notificaciones recientes.
               </div>
             ) : (
@@ -168,11 +168,11 @@ export const NotificationBell: React.FC = () => {
                 <div
                   key={notif.id}
                   onClick={() => handleMarkAsRead(notif)}
-                  className={`p-3.5 flex items-start gap-3 transition-colors cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 ${
+                  className={`p-3.5 flex items-start gap-3 transition-colors cursor-pointer hover:bg-superficie-elevada ${
                     !notif.leida ? 'bg-primary-50/40 dark:bg-primary-950/20' : ''
                   }`}
                 >
-                  <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 flex-shrink-0 mt-0.5">
+                  <div className="p-2 rounded-xl bg-superficie-elevada flex-shrink-0 mt-0.5">
                     {getIconForType(notif.tipo)}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -180,8 +180,8 @@ export const NotificationBell: React.FC = () => {
                       <p
                         className={`text-xs font-semibold truncate ${
                           !notif.leida
-                            ? 'text-slate-900 dark:text-white'
-                            : 'text-slate-700 dark:text-slate-300'
+                            ? 'text-texto-fuerte'
+                            : 'text-texto-normal'
                         }`}
                       >
                         {notif.titulo}
@@ -190,7 +190,7 @@ export const NotificationBell: React.FC = () => {
                         <span className="w-2 h-2 rounded-full bg-primary-600 flex-shrink-0" />
                       )}
                     </div>
-                    <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 line-clamp-2">
+                    <p className="mt-1 text-xs text-texto-suave line-clamp-2">
                       {notif.mensaje}
                     </p>
                     <span className="mt-1 block text-[10px] text-slate-400">
@@ -208,7 +208,7 @@ export const NotificationBell: React.FC = () => {
           </div>
 
           {/* Footer del popover */}
-          <div className="p-3 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 text-center">
+          <div className="p-3 bg-superficie-elevada border-t border-borde text-center">
             <button
               onClick={() => {
                 setIsOpen(false);

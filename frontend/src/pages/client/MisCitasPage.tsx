@@ -54,10 +54,10 @@ export const MisCitasPage: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-200 pb-6">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-borde pb-6">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">Mis Citas Médicas</h1>
-          <p className="text-xs text-slate-500">Historial y reservas activas asociadas a tu cuenta de paciente</p>
+          <h1 className="text-3xl font-extrabold text-texto-fuerte tracking-tight">Mis Citas Médicas</h1>
+          <p className="text-xs text-texto-suave">Historial y reservas activas asociadas a tu cuenta de paciente</p>
         </div>
 
         {/* Filtros por estado */}
@@ -69,7 +69,7 @@ export const MisCitasPage: React.FC = () => {
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
                 filtroEstado === e
                   ? 'bg-slate-900 text-white shadow-sm'
-                  : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                  : 'bg-superficie text-texto-suave border border-borde hover:bg-superficie-elevada'
               }`}
             >
               {e}
@@ -85,7 +85,7 @@ export const MisCitasPage: React.FC = () => {
           ))}
         </div>
       ) : citasFiltradas.length === 0 ? (
-        <div className="bg-white p-10 rounded-3xl text-center border border-slate-100 shadow-sm space-y-4 max-w-md mx-auto">
+        <div className="bg-superficie p-10 rounded-3xl text-center border border-borde shadow-sm space-y-4 max-w-md mx-auto">
           <div className="w-52 h-40 mx-auto">
             <img
               src={emptyAppointmentsIllustration}
@@ -94,8 +94,8 @@ export const MisCitasPage: React.FC = () => {
             />
           </div>
           <div className="space-y-1">
-            <h3 className="font-bold text-slate-800 text-lg">No hay citas registradas</h3>
-            <p className="text-xs text-slate-500 max-w-xs mx-auto">
+            <h3 className="font-bold text-texto-fuerte text-lg">No hay citas registradas</h3>
+            <p className="text-xs text-texto-suave max-w-xs mx-auto">
               No posees citas en este estado actualmente. Explora los médicos disponibles y reserva tu horario.
             </p>
           </div>
@@ -122,7 +122,7 @@ export const MisCitasPage: React.FC = () => {
                 key={cita.id}
                 data-testid={`card-cita-${cita.id}`}
                 layout
-                className="bg-white rounded-3xl border border-slate-100 p-6 shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+                className="bg-superficie rounded-3xl border border-borde p-6 shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
               >
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold shrink-0">
@@ -130,7 +130,7 @@ export const MisCitasPage: React.FC = () => {
                   </div>
                   <div className="space-y-1">
                     <div className="flex items-center gap-3">
-                      <h3 className="font-extrabold text-slate-900 text-base">{cita.doctor.nombre}</h3>
+                      <h3 className="font-extrabold text-texto-fuerte text-base">{cita.doctor.nombre}</h3>
                       <div data-testid="badge-estado-cita">
                         <StatusBadge estado={cita.estado} />
                       </div>
@@ -138,13 +138,13 @@ export const MisCitasPage: React.FC = () => {
                     <p className="text-xs font-semibold text-emerald-600">
                       {cita.doctor.especialidad.nombre}
                     </p>
-                    <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 pt-1">
+                    <div className="flex flex-wrap items-center gap-4 text-xs text-texto-suave pt-1">
                       <span className="flex items-center gap-1.5 font-medium">
-                        <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                        <Calendar className="w-3.5 h-3.5 text-texto-suave" />
                         <span className="capitalize">{fechaFormateada}</span>
                       </span>
                       <span className="flex items-center gap-1.5 font-medium">
-                        <Clock className="w-3.5 h-3.5 text-slate-400" />
+                        <Clock className="w-3.5 h-3.5 text-texto-suave" />
                         {cita.horaInicio} - {cita.horaFin}
                       </span>
                     </div>
@@ -177,19 +177,19 @@ export const MisCitasPage: React.FC = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-3xl shadow-2xl border border-slate-100 max-w-md w-full p-6 space-y-6"
+              className="bg-superficie rounded-3xl shadow-2xl border border-borde max-w-md w-full p-6 space-y-6"
             >
               <div className="text-center space-y-2">
                 <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
                   <AlertTriangle className="w-6 h-6" />
                 </div>
-                <h3 className="font-extrabold text-xl text-slate-900">¿Cancelar esta cita?</h3>
-                <p className="text-xs text-slate-500">
+                <h3 className="font-extrabold text-xl text-texto-fuerte">¿Cancelar esta cita?</h3>
+                <p className="text-xs text-texto-suave">
                   Recuerda que solo se pueden cancelar citas con un mínimo de 2 horas de anticipación.
                 </p>
               </div>
 
-              <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 text-xs space-y-1">
+              <div className="p-4 bg-superficie-elevada rounded-2xl border border-borde text-xs space-y-1">
                 <p><strong>Doctor:</strong> {cancelingCita.doctor.nombre}</p>
                 <p><strong>Fecha:</strong> {new Date(cancelingCita.fecha).toLocaleDateString()}</p>
                 <p><strong>Horario:</strong> {cancelingCita.horaInicio} - {cancelingCita.horaFin}</p>
@@ -198,7 +198,7 @@ export const MisCitasPage: React.FC = () => {
               <div className="flex justify-end gap-3">
                 <button
                   onClick={() => setCancelingCita(null)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-xs"
+                  className="px-4 py-2.5 rounded-xl border border-borde text-texto-suave font-semibold text-xs"
                 >
                   Volver
                 </button>

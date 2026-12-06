@@ -109,7 +109,7 @@ export const ClientDashboard: React.FC = () => {
       {/* Banner Superior */}
       <div className="bg-gradient-to-r from-emerald-600 via-green-600 to-amber-500 rounded-3xl p-8 text-white shadow-xl relative overflow-hidden">
         <div className="relative z-10 max-w-2xl space-y-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-bold tracking-wider uppercase text-amber-200">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-superficie/20 backdrop-blur-md text-xs font-bold tracking-wider uppercase text-amber-200">
             <Sparkles className="w-3.5 h-3.5" /> Reserva Inmediata
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
@@ -129,7 +129,7 @@ export const ClientDashboard: React.FC = () => {
           className={`px-4 py-2.5 rounded-2xl text-xs font-bold transition-all ${
             selectedEspecialidad === ''
               ? 'bg-emerald-600 text-white shadow-md shadow-emerald-500/25'
-              : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+              : 'bg-superficie text-texto-normal hover:bg-superficie-elevada border border-borde'
           }`}
         >
           Todas las Especialidades
@@ -143,7 +143,7 @@ export const ClientDashboard: React.FC = () => {
             className={`px-4 py-2.5 rounded-2xl text-xs font-bold transition-all ${
               selectedEspecialidad === esp.id
                 ? 'bg-emerald-600 text-white shadow-md shadow-emerald-500/25'
-                : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+                : 'bg-superficie text-texto-normal hover:bg-superficie-elevada border border-borde'
             }`}
           >
             {esp.nombre}
@@ -159,10 +159,10 @@ export const ClientDashboard: React.FC = () => {
           ))}
         </div>
       ) : doctores.length === 0 ? (
-        <div className="bg-white p-12 rounded-3xl text-center border border-slate-200 space-y-3">
-          <AlertCircle className="w-12 h-12 text-slate-400 mx-auto" />
-          <h3 className="font-bold text-slate-700 text-lg">No se encontraron doctores</h3>
-          <p className="text-xs text-slate-500">Prueba cambiando el filtro de especialidad seleccionado.</p>
+        <div className="bg-superficie p-12 rounded-3xl text-center border border-borde space-y-3">
+          <AlertCircle className="w-12 h-12 text-texto-suave mx-auto" />
+          <h3 className="font-bold text-texto-normal text-lg">No se encontraron doctores</h3>
+          <p className="text-xs text-texto-suave">Prueba cambiando el filtro de especialidad seleccionado.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -171,7 +171,7 @@ export const ClientDashboard: React.FC = () => {
               key={doc.id}
               data-testid={`card-doctor-${doc.id}`}
               whileHover={{ y: -4 }}
-              className="bg-white rounded-3xl border border-slate-100 shadow-md hover:shadow-xl p-6 space-y-5 flex flex-col justify-between transition-all"
+              className="bg-superficie rounded-3xl border border-borde shadow-md hover:shadow-xl p-6 space-y-5 flex flex-col justify-between transition-all"
             >
               <div className="space-y-4">
                 <div className="flex items-start gap-4">
@@ -182,17 +182,17 @@ export const ClientDashboard: React.FC = () => {
                     <span className="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold">
                       {doc.especialidad.nombre}
                     </span>
-                    <h3 className="font-extrabold text-slate-900 text-lg mt-1">{doc.nombre}</h3>
+                    <h3 className="font-extrabold text-texto-fuerte text-lg mt-1">{doc.nombre}</h3>
                   </div>
                 </div>
 
-                <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
+                <p className="text-xs text-texto-suave leading-relaxed line-clamp-3">
                   {doc.biografia || 'Médico especialista enfocado en brindar una atención personalizada y humana.'}
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 space-y-3">
-                <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
+              <div className="pt-4 border-t border-borde space-y-3">
+                <div className="flex items-center gap-2 text-xs text-texto-suave font-medium">
                   <Clock className="w-4 h-4 text-amber-500" />
                   <span>
                     {doc.horarios && doc.horarios.length > 0
@@ -204,7 +204,7 @@ export const ClientDashboard: React.FC = () => {
                 <div className="grid grid-cols-2 gap-2">
                   <Link
                     to={`/cliente/doctor/${doc.id}`}
-                    className="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center transition-colors"
+                    className="py-2.5 px-3 rounded-xl bg-superficie-elevada hover:bg-superficie-elevada text-texto-normal font-bold text-xs flex items-center justify-center transition-colors"
                   >
                     Ver Perfil
                   </Link>
@@ -231,17 +231,17 @@ export const ClientDashboard: React.FC = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-3xl shadow-2xl border border-slate-100 max-w-lg w-full p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto"
+              className="bg-superficie rounded-3xl shadow-2xl border border-borde max-w-lg w-full p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto"
             >
-              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div className="flex items-center justify-between border-b border-borde pb-4">
                 <div>
-                  <h3 className="font-extrabold text-xl text-slate-900">Reservar Cita Médica</h3>
-                  <p className="text-xs text-slate-500 font-medium">{selectedDoctor.nombre} - {selectedDoctor.especialidad.nombre}</p>
+                  <h3 className="font-extrabold text-xl text-texto-fuerte">Reservar Cita Médica</h3>
+                  <p className="text-xs text-texto-suave font-medium">{selectedDoctor.nombre} - {selectedDoctor.especialidad.nombre}</p>
                 </div>
                 <button
                   data-testid="btn-cerrar-modal"
                   onClick={() => setSelectedDoctor(null)}
-                  className="p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100"
+                  className="p-2 text-texto-suave hover:text-texto-suave rounded-full hover:bg-superficie-elevada"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -249,7 +249,7 @@ export const ClientDashboard: React.FC = () => {
 
               {/* Selector de Fecha */}
               <div className="space-y-2">
-                <label className="block text-xs font-bold text-slate-700 uppercase">
+                <label className="block text-xs font-bold text-texto-normal uppercase">
                   1. Selecciona la Fecha
                 </label>
                 <input
@@ -258,14 +258,14 @@ export const ClientDashboard: React.FC = () => {
                   min={new Date().toISOString().split('T')[0]}
                   value={selectedFecha}
                   onChange={(e) => setSelectedFecha(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold text-slate-800 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+                  className="w-full px-4 py-3 rounded-xl border border-borde text-sm font-semibold text-texto-fuerte outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
                 />
               </div>
 
               {/* Slots de Disponibilidad (Redis Cache-Aside) */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <label className="block text-xs font-bold text-slate-700 uppercase">
+                  <label className="block text-xs font-bold text-texto-normal uppercase">
                     2. Horarios Disponibles (Caché Redis)
                   </label>
                   {loadingSlots && <Loader2 className="w-4 h-4 text-emerald-600 animate-spin" />}
@@ -274,7 +274,7 @@ export const ClientDashboard: React.FC = () => {
                 {loadingSlots ? (
                   <div className="grid grid-cols-3 gap-2">
                     {[1, 2, 3, 4, 5, 6].map((i) => (
-                      <div key={i} className="h-10 bg-slate-100 rounded-xl animate-pulse"></div>
+                      <div key={i} className="h-10 bg-superficie-elevada rounded-xl animate-pulse"></div>
                     ))}
                   </div>
                 ) : slots.length === 0 ? (
@@ -291,10 +291,10 @@ export const ClientDashboard: React.FC = () => {
                         onClick={() => setSelectedSlot(slot)}
                         className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition-all ${
                           !slot.disponible
-                            ? 'bg-slate-100 text-slate-400 border-slate-200 line-through cursor-not-allowed'
+                            ? 'bg-superficie-elevada text-texto-suave border-borde line-through cursor-not-allowed'
                             : selectedSlot?.horaInicio === slot.horaInicio
                             ? 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-500/30'
-                            : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-400 hover:bg-emerald-50'
+                            : 'bg-superficie text-texto-normal border-borde hover:border-emerald-400 hover:bg-emerald-50'
                         }`}
                       >
                         {slot.horaInicio}
@@ -305,7 +305,7 @@ export const ClientDashboard: React.FC = () => {
               </div>
 
               {/* Resumen y Confirmación */}
-              <div className="pt-4 border-t border-slate-100 space-y-4">
+              <div className="pt-4 border-t border-borde space-y-4">
                 {selectedSlot && (
                   <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
                     <p className="font-bold flex items-center gap-1.5">
@@ -319,7 +319,7 @@ export const ClientDashboard: React.FC = () => {
                 <div className="flex justify-end gap-3">
                   <button
                     onClick={() => setSelectedDoctor(null)}
-                    className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-xs hover:bg-slate-50"
+                    className="px-5 py-2.5 rounded-xl border border-borde text-texto-suave font-semibold text-xs hover:bg-superficie-elevada"
                   >
                     Cancelar
                   </button>

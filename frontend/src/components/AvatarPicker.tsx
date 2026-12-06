@@ -91,7 +91,7 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
   return (
     <div className="space-y-4">
       {/* Vista previa del avatar actual */}
-      <div className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800">
+      <div className="flex items-center gap-4 p-4 rounded-2xl bg-superficie-elevada border border-borde">
         <div className="relative w-16 h-16 rounded-full overflow-hidden flex items-center justify-center shadow-inner flex-shrink-0">
           {currentDisplay.type === 'url' ? (
             <img
@@ -115,24 +115,24 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
           )}
         </div>
         <div>
-          <h4 className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+          <h4 className="text-sm font-semibold text-texto-fuerte">
             Tu Avatar de Perfil
           </h4>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          <p className="text-xs text-texto-suave mt-0.5">
             Sube tu foto personal, elige una ilustración o vincula una imagen por URL.
           </p>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-borde pb-3">
         <button
           type="button"
           onClick={() => setActiveTab('presets')}
           className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
             activeTab === 'presets'
               ? 'bg-primary-600 border-primary-600 text-white shadow-sm shadow-primary-500/20'
-              : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
+              : 'bg-superficie-elevada border-borde text-texto-normal hover:bg-superficie-elevada'
           }`}
         >
           <Sparkles className="w-3.5 h-3.5" />
@@ -145,7 +145,7 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
           className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
             activeTab === 'upload'
               ? 'bg-primary-600 border-primary-600 text-white shadow-sm shadow-primary-500/20'
-              : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
+              : 'bg-superficie-elevada border-borde text-texto-normal hover:bg-superficie-elevada'
           }`}
         >
           <Upload className="w-3.5 h-3.5" />
@@ -158,7 +158,7 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
           className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
             activeTab === 'url'
               ? 'bg-primary-600 border-primary-600 text-white shadow-sm shadow-primary-500/20'
-              : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
+              : 'bg-superficie-elevada border-borde text-texto-normal hover:bg-superficie-elevada'
           }`}
         >
           <Link className="w-3.5 h-3.5" />
@@ -179,7 +179,7 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
                 className={`relative group p-2 rounded-2xl flex flex-col items-center gap-1.5 border transition-all ${
                   isSelected
                     ? 'border-primary-500 bg-primary-50/50 dark:bg-primary-950/30 ring-2 ring-primary-500/30'
-                    : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                    : 'border-borde hover:border-slate-300 hover:bg-superficie-elevada'
                 }`}
               >
                 <div
@@ -187,7 +187,7 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
                 >
                   {avatar.emoji}
                 </div>
-                <span className="text-[10px] font-medium text-slate-700 dark:text-slate-300 text-center truncate w-full">
+                <span className="text-[10px] font-medium text-texto-normal text-center truncate w-full">
                   {avatar.name}
                 </span>
                 {isSelected && (
@@ -214,7 +214,7 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
 
           <div
             onClick={() => fileInputRef.current?.click()}
-            className="border-2 border-dashed border-primary-400/60 dark:border-primary-500/70 hover:border-primary-500 rounded-2xl p-6 text-center cursor-pointer transition-all bg-slate-50 dark:bg-slate-800/90 hover:bg-primary-50/40 dark:hover:bg-slate-800 shadow-sm"
+            className="border-2 border-dashed border-primary-400/60 dark:border-primary-500/70 hover:border-primary-500 rounded-2xl p-6 text-center cursor-pointer transition-all bg-superficie-elevada hover:bg-primary-50/40 dark:hover:bg-slate-800 shadow-sm"
           >
             <div className="w-14 h-14 rounded-full bg-primary-600 text-white mx-auto flex items-center justify-center mb-3 shadow-md shadow-primary-500/25">
               <Upload className="w-6 h-6 text-white" />
@@ -230,7 +230,7 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
               <Upload className="w-4 h-4 text-white" />
               <span>Seleccionar Foto</span>
             </button>
-            <p className="text-xs font-bold text-slate-900 dark:text-white">
+            <p className="text-xs font-bold text-texto-fuerte">
               Haz clic para seleccionar tu foto de perfil
             </p>
             <p className="text-[11px] text-slate-600 dark:text-slate-200 mt-1 font-medium">
@@ -242,7 +242,7 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
           </div>
 
           {pendingFile && (
-            <div className="flex items-center justify-between p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+            <div className="flex items-center justify-between p-3 rounded-xl bg-superficie-elevada text-xs text-texto-normal border border-borde">
               <div className="flex items-center gap-2 truncate">
                 <ImageIcon className="w-4 h-4 text-primary-600 flex-shrink-0" />
                 <span className="truncate font-medium">{pendingFile.name}</span>
@@ -270,7 +270,7 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
       {activeTab === 'url' && (
         <div className="pt-2 space-y-3">
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block text-xs font-medium text-texto-normal mb-1">
               URL de imagen HTTPS
             </label>
             <div className="flex gap-2">
@@ -282,7 +282,7 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
                   setUrlError('');
                 }}
                 placeholder="https://ejemplo.com/mi-foto.jpg"
-                className="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
+                className="flex-1 px-3 py-2 text-xs rounded-xl border border-borde bg-superficie text-texto-fuerte focus:ring-2 focus:ring-primary-500 outline-none"
               />
               <button
                 type="button"

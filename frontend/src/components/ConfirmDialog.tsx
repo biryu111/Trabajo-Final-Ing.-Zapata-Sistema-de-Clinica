@@ -69,7 +69,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
       aria-modal="true"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in"
     >
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl max-w-md w-full p-6 relative overflow-hidden">
+      <div className="bg-superficie border border-borde rounded-2xl shadow-2xl max-w-md w-full p-6 relative overflow-hidden">
         {/* Encabezado con icono */}
         <div className="flex items-start gap-4">
           <div
@@ -82,10 +82,10 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             <AlertTriangle className="w-6 h-6" />
           </div>
           <div className="flex-1">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+            <h3 className="text-lg font-bold text-texto-fuerte">
               {title}
             </h3>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="mt-2 text-sm text-texto-normal leading-relaxed">
               {message}
             </p>
           </div>
@@ -114,7 +114,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             type="button"
             onClick={onCancel}
             disabled={loading}
-            className="px-4 py-2 text-sm font-semibold rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-700 shadow-sm transition-colors"
+            className="px-4 py-2 text-sm font-semibold rounded-xl border border-borde bg-superficie-elevada text-texto-fuerte hover:bg-superficie-elevada shadow-sm transition-colors"
           >
             {cancelText}
           </button>

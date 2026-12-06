@@ -64,64 +64,64 @@ export const NosotrosPage: React.FC = () => {
         <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-xs font-bold rounded-full border border-amber-300 dark:border-amber-800">
           Historia ficticia creada con fines académicos
         </span>
-        <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+        <h1 className="text-4xl sm:text-5xl font-extrabold text-texto-fuerte tracking-tight">
           Cuidado con calidez y vocación en el corazón de Ayacucho
         </h1>
-        <p className="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+        <p className="text-base text-texto-suave leading-relaxed">
           Nuestra misión es acercar una atención médica integral y accesible, uniendo la vocación de servicio con soluciones tecnológicas modernas para nuestra comunidad.
         </p>
       </div>
 
       {/* Misión, Visión y Valores */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 shadow-sm space-y-3">
+        <div className="bg-superficie border border-borde rounded-3xl p-8 shadow-sm space-y-3">
           <div className="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
             <HeartHandshake className="w-6 h-6" />
           </div>
-          <h3 className="text-xl font-bold text-slate-900 dark:text-white">Nuestra Misión</h3>
-          <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          <h3 className="text-xl font-bold text-texto-fuerte">Nuestra Misión</h3>
+          <p className="text-xs text-texto-suave leading-relaxed">
             Brindar atención médica preventiva y curativa con altos estándares de calidad humana, promoviendo el bienestar de las familias ayacuchanas mediante procesos ágiles y confiables.
           </p>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 shadow-sm space-y-3">
+        <div className="bg-superficie border border-borde rounded-3xl p-8 shadow-sm space-y-3">
           <div className="w-12 h-12 rounded-2xl bg-teal-100 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400 flex items-center justify-center">
             <Sparkles className="w-6 h-6" />
           </div>
-          <h3 className="text-xl font-bold text-slate-900 dark:text-white">Nuestra Visión</h3>
-          <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          <h3 className="text-xl font-bold text-texto-fuerte">Nuestra Visión</h3>
+          <p className="text-xs text-texto-suave leading-relaxed">
             Ser la red médica universitaria referencial del centro-sur del Perú, reconocida por su innovación en salud digital, transparencia y accesibilidad para cada paciente.
           </p>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 shadow-sm space-y-3">
+        <div className="bg-superficie border border-borde rounded-3xl p-8 shadow-sm space-y-3">
           <div className="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
             <Shield className="w-6 h-6" />
           </div>
-          <h3 className="text-xl font-bold text-slate-900 dark:text-white">Nuestros Valores</h3>
-          <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          <h3 className="text-xl font-bold text-texto-fuerte">Nuestros Valores</h3>
+          <p className="text-xs text-texto-suave leading-relaxed">
             Ética profesional, empatía incondicional, innovación continua, compromiso con la comunidad y respeto irrestricto a los derechos del paciente.
           </p>
         </div>
       </div>
 
       {/* Línea de Tiempo */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 sm:p-12 shadow-sm space-y-8">
+      <div className="bg-superficie border border-borde rounded-3xl p-8 sm:p-12 shadow-sm space-y-8">
         <div className="text-center space-y-2">
           <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
             Nuestra Trayectoria (Ficticia)
           </span>
-          <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white">
+          <h2 className="text-3xl font-extrabold text-texto-fuerte">
             10 años cuidando la salud de la región
           </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 relative">
           {hitos.map((h, idx) => (
-            <div key={idx} className="relative space-y-3 p-4 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700/60">
+            <div key={idx} className="relative space-y-3 p-4 bg-superficie-elevada rounded-2xl border border-borde">
               <span className="text-2xl font-black text-emerald-600 dark:text-emerald-400">{h.anio}</span>
-              <h4 className="font-bold text-slate-900 dark:text-white text-sm">{h.titulo}</h4>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{h.descripcion}</p>
+              <h4 className="font-bold text-texto-fuerte text-sm">{h.titulo}</h4>
+              <p className="text-xs text-texto-suave leading-relaxed">{h.descripcion}</p>
             </div>
           ))}
         </div>
@@ -133,7 +133,7 @@ export const NosotrosPage: React.FC = () => {
           <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
             Liderazgo Académico
           </span>
-          <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white">
+          <h2 className="text-3xl font-extrabold text-texto-fuerte">
             Equipo Médico Coordinador
           </h2>
           <p className="text-xs text-slate-500">
@@ -145,17 +145,17 @@ export const NosotrosPage: React.FC = () => {
           {equipo.map((med, idx) => (
             <div
               key={idx}
-              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 text-center shadow-sm space-y-3"
+              className="bg-superficie border border-borde rounded-3xl p-6 text-center shadow-sm space-y-3"
             >
               <div className="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold text-xl flex items-center justify-center mx-auto">
                 {med.nombre.split(' ')[1]?.[0] || 'D'}
               </div>
               <div>
-                <h4 className="font-bold text-slate-900 dark:text-white text-sm">{med.nombre}</h4>
+                <h4 className="font-bold text-texto-fuerte text-sm">{med.nombre}</h4>
                 <p className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">{med.cargo}</p>
                 <p className="text-xs text-slate-500 mt-1">{med.especialidad}</p>
               </div>
-              <span className="inline-block px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-400 rounded-full">
+              <span className="inline-block px-3 py-1 bg-superficie-elevada text-[11px] font-medium text-texto-suave rounded-full">
                 {med.experiencia}
               </span>
             </div>

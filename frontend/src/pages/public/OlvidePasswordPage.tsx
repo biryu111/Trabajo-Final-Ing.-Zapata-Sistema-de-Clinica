@@ -103,16 +103,16 @@ export const OlvidePasswordPage: React.FC = () => {
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        className="max-w-md w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-3xl shadow-xl border border-primary-200/50 dark:border-primary-800/40 p-8 space-y-6"
+        className="max-w-md w-full bg-superficie-elevada backdrop-blur-md rounded-3xl shadow-xl border border-primary-200/50 dark:border-primary-800/40 p-8 space-y-6"
       >
         <div className="text-center space-y-2">
           <div className="w-14 h-14 rounded-2xl bg-primary-100 dark:bg-primary-950/70 text-primary-600 dark:text-primary-400 flex items-center justify-center mx-auto">
             <KeyRound className="w-7 h-7" />
           </div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-2xl font-extrabold text-texto-fuerte tracking-tight">
             Recuperar Contraseña
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+          <p className="text-xs text-texto-suave leading-relaxed">
             {step === 'EMAIL'
               ? 'Ingresa tu correo registrado para recibir un código de 6 dígitos.'
               : 'Ingresa el código recibido en tu correo y define una nueva contraseña.'}
@@ -138,7 +138,7 @@ export const OlvidePasswordPage: React.FC = () => {
         {step === 'EMAIL' ? (
           <form onSubmit={handleSolicitarCodigo} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
+              <label className="block text-xs font-bold text-texto-normal uppercase mb-1">
                 Correo Electrónico
               </label>
               <div className="relative">
@@ -150,7 +150,7 @@ export const OlvidePasswordPage: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="ejemplo@correo.com"
-                  className="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/30 outline-none text-sm transition-all"
+                  className="w-full pl-11 pr-4 py-3 rounded-xl border border-borde bg-superficie-elevada text-texto-fuerte  focus:border-primary-500 focus:ring-2 focus:ring-primary-500/30 outline-none text-sm transition-all"
                 />
               </div>
             </div>
@@ -173,7 +173,7 @@ export const OlvidePasswordPage: React.FC = () => {
         ) : (
           <form onSubmit={handleRestablecer} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-2 text-center">
+              <label className="block text-xs font-bold text-texto-normal uppercase mb-2 text-center">
                 Código de 6 dígitos
               </label>
               <OtpCodeInput
@@ -185,7 +185,7 @@ export const OlvidePasswordPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
+              <label className="block text-xs font-bold text-texto-normal uppercase mb-1">
                 Nueva Contraseña
               </label>
               <div className="relative">
@@ -198,7 +198,7 @@ export const OlvidePasswordPage: React.FC = () => {
                   value={nuevaPassword}
                   onChange={(e) => setNuevaPassword(e.target.value)}
                   placeholder="Mínimo 8 caracteres, mayús, minús y número"
-                  className="w-full pl-11 pr-11 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/30 outline-none text-sm transition-all"
+                  className="w-full pl-11 pr-11 py-3 rounded-xl border border-borde bg-superficie-elevada text-texto-fuerte  focus:border-primary-500 focus:ring-2 focus:ring-primary-500/30 outline-none text-sm transition-all"
                 />
                 <button
                   type="button"
@@ -211,7 +211,7 @@ export const OlvidePasswordPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
+              <label className="block text-xs font-bold text-texto-normal uppercase mb-1">
                 Confirmar Nueva Contraseña
               </label>
               <div className="relative">
@@ -224,7 +224,7 @@ export const OlvidePasswordPage: React.FC = () => {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Repite la nueva contraseña"
-                  className="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/30 outline-none text-sm transition-all"
+                  className="w-full pl-11 pr-4 py-3 rounded-xl border border-borde bg-superficie-elevada text-texto-fuerte  focus:border-primary-500 focus:ring-2 focus:ring-primary-500/30 outline-none text-sm transition-all"
                 />
               </div>
             </div>
@@ -267,10 +267,10 @@ export const OlvidePasswordPage: React.FC = () => {
           </form>
         )}
 
-        <div className="pt-4 border-t border-slate-100 dark:border-slate-800 text-center">
+        <div className="pt-4 border-t border-borde text-center">
           <Link
             to="/login"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-texto-suave hover:text-primary-600 dark:hover:text-primary-400"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Volver a Iniciar Sesión</span>

@@ -81,19 +81,19 @@ export const SugerenciasPage: React.FC = () => {
     <div className="max-w-4xl mx-auto px-4 py-8">
       {/* Encabezado */}
       <div className="mb-8">
-        <h1 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+        <h1 className="text-2xl font-black text-texto-fuerte flex items-center gap-2">
           <MessageSquarePlus className="w-7 h-7 text-primary-600" />
           Buzón de Sugerencias y Mejora
         </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+        <p className="text-sm text-texto-suave mt-1">
           Tus comentarios sirven para ver en qué mejorar este proyecto universitario.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Formulario de envío */}
-        <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm">
-          <h2 className="text-base font-bold text-slate-900 dark:text-white mb-4">
+        <div className="lg:col-span-7 bg-superficie border border-borde rounded-3xl p-6 shadow-sm">
+          <h2 className="text-base font-bold text-texto-fuerte mb-4">
             Enviar nueva sugerencia o comentario
           </h2>
 
@@ -114,7 +114,7 @@ export const SugerenciasPage: React.FC = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Selector de Categoría */}
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              <label className="block text-xs font-semibold text-texto-normal mb-1.5">
                 Categoría de tu comentario
               </label>
               <div className="grid grid-cols-2 gap-3">
@@ -124,7 +124,7 @@ export const SugerenciasPage: React.FC = () => {
                   className={`p-3 text-xs font-semibold rounded-2xl border transition-all text-left ${
                     categoria === 'PAGINA'
                       ? 'border-primary-600 bg-primary-50/50 dark:bg-primary-950/30 text-primary-700 dark:text-primary-300 ring-2 ring-primary-500/20'
-                      : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 text-slate-600 dark:text-slate-400'
+                      : 'border-borde hover:border-slate-300 text-texto-suave'
                   }`}
                 >
                   <p className="font-bold">🖥️ Sobre la Página Web</p>
@@ -139,7 +139,7 @@ export const SugerenciasPage: React.FC = () => {
                   className={`p-3 text-xs font-semibold rounded-2xl border transition-all text-left ${
                     categoria === 'TRATO_MEDICO'
                       ? 'border-primary-600 bg-primary-50/50 dark:bg-primary-950/30 text-primary-700 dark:text-primary-300 ring-2 ring-primary-500/20'
-                      : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 text-slate-600 dark:text-slate-400'
+                      : 'border-borde hover:border-slate-300 text-texto-suave'
                   }`}
                 >
                   <p className="font-bold">🩺 Trato Médico Recibido</p>
@@ -153,7 +153,7 @@ export const SugerenciasPage: React.FC = () => {
             {/* Selector de doctor si es TRATO_MEDICO */}
             {categoria === 'TRATO_MEDICO' && (
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-texto-normal mb-1.5">
                   Selecciona el médico que te atendió
                 </label>
                 {doctoresTratantes.length === 0 ? (
@@ -164,7 +164,7 @@ export const SugerenciasPage: React.FC = () => {
                   <select
                     value={doctorId}
                     onChange={(e) => setDoctorId(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-primary-500"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-borde bg-superficie text-texto-fuerte outline-none focus:ring-2 focus:ring-primary-500"
                   >
                     <option value="">-- Elige un médico --</option>
                     {doctoresTratantes.map((doc) => (
@@ -183,7 +183,7 @@ export const SugerenciasPage: React.FC = () => {
             {/* Mensaje */}
             <div>
               <div className="flex justify-between items-center mb-1.5">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label className="block text-xs font-semibold text-texto-normal">
                   Tu mensaje
                 </label>
                 <span className="text-[11px] text-slate-400">
@@ -196,7 +196,7 @@ export const SugerenciasPage: React.FC = () => {
                 maxLength={1000}
                 onChange={(e) => setMensaje(e.target.value)}
                 placeholder="Escribe aquí tu opinión o sugerencia constructiva (mínimo 10 caracteres)..."
-                className="w-full p-3.5 text-xs rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-primary-500"
+                className="w-full p-3.5 text-xs rounded-2xl border border-borde bg-superficie text-texto-fuerte outline-none focus:ring-2 focus:ring-primary-500"
               />
             </div>
 
@@ -218,13 +218,13 @@ export const SugerenciasPage: React.FC = () => {
 
         {/* Historial de sugerencias enviadas */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
+          <div className="flex items-center gap-2 text-sm font-bold text-texto-fuerte">
             <History className="w-4 h-4 text-primary-600" />
             Tus sugerencias anteriores
           </div>
 
           {misSugerencias.length === 0 ? (
-            <div className="p-8 text-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl text-slate-400 text-xs">
+            <div className="p-8 text-center bg-superficie border border-borde rounded-3xl text-slate-400 text-xs">
               Aún no has enviado sugerencias.
             </div>
           ) : (
@@ -232,10 +232,10 @@ export const SugerenciasPage: React.FC = () => {
               {misSugerencias.map((sug) => (
                 <div
                   key={sug.id}
-                  className="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm text-xs space-y-2"
+                  className="p-4 bg-superficie border border-borde rounded-2xl shadow-sm text-xs space-y-2"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="px-2 py-0.5 rounded-full font-bold text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                    <span className="px-2 py-0.5 rounded-full font-bold text-[10px] bg-superficie-elevada text-texto-normal">
                       {sug.categoria === 'PAGINA' ? '🖥️ Página Web' : '🩺 Trato Médico'}
                     </span>
                     <span className="text-[10px] text-slate-400">
@@ -254,7 +254,7 @@ export const SugerenciasPage: React.FC = () => {
                     </div>
                   )}
 
-                  <p className="text-slate-700 dark:text-slate-300 leading-relaxed italic bg-slate-50 dark:bg-slate-800/40 p-2.5 rounded-xl">
+                  <p className="text-texto-normal leading-relaxed italic bg-superficie-elevada p-2.5 rounded-xl">
                     "{sug.mensaje}"
                   </p>
                 </div>

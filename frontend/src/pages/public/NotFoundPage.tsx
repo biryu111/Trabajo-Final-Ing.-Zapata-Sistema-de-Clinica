@@ -11,7 +11,7 @@ export const NotFoundPage: React.FC = () => {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.3 }}
-        className="max-w-lg w-full text-center space-y-6 bg-white p-8 sm:p-12 rounded-3xl shadow-xl border border-slate-100"
+        className="max-w-lg w-full text-center space-y-6 bg-superficie p-8 sm:p-12 rounded-3xl shadow-xl border border-borde"
       >
         <div className="w-64 h-52 mx-auto overflow-hidden">
           <img
@@ -22,10 +22,10 @@ export const NotFoundPage: React.FC = () => {
         </div>
 
         <div className="space-y-2">
-          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-3xl font-extrabold text-texto-fuerte tracking-tight">
             Página No Encontrada
           </h1>
-          <p className="text-sm text-slate-500 leading-relaxed max-w-sm mx-auto">
+          <p className="text-sm text-texto-suave leading-relaxed max-w-sm mx-auto">
             El enlace al que intentas acceder no existe, ha sido movido o no está disponible en este momento.
           </p>
         </div>
@@ -40,7 +40,7 @@ export const NotFoundPage: React.FC = () => {
           </Link>
           <button
             onClick={() => window.history.back()}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-superficie-elevada hover:bg-superficie-elevada text-texto-normal font-bold text-sm transition-all"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Regresar</span>

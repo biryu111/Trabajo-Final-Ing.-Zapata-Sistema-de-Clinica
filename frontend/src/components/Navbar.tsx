@@ -35,23 +35,23 @@ export const Navbar: React.FC = () => {
   const avatarDisplay = getAvatarDisplay(user?.avatarKey, user?.avatarUrl, user?.nombre);
 
   return (
-    <header className="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-primary-500/20 dark:border-primary-500/30 shadow-xs transition-colors duration-200">
+    <header className="sticky top-0 z-40 bg-superficie backdrop-blur-md border-b border-primary-500/20 dark:border-primary-500/30 shadow-xs transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-20 items-center">
           
           {/* Logo y Marca */}
           <Link to="/" className="flex items-center gap-3 group">
             <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-amber-400 p-0.5 shadow-md shadow-emerald-500/20 group-hover:scale-105 transition-transform">
-              <div className="w-full h-full bg-white dark:bg-slate-900 rounded-[14px] flex items-center justify-center">
+              <div className="w-full h-full bg-superficie rounded-[14px] flex items-center justify-center">
                 <Activity className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
               </div>
             </div>
             <div>
-              <span className="font-display font-extrabold text-xl tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5">
+              <span className="font-display font-extrabold text-xl tracking-tight text-texto-fuerte flex items-center gap-1.5">
                 Clínica <span className="text-emerald-600 dark:text-emerald-400">Salud</span>
                 <span className="inline-block w-2 h-2 rounded-full bg-amber-400"></span>
               </span>
-              <p className="text-[11px] font-medium text-slate-400 dark:text-slate-500 -mt-1 tracking-wider uppercase">
+              <p className="text-[11px] font-medium text-texto-suave -mt-1 tracking-wider uppercase">
                 & Bienestar Integral (UNSCH)
               </p>
             </div>
@@ -61,35 +61,35 @@ export const Navbar: React.FC = () => {
           <nav className="hidden lg:flex items-center gap-4 xl:gap-5">
             <Link
               to="/"
-              className="text-xs xl:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1"
+              className="text-xs xl:text-sm font-semibold text-texto-normal hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1"
             >
               Inicio
             </Link>
 
             <Link
               to="/doctores"
-              className="text-xs xl:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1"
+              className="text-xs xl:text-sm font-semibold text-texto-normal hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1"
             >
               Doctores
             </Link>
 
             <Link
               to="/calendario-salud"
-              className="text-xs xl:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1"
+              className="text-xs xl:text-sm font-semibold text-texto-normal hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1"
             >
               Calendario de Salud
             </Link>
 
             <Link
               to="/nosotros"
-              className="text-xs xl:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1"
+              className="text-xs xl:text-sm font-semibold text-texto-normal hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1"
             >
               Nosotros
             </Link>
 
             <Link
               to="/ubicacion"
-              className="text-xs xl:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1"
+              className="text-xs xl:text-sm font-semibold text-texto-normal hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1"
             >
               Ubicación
             </Link>
@@ -97,7 +97,7 @@ export const Navbar: React.FC = () => {
             {/* Asistente de IA con candado */}
             <Link
               to="/asistente-ia"
-              className="text-xs xl:text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors py-1.5 px-2.5 rounded-full bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800/60 inline-flex items-center gap-1.5"
+              className="text-xs xl:text-sm font-semibold text-texto-suave hover:text-purple-600 dark:hover:text-purple-400 transition-colors py-1.5 px-2.5 rounded-full bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800/60 inline-flex items-center gap-1.5"
             >
               <Sparkles className="w-3.5 h-3.5 text-purple-500" />
               <span>Asistente IA</span>
@@ -109,14 +109,14 @@ export const Navbar: React.FC = () => {
               <>
                 <Link
                   to="/cliente/citas"
-                  className="text-xs xl:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1 flex items-center gap-1"
+                  className="text-xs xl:text-sm font-semibold text-texto-normal hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1 flex items-center gap-1"
                 >
                   <Calendar className="w-3.5 h-3.5 text-teal-500" />
                   <span>Mis Citas</span>
                 </Link>
                 <Link
                   to="/cliente/pagos"
-                  className="text-xs xl:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1 flex items-center gap-1"
+                  className="text-xs xl:text-sm font-semibold text-texto-normal hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-2 px-1 flex items-center gap-1"
                 >
                   <CreditCard className="w-3.5 h-3.5 text-emerald-500" />
                   <span>Mis Pagos</span>
@@ -126,7 +126,7 @@ export const Navbar: React.FC = () => {
 
             {/* Menú Portal Médico (DOCTOR) */}
             {user?.rol === 'DOCTOR' && (
-              <div className="flex items-center gap-2 pl-2 border-l border-slate-200 dark:border-slate-800">
+              <div className="flex items-center gap-2 pl-2 border-l border-borde">
                 <Link
                   to="/doctor/agenda"
                   className="text-xs font-semibold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 px-3 py-1.5 rounded-full flex items-center gap-1.5 hover:bg-blue-100 transition-colors"
@@ -136,9 +136,9 @@ export const Navbar: React.FC = () => {
                 </Link>
                 <Link
                   to="/doctor/disponibilidad"
-                  className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 transition-colors py-1.5 px-2 flex items-center gap-1"
+                  className="text-xs font-semibold text-texto-normal hover:text-blue-600 transition-colors py-1.5 px-2 flex items-center gap-1"
                 >
-                  <Clock className="w-3.5 h-3.5 text-slate-400" />
+                  <Clock className="w-3.5 h-3.5 text-texto-suave" />
                   <span>Turnos</span>
                 </Link>
               </div>
@@ -146,7 +146,7 @@ export const Navbar: React.FC = () => {
 
             {/* Acceso Administrador */}
             {user?.rol === 'ADMIN' && (
-              <div className="flex items-center gap-2 pl-2 border-l border-slate-200 dark:border-slate-800">
+              <div className="flex items-center gap-2 pl-2 border-l border-borde">
                 <Link
                   to="/admin/dashboard"
                   className="text-xs font-semibold bg-amber-50 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 border border-amber-200/80 dark:border-amber-800 px-3 py-1.5 rounded-full flex items-center gap-1 hover:bg-amber-100 transition-colors shadow-sm"
@@ -158,7 +158,7 @@ export const Navbar: React.FC = () => {
             )}
 
             {/* Selector de Tema Visual (Modo Oscuro / Claro y Paleta de 8 Colores) */}
-            <div className="flex items-center gap-1 pl-2 border-l border-slate-200 dark:border-slate-800">
+            <div className="flex items-center gap-1 pl-2 border-l border-borde">
               <PaletteSelector />
               <ThemeToggle />
             </div>
@@ -171,14 +171,14 @@ export const Navbar: React.FC = () => {
                 <Link
                   to="/seguridad/2fa"
                   title="Seguridad y 2FA"
-                  className="p-2 text-slate-500 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-slate-800 rounded-full transition-colors"
+                  className="p-2 text-texto-suave hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-slate-800 rounded-full transition-colors"
                 >
                   <KeyRound className="w-4 h-4" />
                 </Link>
 
                 <Link
                   to={user.rol === 'DOCTOR' ? '/doctor/perfil' : '/cliente/perfil'}
-                  className="flex items-center gap-2 bg-slate-100/90 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-slate-200/80 dark:border-slate-700 rounded-full px-3 py-1.5 transition-all text-xs font-semibold text-slate-700 dark:text-slate-200"
+                  className="flex items-center gap-2 bg-superficie-elevada hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-borde rounded-full px-3 py-1.5 transition-all text-xs font-semibold text-texto-normal"
                 >
                   <div className="w-6 h-6 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0 bg-slate-200 dark:bg-slate-700">
                     {avatarDisplay.type === 'url' ? (
@@ -195,7 +195,7 @@ export const Navbar: React.FC = () => {
                 <button
                   onClick={handleLogout}
                   title="Cerrar sesión"
-                  className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-full transition-colors"
+                  className="p-2 text-texto-suave hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-full transition-colors"
                 >
                   <LogOut className="w-4 h-4" />
                 </button>
@@ -204,7 +204,7 @@ export const Navbar: React.FC = () => {
               <div className="flex items-center gap-2 pl-2">
                 <Link
                   to="/login"
-                  className="text-xs xl:text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-emerald-600 px-3 py-2 rounded-xl transition-colors"
+                  className="text-xs xl:text-sm font-semibold text-texto-normal hover:text-emerald-600 px-3 py-2 rounded-xl transition-colors"
                 >
                   Iniciar Sesión
                 </Link>
@@ -227,7 +227,7 @@ export const Navbar: React.FC = () => {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Abrir menú de navegación"
-              className="p-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="p-2 text-texto-normal hover:text-texto-fuerte rounded-xl hover:bg-superficie-elevada"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -242,12 +242,12 @@ export const Navbar: React.FC = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-6 space-y-2.5 overflow-hidden"
+            className="lg:hidden bg-superficie border-b border-borde px-4 pt-2 pb-6 space-y-2.5 overflow-hidden"
           >
             <Link
               to="/"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-emerald-600"
+              className="block py-2 text-sm font-semibold text-texto-normal hover:text-emerald-600"
             >
               Inicio
             </Link>
@@ -255,7 +255,7 @@ export const Navbar: React.FC = () => {
             <Link
               to="/doctores"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-emerald-600"
+              className="block py-2 text-sm font-semibold text-texto-normal hover:text-emerald-600"
             >
               Doctores
             </Link>
@@ -263,7 +263,7 @@ export const Navbar: React.FC = () => {
             <Link
               to="/calendario-salud"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-emerald-600"
+              className="block py-2 text-sm font-semibold text-texto-normal hover:text-emerald-600"
             >
               Calendario de Salud
             </Link>
@@ -271,7 +271,7 @@ export const Navbar: React.FC = () => {
             <Link
               to="/nosotros"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-emerald-600"
+              className="block py-2 text-sm font-semibold text-texto-normal hover:text-emerald-600"
             >
               Nosotros (Historia Ficticia)
             </Link>
@@ -279,7 +279,7 @@ export const Navbar: React.FC = () => {
             <Link
               to="/ubicacion"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-emerald-600"
+              className="block py-2 text-sm font-semibold text-texto-normal hover:text-emerald-600"
             >
               Ubicación Referencial
             </Link>
@@ -295,39 +295,39 @@ export const Navbar: React.FC = () => {
             </Link>
 
             {user?.rol === 'CLIENTE' && (
-              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2">
+              <div className="pt-2 border-t border-borde space-y-2">
                 <Link
                   to="/cliente/citas"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block py-2 text-sm font-semibold text-slate-700 dark:text-slate-300"
+                  className="block py-2 text-sm font-semibold text-texto-normal"
                 >
                   Mis Citas
                 </Link>
                 <Link
                   to="/cliente/pagos"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block py-2 text-sm font-semibold text-slate-700 dark:text-slate-300"
+                  className="block py-2 text-sm font-semibold text-texto-normal"
                 >
                   Mis Pagos y Comprobantes
                 </Link>
                 <Link
                   to="/cliente/sugerencias"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block py-2 text-sm font-semibold text-slate-700 dark:text-slate-300"
+                  className="block py-2 text-sm font-semibold text-texto-normal"
                 >
                   Buzón de Sugerencias
                 </Link>
                 <Link
                   to="/cliente/perfil"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block py-2 text-sm font-semibold text-slate-700 dark:text-slate-300"
+                  className="block py-2 text-sm font-semibold text-texto-normal"
                 >
                   Mi Perfil
                 </Link>
                 <Link
                   to="/seguridad/2fa"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block py-2 text-sm font-semibold text-slate-700 dark:text-slate-300"
+                  className="block py-2 text-sm font-semibold text-texto-normal"
                 >
                   Seguridad y 2FA
                 </Link>
@@ -335,7 +335,7 @@ export const Navbar: React.FC = () => {
             )}
 
             {user?.rol === 'DOCTOR' && (
-              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2">
+              <div className="pt-2 border-t border-borde space-y-2">
                 <Link
                   to="/doctor/agenda"
                   onClick={() => setMobileMenuOpen(false)}
@@ -346,21 +346,21 @@ export const Navbar: React.FC = () => {
                 <Link
                   to="/doctor/disponibilidad"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block py-2 text-sm font-semibold text-slate-700 dark:text-slate-300"
+                  className="block py-2 text-sm font-semibold text-texto-normal"
                 >
                   Disponibilidad y Bloqueos
                 </Link>
                 <Link
                   to="/doctor/comentarios"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block py-2 text-sm font-semibold text-slate-700 dark:text-slate-300"
+                  className="block py-2 text-sm font-semibold text-texto-normal"
                 >
                   Opiniones de Pacientes
                 </Link>
                 <Link
                   to="/doctor/perfil"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block py-2 text-sm font-semibold text-slate-700 dark:text-slate-300"
+                  className="block py-2 text-sm font-semibold text-texto-normal"
                 >
                   Mi Perfil
                 </Link>
@@ -368,14 +368,14 @@ export const Navbar: React.FC = () => {
             )}
 
             {user?.rol === 'ADMIN' && (
-              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+              <div className="pt-2 border-t border-borde space-y-1">
                 <span className="block px-2 text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
                   Panel Administrador
                 </span>
                 <Link
                   to="/admin/dashboard"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-2 py-1.5 px-2 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-amber-600"
+                  className="flex items-center gap-2 py-1.5 px-2 text-xs font-semibold text-texto-fuerte hover:text-amber-600"
                 >
                   <Shield className="w-3.5 h-3.5 text-amber-600" />
                   <span>Dashboard Principal</span>
@@ -384,7 +384,7 @@ export const Navbar: React.FC = () => {
             )}
 
             {user ? (
-              <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
+              <div className="pt-3 border-t border-borde">
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
@@ -396,11 +396,11 @@ export const Navbar: React.FC = () => {
                 </button>
               </div>
             ) : (
-              <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-2">
+              <div className="pt-3 border-t border-borde flex flex-col gap-2">
                 <Link
                   to="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full text-center py-2.5 font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-xl"
+                  className="w-full text-center py-2.5 font-semibold text-texto-normal bg-superficie-elevada rounded-xl"
                 >
                   Iniciar Sesión
                 </Link>

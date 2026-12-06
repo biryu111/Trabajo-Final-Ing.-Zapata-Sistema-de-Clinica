@@ -31,10 +31,10 @@ export const CalendarioSaludPage: React.FC = () => {
         <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold rounded-full border border-emerald-300 dark:border-emerald-800">
           <Sparkles className="w-3.5 h-3.5" /> Promoción y Prevención en Salud
         </span>
-        <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+        <h1 className="text-4xl sm:text-5xl font-extrabold text-texto-fuerte tracking-tight">
           Calendario de Salud Anual
         </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-sm text-texto-suave">
           Fechas mundiales de concientización sanitaria y campañas de despistaje preventivo en Huamanga.
         </p>
         <span className="inline-block mt-1 text-[11px] font-semibold text-amber-600 dark:text-amber-400">
@@ -51,7 +51,7 @@ export const CalendarioSaludPage: React.FC = () => {
             className={`px-4 py-2 rounded-2xl text-xs font-bold transition-all ${
               categoriaSeleccionada === cat
                 ? 'bg-emerald-600 text-white shadow-md'
-                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50'
+                : 'bg-superficie-elevada text-texto-normal border border-borde hover:bg-superficie-elevada'
             }`}
           >
             {cat}
@@ -69,7 +69,7 @@ export const CalendarioSaludPage: React.FC = () => {
           {eventosFiltrados.map((ev) => (
             <div
               key={ev.id}
-              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm flex flex-col justify-between space-y-4 hover:shadow-md transition-shadow relative overflow-hidden"
+              className="bg-superficie border border-borde rounded-3xl p-6 shadow-sm flex flex-col justify-between space-y-4 hover:shadow-md transition-shadow relative overflow-hidden"
             >
               <div
                 className="absolute top-0 left-0 right-0 h-1.5"
@@ -78,7 +78,7 @@ export const CalendarioSaludPage: React.FC = () => {
 
               <div className="space-y-3">
                 <div className="flex items-center justify-between text-xs pt-1">
-                  <span className="font-bold text-slate-400 uppercase tracking-wider">
+                  <span className="font-bold text-texto-suave uppercase tracking-wider">
                     {new Date(ev.fecha).toLocaleDateString('es-PE', { month: 'long', day: 'numeric', timeZone: 'UTC' })}
                   </span>
                   {ev.esCampanaGratuita && (
@@ -88,24 +88,24 @@ export const CalendarioSaludPage: React.FC = () => {
                   )}
                 </div>
 
-                <h3 className="font-extrabold text-slate-900 dark:text-white text-base">
+                <h3 className="font-extrabold text-texto-fuerte text-base">
                   {ev.titulo}
                 </h3>
 
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-xs text-texto-suave leading-relaxed">
                   {ev.descripcion}
                 </p>
 
-                <div className="flex items-center gap-1.5 text-xs text-slate-500">
+                <div className="flex items-center gap-1.5 text-xs text-texto-suave">
                   <Tag className="w-3.5 h-3.5" />
                   <span>{ev.categoria}</span>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div className="pt-4 border-t border-borde">
                 <Link
                   to="/cliente/dashboard"
-                  className="w-full py-2.5 px-4 bg-slate-100 hover:bg-emerald-600 dark:bg-slate-800 dark:hover:bg-emerald-600 text-slate-700 hover:text-white dark:text-slate-200 dark:hover:text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 group"
+                  className="w-full py-2.5 px-4 bg-superficie-elevada hover:bg-primary-600 text-texto-fuerte hover:text-sobre-primario rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 group"
                 >
                   <HeartPulse className="w-4 h-4 text-emerald-500 group-hover:text-white transition" />
                   <span>Agendar chequeo relacionado</span>

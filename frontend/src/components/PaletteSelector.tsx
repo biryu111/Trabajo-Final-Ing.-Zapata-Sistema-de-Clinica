@@ -72,9 +72,9 @@ export const PaletteSelector: React.FC<{ className?: string }> = ({ className = 
         aria-label="Seleccionar paleta de color"
         aria-expanded={isOpen}
         title={`Tema actual: ${activePalette.name} (${theme === 'dark' ? 'Modo Oscuro' : 'Modo Claro'})`}
-        className="relative p-2 rounded-2xl border transition-all duration-200 flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700"
+        className="relative p-2 rounded-2xl border transition-all duration-200 flex items-center gap-1.5 bg-superficie-elevada border-borde text-texto-normal hover:bg-superficie-elevada"
       >
-        <PaletteIcon className="w-4 h-4 text-slate-600 dark:text-slate-300" />
+        <PaletteIcon className="w-4 h-4 text-texto-normal" />
         <span
           className="w-2.5 h-2.5 rounded-full shadow-sm"
           style={{ backgroundColor: activePalette.previewColor }}
@@ -89,17 +89,17 @@ export const PaletteSelector: React.FC<{ className?: string }> = ({ className = 
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 4, scale: 0.96 }}
               transition={{ duration: 0.15 }}
-              className="w-72 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-3 animate-in fade-in-50"
+              className="w-72 bg-superficie border border-borde rounded-2xl shadow-2xl p-3 animate-in fade-in-50"
               role="listbox"
               aria-label="Paletas de color disponibles"
             >
-            <div className="flex items-center justify-between px-2 pb-2 mb-2 border-b border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-between px-2 pb-2 mb-2 border-b border-borde">
               <div>
-                <h4 className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1">
+                <h4 className="text-xs font-bold text-texto-fuerte flex items-center gap-1">
                   <Sparkles className="w-3.5 h-3.5 text-primary-600" />
                   <span>Paletas de Color ({palettes.length})</span>
                 </h4>
-                <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                <p className="text-[10px] text-texto-suave">
                   Contraste AA • {theme === 'dark' ? 'Modo Oscuro' : 'Modo Claro'}
                 </p>
               </div>
@@ -124,13 +124,13 @@ export const PaletteSelector: React.FC<{ className?: string }> = ({ className = 
                     className={`w-full flex items-center justify-between p-2 rounded-xl text-left transition-all ${
                       isSelected
                         ? 'bg-primary-50 dark:bg-primary-950/50 text-primary-900 dark:text-primary-100 font-semibold ring-1 ring-primary-500/30'
-                        : 'hover:bg-slate-100 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-300'
+                        : 'hover:bg-superficie-elevada text-texto-normal'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 truncate">
                       {/* Franja de vista previa con los colores de la paleta */}
                       <div
-                        className="flex w-10 h-5 rounded-md overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm flex-shrink-0"
+                        className="flex w-10 h-5 rounded-md overflow-hidden border border-borde shadow-sm flex-shrink-0"
                         aria-hidden="true"
                       >
                         {item.swatches.map((colorHex, idx) => (
@@ -143,7 +143,7 @@ export const PaletteSelector: React.FC<{ className?: string }> = ({ className = 
                       </div>
                       <div className="truncate">
                         <p className="text-xs font-medium truncate">{item.name}</p>
-                        <p className="text-[10px] text-slate-400 dark:text-slate-500 truncate">
+                        <p className="text-[10px] text-texto-suave truncate">
                           {item.description}
                         </p>
                       </div>

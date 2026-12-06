@@ -9,10 +9,10 @@ export const UbicacionPage: React.FC = () => {
         <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-xs font-bold rounded-full border border-amber-300 dark:border-amber-800">
           Dirección referencial ficticia — Ayacucho
         </span>
-        <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+        <h1 className="text-4xl sm:text-5xl font-extrabold text-texto-fuerte tracking-tight">
           Sede Principal y Cómo Llegar
         </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-sm text-texto-suave">
           Ubicada estratégicamente en el centro histórico de Huamanga para brindar atención oportuna.
         </p>
       </div>
@@ -20,7 +20,7 @@ export const UbicacionPage: React.FC = () => {
       {/* Grid de Mapa e Información de Contacto */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Mapa OpenStreetMap Embebido */}
-        <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 shadow-sm overflow-hidden">
+        <div className="lg:col-span-7 bg-superficie border border-borde rounded-3xl p-4 shadow-sm overflow-hidden">
           <div className="rounded-2xl overflow-hidden h-96 w-full relative">
             <iframe
               title="Mapa de Ubicación Huamanga"
@@ -43,8 +43,8 @@ export const UbicacionPage: React.FC = () => {
 
         {/* Tarjeta de Datos y Horarios */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 shadow-sm space-y-6">
-            <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <div className="bg-superficie border border-borde rounded-3xl p-8 shadow-sm space-y-6">
+            <h3 className="text-xl font-bold text-texto-fuerte flex items-center gap-2">
               <MapPin className="w-5 h-5 text-emerald-500" />
               Datos de la Sede
             </h3>
@@ -53,7 +53,7 @@ export const UbicacionPage: React.FC = () => {
               <div className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-slate-900 dark:text-white">Dirección:</p>
+                  <p className="font-bold text-texto-fuerte">Dirección:</p>
                   <p className="text-slate-500 mt-0.5">Jr. Ayacucho 123, Huamanga, Ayacucho, Perú</p>
                   <p className="text-[10px] text-amber-600 dark:text-amber-400 font-semibold">(Dirección referencial ficticia)</p>
                 </div>
@@ -62,7 +62,7 @@ export const UbicacionPage: React.FC = () => {
               <div className="flex items-start gap-3">
                 <Phone className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-slate-900 dark:text-white">Central Telefónica:</p>
+                  <p className="font-bold text-texto-fuerte">Central Telefónica:</p>
                   <p className="text-slate-500 mt-0.5">(066) 000-000 / +51 966 000 000</p>
                 </div>
               </div>
@@ -70,15 +70,15 @@ export const UbicacionPage: React.FC = () => {
               <div className="flex items-start gap-3">
                 <Mail className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-slate-900 dark:text-white">Correo de Atención:</p>
+                  <p className="font-bold text-texto-fuerte">Correo de Atención:</p>
                   <p className="text-slate-500 mt-0.5">contacto.demo@unsch.edu.pe</p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex items-start gap-3 pt-2 border-t border-borde">
                 <Clock className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-slate-900 dark:text-white">Horarios de Consultorios:</p>
+                  <p className="font-bold text-texto-fuerte">Horarios de Consultorios:</p>
                   <p className="text-slate-500 mt-0.5">Lunes a Viernes: 08:00 AM - 07:00 PM</p>
                   <p className="text-slate-500">Sábados: 08:00 AM - 02:00 PM</p>
                   <p className="text-emerald-600 dark:text-emerald-400 font-semibold mt-1">Emergencias: 24 Horas</p>
@@ -90,39 +90,39 @@ export const UbicacionPage: React.FC = () => {
       </div>
 
       {/* Guía: Cómo Llegar */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 sm:p-10 shadow-sm space-y-6">
-        <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5">
+      <div className="bg-superficie border border-borde rounded-3xl p-8 sm:p-10 shadow-sm space-y-6">
+        <h3 className="text-2xl font-extrabold text-texto-fuerte flex items-center gap-2.5">
           <Navigation className="w-6 h-6 text-emerald-500" />
           Recomendaciones para llegar a la sede
         </h3>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-5 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700/60 space-y-2">
-            <div className="flex items-center gap-2 font-bold text-sm text-slate-900 dark:text-white">
+          <div className="p-5 bg-superficie-elevada rounded-2xl border border-borde space-y-2">
+            <div className="flex items-center gap-2 font-bold text-sm text-texto-fuerte">
               <Compass className="w-4 h-4 text-emerald-500" />
               <span>A pie desde la Plaza</span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="text-xs text-texto-suave leading-relaxed">
               Camina aproximadamente 2 cuadras desde el portal principal de la Plaza Mayor de Huamanga en dirección a Jr. Ayacucho (3 minutos de caminata).
             </p>
           </div>
 
-          <div className="p-5 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700/60 space-y-2">
-            <div className="flex items-center gap-2 font-bold text-sm text-slate-900 dark:text-white">
+          <div className="p-5 bg-superficie-elevada rounded-2xl border border-borde space-y-2">
+            <div className="flex items-center gap-2 font-bold text-sm text-texto-fuerte">
               <Car className="w-4 h-4 text-teal-500" />
               <span>En Taxi</span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="text-xs text-texto-suave leading-relaxed">
               Indica al conductor como referencia el centro histórico a media cuadra del Arco de San Francisco. Hay zona rápida de bajada de pasajeros.
             </p>
           </div>
 
-          <div className="p-5 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700/60 space-y-2">
-            <div className="flex items-center gap-2 font-bold text-sm text-slate-900 dark:text-white">
+          <div className="p-5 bg-superficie-elevada rounded-2xl border border-borde space-y-2">
+            <div className="flex items-center gap-2 font-bold text-sm text-texto-fuerte">
               <Bus className="w-4 h-4 text-amber-500" />
               <span>Transporte Público</span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="text-xs text-texto-suave leading-relaxed">
               Las líneas de combi que transitan por el jirón 28 de Julio te dejan a 1 cuadra caminando hacia la sede.
             </p>
           </div>

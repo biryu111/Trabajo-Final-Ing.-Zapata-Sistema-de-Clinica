@@ -94,16 +94,16 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   return (
     <div className="flex-1 flex flex-col md:flex-row min-h-[calc(100vh-5rem)] w-full bg-transparent transition-colors duration-200">
       {/* Sub-barra superior en móvil con trigger para Drawer */}
-      <div className="md:hidden flex items-center justify-between px-4 py-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-primary-500/20 dark:border-primary-500/30 shadow-xs">
+      <div className="md:hidden flex items-center justify-between px-4 py-3 bg-superficie backdrop-blur-md border-b border-primary-500/20 dark:border-primary-500/30 shadow-xs">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 rounded-lg bg-amber-500/10 dark:bg-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400">
             <Shield className="w-4 h-4" />
           </div>
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block leading-tight">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-texto-suave block leading-tight">
               Panel Admin
             </span>
-            <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
+            <span className="text-xs font-bold text-texto-fuerte">
               {currentItem?.name || 'Administración'}
             </span>
           </div>
@@ -113,7 +113,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
           type="button"
           onClick={() => setMobileDrawerOpen(true)}
           aria-label="Abrir menú de administración"
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/60 dark:bg-slate-800/60 backdrop-blur-sm text-slate-700 dark:text-slate-300 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors shadow-2xs"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-borde bg-superficie-elevada backdrop-blur-sm text-texto-normal text-xs font-semibold hover:bg-superficie-elevada transition-colors shadow-2xs"
         >
           <Menu className="w-4 h-4 text-amber-500" />
           <span>Opciones</span>
@@ -131,18 +131,18 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
           />
 
           {/* Panel Drawer */}
-          <div className="relative w-72 max-w-[85vw] bg-white/95 dark:bg-slate-900/95 backdrop-blur-md h-full shadow-2xl flex flex-col border-r border-primary-500/20 dark:border-primary-500/30 z-10 animate-in slide-in-from-left duration-200">
+          <div className="relative w-72 max-w-[85vw] bg-superficie-elevada backdrop-blur-md h-full shadow-2xl flex flex-col border-r border-primary-500/20 dark:border-primary-500/30 z-10 animate-in slide-in-from-left duration-200">
             {/* Header del drawer */}
-            <div className="flex items-center justify-between p-4 border-b border-primary-500/20 dark:border-primary-500/30 bg-white/40 dark:bg-slate-900/40">
+            <div className="flex items-center justify-between p-4 border-b border-primary-500/20 dark:border-primary-500/30 bg-superficie">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-600 flex items-center justify-center text-white shadow-xs">
                   <Shield className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 className="text-sm font-bold text-slate-900 dark:text-white leading-tight">
+                  <h2 className="text-sm font-bold text-texto-fuerte leading-tight">
                     Gestión Clínica
                   </h2>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">
+                  <p className="text-[10px] text-texto-suave font-medium">
                     Panel del Administrador
                   </p>
                 </div>
@@ -151,7 +151,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
                 type="button"
                 onClick={() => setMobileDrawerOpen(false)}
                 aria-label="Cerrar menú de administración"
-                className="p-1.5 rounded-lg text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                className="p-1.5 rounded-lg text-texto-suave hover:text-texto-normal dark:text-texto-suave dark:hover:text-slate-200 hover:bg-superficie-elevada transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -171,10 +171,10 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
                     className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-150 ${
                       isActive
                         ? 'bg-primary-50 dark:bg-primary-950/70 text-primary-700 dark:text-primary-300 border-l-4 border-primary-600 shadow-2xs font-bold'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 border-l-4 border-transparent'
+                        : 'text-texto-suave hover:text-texto-fuerte hover:bg-superficie-elevada border-l-4 border-transparent'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-primary-600 dark:text-primary-400' : 'text-slate-400 dark:text-slate-500'}`} />
+                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-primary-600 dark:text-primary-400' : 'text-texto-suave'}`} />
                     <span className="truncate">{item.name}</span>
                   </Link>
                 );
@@ -183,7 +183,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
 
             {/* Footer del drawer */}
             <div className="p-3 border-t border-primary-500/20 dark:border-primary-500/30 text-center">
-              <span className="text-[11px] text-slate-400 dark:text-slate-500">
+              <span className="text-[11px] text-texto-suave">
                 Clínica Salud (UNSCH) &copy; 2026
               </span>
             </div>
@@ -194,13 +194,13 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
       {/* Barra Lateral Izquierda Desktop (Colapsable con fondo translúcido y borde sutil) */}
       <aside
         aria-label="Barra lateral de administración"
-        className={`hidden md:flex flex-col border-r border-primary-500/20 dark:border-primary-500/30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md transition-all duration-300 shrink-0 select-none ${
+        className={`hidden md:flex flex-col border-r border-primary-500/20 dark:border-primary-500/30 bg-superficie backdrop-blur-md transition-all duration-300 shrink-0 select-none ${
           collapsed ? 'w-20' : 'w-64'
         }`}
       >
         {/* Encabezado de la barra lateral con botón para colapsar/expandir */}
         <div
-          className={`h-14 flex items-center px-3.5 border-b border-slate-200 dark:border-slate-800 ${
+          className={`h-14 flex items-center px-3.5 border-b border-borde ${
             collapsed ? 'justify-center' : 'justify-between'
           }`}
         >
@@ -209,7 +209,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
               <div className="w-7 h-7 rounded-lg bg-amber-500/10 dark:bg-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                 <Shield className="w-4 h-4" />
               </div>
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 truncate">
+              <span className="text-xs font-bold uppercase tracking-wider text-texto-fuerte truncate">
                 Administración
               </span>
             </div>
@@ -220,7 +220,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
             onClick={handleToggleCollapse}
             aria-label={collapsed ? 'Expandir barra lateral' : 'Colapsar barra lateral'}
             title={collapsed ? 'Expandir barra lateral' : 'Colapsar barra lateral'}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-lg text-texto-suave hover:text-texto-suave dark:hover:text-slate-200 hover:bg-superficie-elevada transition-colors"
           >
             {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
           </button>
@@ -244,12 +244,12 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
                 } ${
                   isActive
                     ? 'bg-primary-50 dark:bg-primary-950/70 text-primary-700 dark:text-primary-300 font-bold border-l-4 border-primary-600 shadow-2xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 font-medium border-l-4 border-transparent'
+                    : 'text-texto-suave hover:text-texto-fuerte hover:bg-superficie-elevada font-medium border-l-4 border-transparent'
                 }`}
               >
                 <Icon
                   className={`w-4 h-4 shrink-0 ${
-                    isActive ? 'text-primary-600 dark:text-primary-400' : 'text-slate-400 dark:text-slate-500'
+                    isActive ? 'text-primary-600 dark:text-primary-400' : 'text-texto-suave'
                   }`}
                 />
                 {!collapsed && <span className="truncate">{item.name}</span>}

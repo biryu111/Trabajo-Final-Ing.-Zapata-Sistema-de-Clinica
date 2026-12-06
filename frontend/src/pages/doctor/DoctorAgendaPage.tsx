@@ -132,18 +132,18 @@ export const DoctorAgendaPage: React.FC = () => {
       {/* Encabezado */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+          <h1 className="text-2xl font-black text-texto-fuerte flex items-center gap-2">
             <Calendar className="w-7 h-7 text-primary-600" />
             Agenda Médica y Pacientes
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          <p className="text-sm text-texto-suave mt-1">
             Revisa tus citas programadas, añade comentarios médicos para los pacientes y actualiza los estados de atención.
           </p>
         </div>
 
         <button
           onClick={loadAgenda}
-          className="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 self-start sm:self-auto flex items-center gap-2 text-xs font-semibold"
+          className="p-2.5 rounded-xl border border-borde text-texto-normal hover:bg-superficie-elevada self-start sm:self-auto flex items-center gap-2 text-xs font-semibold"
         >
           <RefreshCw className="w-4 h-4" />
           <span>Actualizar</span>
@@ -168,10 +168,10 @@ export const DoctorAgendaPage: React.FC = () => {
       )}
 
       {/* Filtros */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-wrap items-center gap-4 text-xs">
+      <div className="bg-superficie border border-borde rounded-2xl p-4 flex flex-wrap items-center gap-4 text-xs">
         <div className="flex items-center gap-2">
           <Filter className="w-4 h-4 text-slate-400" />
-          <span className="font-bold text-slate-700 dark:text-slate-300">Filtros:</span>
+          <span className="font-bold text-texto-normal">Filtros:</span>
         </div>
 
         <div className="flex items-center gap-2">
@@ -180,7 +180,7 @@ export const DoctorAgendaPage: React.FC = () => {
             type="date"
             value={fechaFiltro}
             onChange={(e) => setFechaFiltro(e.target.value)}
-            className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200"
+            className="px-3 py-1.5 rounded-lg border border-borde bg-superficie text-texto-fuerte"
           />
         </div>
 
@@ -189,7 +189,7 @@ export const DoctorAgendaPage: React.FC = () => {
           <select
             value={estadoFiltro}
             onChange={(e) => setEstadoFiltro(e.target.value)}
-            className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200"
+            className="px-3 py-1.5 rounded-lg border border-borde bg-superficie text-texto-fuerte"
           >
             <option value="">Todos los estados</option>
             <option value="CONFIRMADA">Confirmadas</option>
@@ -213,31 +213,31 @@ export const DoctorAgendaPage: React.FC = () => {
       </div>
 
       {/* Tabla / Tarjetas de Citas */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-sm">
+      <div className="bg-superficie border border-borde rounded-3xl overflow-hidden shadow-sm">
         {loading ? (
           <div className="p-12 text-center text-sm text-slate-500">Cargando agenda médica...</div>
         ) : citas.length === 0 ? (
-          <div className="p-16 text-center text-slate-500 dark:text-slate-400">
-            <Calendar className="w-12 h-12 mx-auto text-slate-300 dark:text-slate-700 mb-3" />
+          <div className="p-16 text-center text-texto-suave">
+            <Calendar className="w-12 h-12 mx-auto text-texto-suave opacity-50 mb-3" />
             <p className="text-base font-semibold">No se encontraron citas en el rango seleccionado.</p>
           </div>
         ) : (
-          <div className="divide-y divide-slate-100 dark:divide-slate-800">
+          <div className="divide-y divide-borde">
             {citas.map((cita) => (
               <div
                 key={cita.id}
-                className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors"
+                className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-superficie-elevada transition-colors"
               >
                 <div className="space-y-1.5 flex-1 min-w-0">
                   <div className="flex items-center gap-3">
-                    <span className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
+                    <span className="font-bold text-sm text-texto-fuerte flex items-center gap-1.5">
                       <User className="w-4 h-4 text-primary-600" />
                       {cita.paciente?.nombre || 'Paciente Registrado'}
                     </span>
                     {getStatusBadge(cita.estado)}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
+                  <div className="flex flex-wrap items-center gap-4 text-xs text-texto-suave">
                     <span className="flex items-center gap-1">
                       <Calendar className="w-3.5 h-3.5" />
                       {new Date(cita.fecha).toLocaleDateString('es-PE', {
@@ -257,7 +257,7 @@ export const DoctorAgendaPage: React.FC = () => {
                   </div>
 
                   {cita.comentarioDoctor && (
-                    <div className="mt-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300">
+                    <div className="mt-2 p-2.5 rounded-xl bg-superficie-elevada border border-borde text-xs text-texto-normal">
                       <span className="font-semibold text-primary-600 dark:text-primary-400">
                         Comentario guardado:{' '}
                       </span>
@@ -270,7 +270,7 @@ export const DoctorAgendaPage: React.FC = () => {
                 <div className="flex items-center gap-2 self-end sm:self-center flex-shrink-0">
                   <button
                     onClick={() => handleOpenComment(cita)}
-                    className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                    className="px-3 py-1.5 rounded-xl border border-borde hover:bg-superficie-elevada text-texto-normal text-xs font-semibold flex items-center gap-1.5 transition-colors"
                   >
                     <MessageSquare className="w-3.5 h-3.5 text-primary-600" />
                     <span>{cita.comentarioDoctor ? 'Editar comentario' : 'Comentar / Atender'}</span>
@@ -295,10 +295,10 @@ export const DoctorAgendaPage: React.FC = () => {
       {/* Modal para comentario del doctor y marcar atendida */}
       {selectedCita && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 max-w-lg w-full space-y-4 shadow-2xl">
+          <div className="bg-superficie border border-borde rounded-3xl p-6 max-w-lg w-full space-y-4 shadow-2xl">
             <div className="flex justify-between items-start">
               <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                <h3 className="text-base font-bold text-texto-fuerte">
                   Atención de Paciente: {selectedCita.paciente?.nombre}
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -316,7 +316,7 @@ export const DoctorAgendaPage: React.FC = () => {
 
             <div>
               <div className="flex justify-between items-center mb-1">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label className="block text-xs font-semibold text-texto-normal">
                   Comentario o Indicación Médica (máx 500 caracteres)
                 </label>
                 <span className="text-[10px] text-slate-400">
@@ -329,18 +329,18 @@ export const DoctorAgendaPage: React.FC = () => {
                 value={comentarioTexto}
                 onChange={(e) => setComentarioTexto(e.target.value)}
                 placeholder="Escribe recomendaciones, diagnóstico breve o indicaciones para el paciente..."
-                className="w-full p-3 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-primary-500"
+                className="w-full p-3 text-xs rounded-xl border border-borde bg-superficie text-texto-fuerte outline-none focus:ring-2 focus:ring-primary-500"
               />
               <p className="text-[10px] text-slate-400 mt-1">
                 Al guardar, el paciente recibirá una notificación automática con tu comentario.
               </p>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-end gap-3 pt-3 border-t border-borde">
               <button
                 type="button"
                 onClick={() => setSelectedCita(null)}
-                className="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300"
+                className="px-4 py-2 text-xs font-semibold rounded-xl border border-borde text-texto-normal"
               >
                 Cerrar
               </button>
@@ -349,7 +349,7 @@ export const DoctorAgendaPage: React.FC = () => {
                 type="button"
                 disabled={savingAction}
                 onClick={() => handleSaveCommentAndState()}
-                className="px-4 py-2 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200"
+                className="px-4 py-2 text-xs font-semibold rounded-xl bg-superficie-elevada hover:bg-superficie-elevada text-texto-fuerte"
               >
                 Solo Guardar Comentario
               </button>

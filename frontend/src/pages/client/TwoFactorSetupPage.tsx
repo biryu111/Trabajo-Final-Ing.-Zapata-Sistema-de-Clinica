@@ -168,16 +168,16 @@ export const TwoFactorSetupPage: React.FC = () => {
       )}
 
       {/* Cabecera Principal */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-sm space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+      <div className="bg-superficie rounded-3xl p-6 sm:p-8 border border-borde shadow-sm space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-borde">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <span className="p-2 rounded-xl bg-emerald-50 text-emerald-600">
                 <KeyRound className="w-6 h-6" />
               </span>
-              <h1 className="text-2xl font-black text-slate-900">Seguridad y Segundo Factor</h1>
+              <h1 className="text-2xl font-black text-texto-fuerte">Seguridad y Segundo Factor</h1>
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-texto-suave">
               Protege tu cuenta agregando una capa adicional de verificación con una aplicación TOTP.
             </p>
           </div>
@@ -189,8 +189,8 @@ export const TwoFactorSetupPage: React.FC = () => {
                 2FA Activado
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-slate-100 text-slate-600 border border-slate-200">
-                <ShieldAlert className="w-4 h-4 text-slate-400" />
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-superficie-elevada text-texto-suave border border-borde">
+                <ShieldAlert className="w-4 h-4 text-texto-suave" />
                 2FA Desactivado
               </span>
             )}
@@ -217,9 +217,9 @@ export const TwoFactorSetupPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-white p-4 rounded-xl border border-emerald-100 font-mono text-sm text-center font-bold text-slate-800">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-superficie p-4 rounded-xl border border-emerald-100 font-mono text-sm text-center font-bold text-texto-fuerte">
               {recoveryCodes.map((code, idx) => (
-                <div key={idx} className="p-2 bg-slate-50 rounded-lg border border-slate-200">
+                <div key={idx} className="p-2 bg-superficie-elevada rounded-lg border border-borde">
                   {code}
                 </div>
               ))}
@@ -229,7 +229,7 @@ export const TwoFactorSetupPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleCopyCodes}
-                className="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center gap-2 shadow-sm"
+                className="px-4 py-2 rounded-xl bg-superficie border border-borde hover:bg-superficie-elevada text-texto-normal text-xs font-bold flex items-center gap-2 shadow-sm"
               >
                 <Copy className="w-4 h-4" />
                 Copiar Códigos
@@ -237,7 +237,7 @@ export const TwoFactorSetupPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleDownloadCodes}
-                className="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center gap-2 shadow-sm"
+                className="px-4 py-2 rounded-xl bg-superficie border border-borde hover:bg-superficie-elevada text-texto-normal text-xs font-bold flex items-center gap-2 shadow-sm"
               >
                 <Download className="w-4 h-4" />
                 Descargar (.txt)
@@ -262,8 +262,8 @@ export const TwoFactorSetupPage: React.FC = () => {
         {/* Caso 1: 2FA Activado */}
         {is2FaEnabled && !recoveryCodes && (
           <div className="space-y-6 pt-2">
-            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-2">
-              <p className="font-bold text-slate-900 text-sm">Tu cuenta está protegida con 2FA</p>
+            <div className="p-5 rounded-2xl bg-superficie-elevada border border-borde text-xs text-texto-suave space-y-2">
+              <p className="font-bold text-texto-fuerte text-sm">Tu cuenta está protegida con 2FA</p>
               <p className="leading-relaxed">
                 Cada vez que inicies sesión en un nuevo dispositivo, se solicitará un código
                 generado por tu aplicación autenticadora.
@@ -274,7 +274,7 @@ export const TwoFactorSetupPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveModal('regenerate')}
-                className="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs flex items-center gap-2 transition-all"
+                className="px-4 py-2.5 rounded-xl border border-borde hover:bg-superficie-elevada text-texto-normal font-bold text-xs flex items-center gap-2 transition-all"
               >
                 <RefreshCw className="w-4 h-4" />
                 Regenerar Códigos de Recuperación
@@ -300,8 +300,8 @@ export const TwoFactorSetupPage: React.FC = () => {
                   <QrCode className="w-8 h-8" />
                 </div>
                 <div className="max-w-md mx-auto space-y-1">
-                  <h3 className="text-lg font-bold text-slate-900">Configura tu aplicación de autenticación</h3>
-                  <p className="text-xs text-slate-500">
+                  <h3 className="text-lg font-bold text-texto-fuerte">Configura tu aplicación de autenticación</h3>
+                  <p className="text-xs text-texto-suave">
                     Compatible con Google Authenticator, Microsoft Authenticator, 1Password, Bitwarden o Authy.
                   </p>
                 </div>
@@ -322,17 +322,17 @@ export const TwoFactorSetupPage: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center pt-2"
               >
-                <div className="flex flex-col items-center p-6 bg-slate-50 rounded-2xl border border-slate-200 text-center space-y-3">
-                  <div className="p-3 bg-white rounded-2xl shadow-sm border border-slate-200">
+                <div className="flex flex-col items-center p-6 bg-superficie-elevada rounded-2xl border border-borde text-center space-y-3">
+                  <div className="p-3 bg-superficie rounded-2xl shadow-sm border border-borde">
                     <img
                       src={setupData.qrCode}
                       alt="Código QR de autenticación TOTP"
                       className="w-48 h-48 object-contain"
                     />
                   </div>
-                  <div className="text-xs text-slate-500 space-y-1">
-                    <p className="font-semibold text-slate-700">¿No puedes escanear el código?</p>
-                    <p className="font-mono bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 select-all font-bold text-slate-800">
+                  <div className="text-xs text-texto-suave space-y-1">
+                    <p className="font-semibold text-texto-normal">¿No puedes escanear el código?</p>
+                    <p className="font-mono bg-superficie px-2.5 py-1.5 rounded-lg border border-borde select-all font-bold text-texto-fuerte">
                       {setupData.secret}
                     </p>
                   </div>
@@ -340,8 +340,8 @@ export const TwoFactorSetupPage: React.FC = () => {
 
                 <div className="space-y-4">
                   <div className="space-y-1">
-                    <h3 className="text-base font-bold text-slate-900">Ingresa el código de 6 dígitos</h3>
-                    <p className="text-xs text-slate-500">
+                    <h3 className="text-base font-bold text-texto-fuerte">Ingresa el código de 6 dígitos</h3>
+                    <p className="text-xs text-texto-suave">
                       Introduce el código generado en tu aplicación para confirmar la vinculación.
                     </p>
                   </div>
@@ -356,7 +356,7 @@ export const TwoFactorSetupPage: React.FC = () => {
                       value={verifyCode}
                       onChange={(e) => setVerifyCode(e.target.value.replace(/\D/g, ''))}
                       placeholder="123456"
-                      className="w-full text-center text-2xl tracking-[0.4em] py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none font-mono transition-all"
+                      className="w-full text-center text-2xl tracking-[0.4em] py-3 rounded-xl border border-borde focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none font-mono transition-all"
                     />
 
                     <button
@@ -390,13 +390,13 @@ export const TwoFactorSetupPage: React.FC = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-4"
+              className="bg-superficie border border-borde rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-4"
             >
               <div className="space-y-1">
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                <h3 className="text-lg font-bold text-texto-fuerte">
                   {activeModal === 'disable' ? 'Desactivar Autenticación 2FA' : 'Regenerar Códigos de Recuperación'}
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-texto-suave">
                   Por seguridad, introduce tu contraseña actual y un código TOTP de tu aplicación.
                 </p>
               </div>
@@ -406,7 +406,7 @@ export const TwoFactorSetupPage: React.FC = () => {
                 className="space-y-3"
               >
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
+                  <label className="block text-xs font-bold text-texto-normal uppercase mb-1">
                     Contraseña Actual
                   </label>
                   <div className="relative">
@@ -416,13 +416,13 @@ export const TwoFactorSetupPage: React.FC = () => {
                       value={modalPassword}
                       onChange={(e) => setModalPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-emerald-500 outline-none text-sm font-mono"
+                      className="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-borde bg-superficie-elevada text-texto-fuerte focus:border-emerald-500 outline-none text-sm font-mono"
                     />
                     <button
                       type="button"
                       onClick={() => setShowModalPassword((prev) => !prev)}
                       aria-label={showModalPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
-                      className="absolute right-3 top-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                      className="absolute right-3 top-3 text-texto-suave hover:text-texto-suave dark:hover:text-slate-200"
                     >
                       {showModalPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -430,7 +430,7 @@ export const TwoFactorSetupPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
+                  <label className="block text-xs font-bold text-texto-normal uppercase mb-1">
                     Código de 6 dígitos
                   </label>
                   <input
@@ -440,7 +440,7 @@ export const TwoFactorSetupPage: React.FC = () => {
                     value={modalTotp}
                     onChange={(e) => setModalTotp(e.target.value.replace(/\D/g, ''))}
                     placeholder="123456"
-                    className="w-full text-center text-xl tracking-widest py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-emerald-500 outline-none font-mono"
+                    className="w-full text-center text-xl tracking-widest py-2.5 rounded-xl border border-borde bg-superficie-elevada text-texto-fuerte focus:border-emerald-500 outline-none font-mono"
                   />
                 </div>
 
@@ -448,7 +448,7 @@ export const TwoFactorSetupPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setActiveModal(null)}
-                    className="px-4 py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
+                    className="px-4 py-2 rounded-xl text-xs font-bold text-texto-suave hover:text-texto-normal dark:hover:text-slate-300"
                   >
                     Cancelar
                   </button>

@@ -65,11 +65,11 @@ export const DoctorPerfilPage: React.FC = () => {
     <div className="max-w-3xl mx-auto px-4 py-8 space-y-6">
       {/* Encabezado */}
       <div>
-        <h1 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+        <h1 className="text-2xl font-black text-texto-fuerte flex items-center gap-2">
           <Stethoscope className="w-7 h-7 text-primary-600" />
           Mi Perfil Profesional Médico
         </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+        <p className="text-sm text-texto-suave mt-1">
           Actualiza tu presentación clínica y avatar visible para los pacientes en la reserva de citas.
         </p>
       </div>
@@ -91,9 +91,9 @@ export const DoctorPerfilPage: React.FC = () => {
         </div>
       )}
 
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 shadow-sm space-y-6">
+      <div className="bg-superficie border border-borde rounded-3xl p-8 shadow-sm space-y-6">
         {/* Datos fijos del doctor */}
-        <div className="flex flex-col sm:flex-row items-center gap-5 p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+        <div className="flex flex-col sm:flex-row items-center gap-5 p-5 rounded-2xl bg-superficie-elevada border border-borde">
           <div className="w-16 h-16 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0 shadow-inner">
             {avatarDisplay.type === 'url' ? (
               <img
@@ -117,7 +117,7 @@ export const DoctorPerfilPage: React.FC = () => {
           </div>
 
           <div className="flex-1 text-center sm:text-left">
-            <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
+            <h3 className="text-lg font-extrabold text-texto-fuerte">
               {doctor?.nombre}
             </h3>
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mt-1">
@@ -125,7 +125,7 @@ export const DoctorPerfilPage: React.FC = () => {
                 <Award className="w-3.5 h-3.5" />
                 {doctor?.especialidad?.nombre || 'Medicina General'}
               </span>
-              <span className="text-xs text-slate-500 dark:text-slate-400">
+              <span className="text-xs text-texto-suave">
                 (Especialidad administrada por el personal de gestión)
               </span>
             </div>
@@ -133,7 +133,7 @@ export const DoctorPerfilPage: React.FC = () => {
         </div>
 
         {/* Selector de Avatar */}
-        <div className="border-t border-b border-slate-100 dark:border-slate-800 py-6">
+        <div className="border-t border-b border-borde py-6">
           <AvatarPicker
             selectedKey={avatarKey}
             selectedUrl={avatarUrl}
@@ -148,7 +148,7 @@ export const DoctorPerfilPage: React.FC = () => {
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
             <div className="flex justify-between items-center mb-1.5">
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+              <label className="block text-xs font-bold uppercase tracking-wider text-texto-normal">
                 Biografía y Trayectoria Profesional
               </label>
               <span className="text-[11px] text-slate-400">
@@ -161,7 +161,7 @@ export const DoctorPerfilPage: React.FC = () => {
               value={biografia}
               onChange={(e) => setBiografia(e.target.value)}
               placeholder="Describe tu formación académica, posgrados, áreas de interés clínico y experiencia profesional para que tus pacientes te conozcan..."
-              className="w-full p-4 text-xs rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-primary-500 leading-relaxed"
+              className="w-full p-4 text-xs rounded-2xl border border-borde bg-superficie text-texto-fuerte outline-none focus:ring-2 focus:ring-primary-500 leading-relaxed"
             />
           </div>
 

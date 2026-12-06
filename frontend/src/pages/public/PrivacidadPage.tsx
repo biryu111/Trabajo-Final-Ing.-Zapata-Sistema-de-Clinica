@@ -8,7 +8,7 @@ export const PrivacidadPage: React.FC = () => {
         <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold rounded-full border border-emerald-300 dark:border-emerald-800">
           Ley N.° 29733 — Protección de Datos Personales en el Perú
         </span>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-texto-fuerte tracking-tight">
           Política de Privacidad y Tratamiento de Datos
         </h1>
         <p className="text-xs text-slate-500">
@@ -23,9 +23,9 @@ export const PrivacidadPage: React.FC = () => {
         </p>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 sm:p-10 shadow-sm space-y-8 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+      <div className="bg-superficie border border-borde rounded-3xl p-8 sm:p-10 shadow-sm space-y-8 text-xs text-texto-normal leading-relaxed">
         <section className="space-y-3">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <h2 className="text-lg font-bold text-texto-fuerte flex items-center gap-2">
             <Database className="w-5 h-5 text-emerald-500" />
             1. Datos Personales que se Recopilan
           </h2>
@@ -40,7 +40,7 @@ export const PrivacidadPage: React.FC = () => {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <h2 className="text-lg font-bold text-texto-fuerte flex items-center gap-2">
             <Lock className="w-5 h-5 text-emerald-500" />
             2. Finalidad del Tratamiento y Base Legal
           </h2>
@@ -50,7 +50,7 @@ export const PrivacidadPage: React.FC = () => {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <h2 className="text-lg font-bold text-texto-fuerte flex items-center gap-2">
             <Server className="w-5 h-5 text-emerald-500" />
             3. Proveedores Técnicos y Terceros Encargados
           </h2>
@@ -58,26 +58,26 @@ export const PrivacidadPage: React.FC = () => {
             El sistema utiliza infraestructura en la nube de proveedores tecnológicos reconocidos internacionalmente bajo estrictos acuerdos de procesamiento seguro:
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+            <div className="p-3 bg-superficie-elevada rounded-xl">
               <strong>Vercel Inc.:</strong> Alojamiento y despliegue del frontend cliente.
             </div>
-            <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+            <div className="p-3 bg-superficie-elevada rounded-xl">
               <strong>Render Services Inc.:</strong> Ejecución del backend API REST en Node.js/NestJS.
             </div>
-            <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+            <div className="p-3 bg-superficie-elevada rounded-xl">
               <strong>Neon Inc.:</strong> Base de datos PostgreSQL serverless gestionada con cifrado en reposo.
             </div>
-            <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+            <div className="p-3 bg-superficie-elevada rounded-xl">
               <strong>Upstash Inc.:</strong> Base de datos Redis en memoria para caché distribuida y rate-limiting.
             </div>
-            <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl sm:col-span-2">
+            <div className="p-3 bg-superficie-elevada rounded-xl sm:col-span-2">
               <strong>Cloudflare Inc.:</strong> Protección de borde DNS, mitigación de ataques DDoS y captcha Cloudflare Turnstile.
             </div>
           </div>
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <h2 className="text-lg font-bold text-texto-fuerte flex items-center gap-2">
             <UserCheck className="w-5 h-5 text-emerald-500" />
             4. Ejercicio de los Derechos ARCO
           </h2>

@@ -189,10 +189,10 @@ export const AdminAnalyticsPage: React.FC = () => {
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={data?.citasPorDia || []}>
-                <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
-                <XAxis dataKey="fecha" tick={{ fontSize: 11 }} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
-                <Tooltip />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--borde)" opacity={0.45} />
+                <XAxis dataKey="fecha" stroke="var(--texto-suave)" tick={{ fill: 'var(--texto-suave)', fontSize: 11 }} />
+                <YAxis allowDecimals={false} stroke="var(--texto-suave)" tick={{ fill: 'var(--texto-suave)', fontSize: 11 }} />
+                <Tooltip contentStyle={{ backgroundColor: 'var(--superficie-solida)', borderColor: 'var(--borde)', borderRadius: '0.75rem', color: 'var(--texto-fuerte)', fontSize: '12px' }} itemStyle={{ color: 'var(--texto-normal)' }} />
                 <Line
                   type="monotone"
                   dataKey="cantidad"
@@ -229,8 +229,8 @@ export const AdminAnalyticsPage: React.FC = () => {
                     <Cell key={`cell-${index}`} fill={DONUT_COLORS[index % DONUT_COLORS.length]} />
                   ))}
                 </Pie>
-                <Tooltip />
-                <Legend iconType="circle" wrapperStyle={{ fontSize: '11px' }} />
+                <Tooltip contentStyle={{ backgroundColor: 'var(--superficie-solida)', borderColor: 'var(--borde)', borderRadius: '0.75rem', color: 'var(--texto-fuerte)', fontSize: '12px' }} itemStyle={{ color: 'var(--texto-normal)' }} />
+                <Legend iconType="circle" wrapperStyle={{ fontSize: '11px', color: 'var(--texto-normal)' }} />
               </PieChart>
             </ResponsiveContainer>
           </div>
@@ -251,10 +251,10 @@ export const AdminAnalyticsPage: React.FC = () => {
                 data={data?.especialidadesMasSolicitadas || []}
                 margin={{ top: 5, right: 30, left: 40, bottom: 5 }}
               >
-                <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
-                <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11 }} />
-                <YAxis dataKey="nombre" type="category" tick={{ fontSize: 11 }} width={120} />
-                <Tooltip />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--borde)" opacity={0.45} />
+                <XAxis type="number" allowDecimals={false} stroke="var(--texto-suave)" tick={{ fill: 'var(--texto-suave)', fontSize: 11 }} />
+                <YAxis dataKey="nombre" type="category" stroke="var(--texto-suave)" tick={{ fill: 'var(--texto-suave)', fontSize: 11 }} width={120} />
+                <Tooltip contentStyle={{ backgroundColor: 'var(--superficie-solida)', borderColor: 'var(--borde)', borderRadius: '0.75rem', color: 'var(--texto-fuerte)', fontSize: '12px' }} itemStyle={{ color: 'var(--texto-normal)' }} />
                 <Bar dataKey="cantidad" name="Consultas" fill="var(--color-primary-500, #10b981)" radius={[0, 8, 8, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -273,10 +273,10 @@ export const AdminAnalyticsPage: React.FC = () => {
                 data={data?.especialidadesMenosSolicitadas || []}
                 margin={{ top: 5, right: 30, left: 40, bottom: 5 }}
               >
-                <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
-                <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11 }} />
-                <YAxis dataKey="nombre" type="category" tick={{ fontSize: 11 }} width={120} />
-                <Tooltip />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--borde)" opacity={0.45} />
+                <XAxis type="number" allowDecimals={false} stroke="var(--texto-suave)" tick={{ fill: 'var(--texto-suave)', fontSize: 11 }} />
+                <YAxis dataKey="nombre" type="category" stroke="var(--texto-suave)" tick={{ fill: 'var(--texto-suave)', fontSize: 11 }} width={120} />
+                <Tooltip contentStyle={{ backgroundColor: 'var(--superficie-solida)', borderColor: 'var(--borde)', borderRadius: '0.75rem', color: 'var(--texto-fuerte)', fontSize: '12px' }} itemStyle={{ color: 'var(--texto-normal)' }} />
                 <Bar dataKey="cantidad" name="Consultas" fill="#f59e0b" radius={[0, 8, 8, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -293,10 +293,10 @@ export const AdminAnalyticsPage: React.FC = () => {
         <div className="h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data?.horariosFrecuentes || []}>
-              <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
-              <XAxis dataKey="hora" tick={{ fontSize: 11 }} />
-              <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
-              <Tooltip />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--borde)" opacity={0.45} />
+              <XAxis dataKey="hora" stroke="var(--texto-suave)" tick={{ fill: 'var(--texto-suave)', fontSize: 11 }} />
+              <YAxis allowDecimals={false} stroke="var(--texto-suave)" tick={{ fill: 'var(--texto-suave)', fontSize: 11 }} />
+              <Tooltip contentStyle={{ backgroundColor: 'var(--superficie-solida)', borderColor: 'var(--borde)', borderRadius: '0.75rem', color: 'var(--texto-fuerte)', fontSize: '12px' }} itemStyle={{ color: 'var(--texto-normal)' }} />
               <Bar dataKey="cantidad" name="Citas por Hora" fill="var(--color-secondary-600, #6366f1)" radius={[8, 8, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
@@ -342,10 +342,10 @@ export const AdminAnalyticsPage: React.FC = () => {
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={data?.nuevosPacientesPorSemana || []}>
-                <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
-                <XAxis dataKey="semana" tick={{ fontSize: 11 }} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
-                <Tooltip />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--borde)" opacity={0.45} />
+                <XAxis dataKey="semana" stroke="var(--texto-suave)" tick={{ fill: 'var(--texto-suave)', fontSize: 11 }} />
+                <YAxis allowDecimals={false} stroke="var(--texto-suave)" tick={{ fill: 'var(--texto-suave)', fontSize: 11 }} />
+                <Tooltip contentStyle={{ backgroundColor: 'var(--superficie-solida)', borderColor: 'var(--borde)', borderRadius: '0.75rem', color: 'var(--texto-fuerte)', fontSize: '12px' }} itemStyle={{ color: 'var(--texto-normal)' }} />
                 <Line
                   type="monotone"
                   dataKey="cantidad"

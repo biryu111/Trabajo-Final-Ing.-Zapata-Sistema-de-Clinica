@@ -44,14 +44,14 @@ export const LibroReclamacionesPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-10 shadow-lg border border-slate-200 dark:border-slate-800">
-            <div className="flex items-center gap-4 mb-6 border-b border-slate-100 dark:border-slate-800 pb-6">
+          <div className="bg-superficie rounded-3xl p-6 sm:p-10 shadow-lg border border-borde">
+            <div className="flex items-center gap-4 mb-6 border-b border-borde pb-6">
               <div className="p-3 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-2xl">
                 <BookOpen className="w-8 h-8" />
               </div>
               <div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Libro de Reclamaciones Virtual</h1>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                <p className="text-xs sm:text-sm text-texto-suave">
                   Hoja de Reclamación N.° LR-2026-DEMO — Ley N.° 29571 / D.S. 011-2011-PCM
                 </p>
               </div>
@@ -62,11 +62,11 @@ export const LibroReclamacionesPage: React.FC = () => {
                 <div className="w-16 h-16 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto">
                   <CheckCircle className="w-10 h-10" />
                 </div>
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">¡Reclamación Demostrativa Registrada!</h2>
-                <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto">
+                <h2 className="text-2xl font-bold text-texto-fuerte">¡Reclamación Demostrativa Registrada!</h2>
+                <p className="text-sm text-texto-normal max-w-md mx-auto">
                   Se ha generado el código simulado de seguimiento: <strong className="font-mono text-emerald-600 dark:text-emerald-400">{codigoReclamo}</strong>.
                 </p>
-                <div className="p-4 bg-slate-100 dark:bg-slate-800/60 rounded-2xl max-w-md mx-auto text-xs text-slate-500 dark:text-slate-400 text-left space-y-1">
+                <div className="p-4 bg-superficie-elevada rounded-2xl max-w-md mx-auto text-xs text-texto-suave text-left space-y-1">
                   <p><strong>Titular:</strong> {formData.nombre}</p>
                   <p><strong>Tipo:</strong> {formData.tipo === 'RECLAMO' ? 'Reclamo (Disconformidad con producto/servicio)' : 'Queja (Malestar respecto a la atención)'}</p>
                   <p><strong>Fecha y hora:</strong> {new Date().toLocaleString()}</p>
@@ -97,12 +97,12 @@ export const LibroReclamacionesPage: React.FC = () => {
                 
                 {/* 1. Identificación del Consumidor */}
                 <div>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white mb-3">
+                  <h3 className="text-base font-bold text-texto-fuerte mb-3">
                     1. Identificación del Usuario o Consumidor
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                      <label className="block text-xs font-medium text-texto-normal mb-1">
                         Nombre Completo *
                       </label>
                       <input
@@ -111,18 +111,18 @@ export const LibroReclamacionesPage: React.FC = () => {
                         value={formData.nombre}
                         onChange={(e) => setFormData({ ...formData, nombre: e.target.value })}
                         placeholder="Ej. Juan Pérez Huamán"
-                        className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                        className="w-full px-3.5 py-2 rounded-xl border border-borde bg-superficie-elevada text-texto-fuerte text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                       />
                     </div>
                     <div className="grid grid-cols-3 gap-2">
                       <div>
-                        <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                        <label className="block text-xs font-medium text-texto-normal mb-1">
                           Tipo Doc.
                         </label>
                         <select
                           value={formData.tipoDoc}
                           onChange={(e) => setFormData({ ...formData, tipoDoc: e.target.value })}
-                          className="w-full px-2 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                          className="w-full px-2 py-2 rounded-xl border border-borde bg-superficie-elevada text-texto-fuerte text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                         >
                           <option value="DNI">DNI</option>
                           <option value="CE">C.E.</option>
@@ -130,7 +130,7 @@ export const LibroReclamacionesPage: React.FC = () => {
                         </select>
                       </div>
                       <div className="col-span-2">
-                        <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                        <label className="block text-xs font-medium text-texto-normal mb-1">
                           N.° de Documento *
                         </label>
                         <input
@@ -139,13 +139,13 @@ export const LibroReclamacionesPage: React.FC = () => {
                           value={formData.numDoc}
                           onChange={(e) => setFormData({ ...formData, numDoc: e.target.value })}
                           placeholder="8 dígitos"
-                          className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                          className="w-full px-3.5 py-2 rounded-xl border border-borde bg-superficie-elevada text-texto-fuerte text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                      <label className="block text-xs font-medium text-texto-normal mb-1">
                         Correo Electrónico (Ficticio para la demo) *
                       </label>
                       <input
@@ -154,11 +154,11 @@ export const LibroReclamacionesPage: React.FC = () => {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="ejemplo@demo.edu.pe"
-                        className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                        className="w-full px-3.5 py-2 rounded-xl border border-borde bg-superficie-elevada text-texto-fuerte text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                      <label className="block text-xs font-medium text-texto-normal mb-1">
                         Teléfono Referencial
                       </label>
                       <input
@@ -166,7 +166,7 @@ export const LibroReclamacionesPage: React.FC = () => {
                         value={formData.telefono}
                         onChange={(e) => setFormData({ ...formData, telefono: e.target.value })}
                         placeholder="999-000-000"
-                        className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                        className="w-full px-3.5 py-2 rounded-xl border border-borde bg-superficie-elevada text-texto-fuerte text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -174,17 +174,17 @@ export const LibroReclamacionesPage: React.FC = () => {
 
                 {/* 2. Detalle de la Reclamación */}
                 <div>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white mb-3">
+                  <h3 className="text-base font-bold text-texto-fuerte mb-3">
                     2. Detalle de la Reclamación
                   </h3>
                   <div className="space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                        <label className="block text-xs font-medium text-texto-normal mb-1">
                           Naturaleza
                         </label>
                         <div className="flex gap-4">
-                          <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300 cursor-pointer">
+                          <label className="flex items-center gap-2 text-sm text-texto-normal cursor-pointer">
                             <input
                               type="radio"
                               name="tipo"
@@ -195,7 +195,7 @@ export const LibroReclamacionesPage: React.FC = () => {
                             />
                             <span>Reclamo (Disconformidad)</span>
                           </label>
-                          <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300 cursor-pointer">
+                          <label className="flex items-center gap-2 text-sm text-texto-normal cursor-pointer">
                             <input
                               type="radio"
                               name="tipo"
@@ -210,13 +210,13 @@ export const LibroReclamacionesPage: React.FC = () => {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                        <label className="block text-xs font-medium text-texto-normal mb-1">
                           Servicio Relacionado
                         </label>
                         <select
                           value={formData.servicio}
                           onChange={(e) => setFormData({ ...formData, servicio: e.target.value })}
-                          className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                          className="w-full px-3.5 py-2 rounded-xl border border-borde bg-superficie-elevada text-texto-fuerte text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                         >
                           <option value="SERVICIO_MEDICO">Consulta Médica Ficticia</option>
                           <option value="PLATAFORMA_WEB">Plataforma Web / Citas</option>
@@ -227,7 +227,7 @@ export const LibroReclamacionesPage: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                      <label className="block text-xs font-medium text-texto-normal mb-1">
                         Detalle del Reclamo o Queja *
                       </label>
                       <textarea
@@ -236,12 +236,12 @@ export const LibroReclamacionesPage: React.FC = () => {
                         value={formData.detalle}
                         onChange={(e) => setFormData({ ...formData, detalle: e.target.value })}
                         placeholder="Describe los hechos de forma clara..."
-                        className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                        className="w-full px-3.5 py-2 rounded-xl border border-borde bg-superficie-elevada text-texto-fuerte text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                      <label className="block text-xs font-medium text-texto-normal mb-1">
                         Pedido Concreto del Usuario *
                       </label>
                       <textarea
@@ -250,23 +250,23 @@ export const LibroReclamacionesPage: React.FC = () => {
                         value={formData.pedido}
                         onChange={(e) => setFormData({ ...formData, pedido: e.target.value })}
                         placeholder="¿Qué solución esperas para este caso simulado?"
-                        className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                        className="w-full px-3.5 py-2 rounded-xl border border-borde bg-superficie-elevada text-texto-fuerte text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* 3. Conformidad Académica */}
-                <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
+                <div className="pt-2 border-t border-borde">
                   <label className="flex items-start gap-3 cursor-pointer">
                     <input
                       type="checkbox"
                       required
                       checked={formData.conformidad}
                       onChange={(e) => setFormData({ ...formData, conformidad: e.target.checked })}
-                      className="mt-1 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300 dark:border-slate-700"
+                      className="mt-1 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-borde"
                     />
-                    <span className="text-xs text-slate-600 dark:text-slate-400">
+                    <span className="text-xs text-texto-suave">
                       Entiendo y acepto que este formulario es parte de una sustentación de tesis / proyecto de grado en la UNSCH, que no envía información a entidades reales y que los datos ingresados no deben ser sensibles.
                     </span>
                   </label>

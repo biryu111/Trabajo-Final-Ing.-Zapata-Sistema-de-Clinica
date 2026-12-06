@@ -487,7 +487,7 @@ export const AsistenteIaPage: React.FC = () => {
           />
           <button
             disabled
-            className="p-3 bg-slate-300 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-2xl cursor-not-allowed"
+            className="p-3 bg-slate-300 dark:bg-slate-800 text-texto-suave rounded-2xl cursor-not-allowed"
           >
             <Send className="w-4 h-4" />
           </button>

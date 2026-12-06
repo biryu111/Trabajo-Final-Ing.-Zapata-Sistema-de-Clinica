@@ -158,7 +158,7 @@ export const PerfilPage: React.FC = () => {
         className="surface-card p-8 rounded-3xl shadow-xl space-y-6"
       >
         {/* Encabezado con avatar actual */}
-        <div className="flex items-center gap-5 border-b border-slate-100 dark:border-slate-800 pb-6">
+        <div className="flex items-center gap-5 border-b border-borde pb-6">
           <div className="w-18 h-18 rounded-full overflow-hidden shadow-inner flex-shrink-0 flex items-center justify-center">
             {avatarDisplay.type === 'url' ? (
               <img
@@ -181,10 +181,10 @@ export const PerfilPage: React.FC = () => {
             )}
           </div>
           <div className="flex-1">
-            <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            <h2 className="text-2xl font-extrabold text-texto-fuerte tracking-tight">
               {user?.nombre}
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">{user?.email}</p>
+            <p className="text-xs text-texto-suave font-medium">{user?.email}</p>
             <div className="flex flex-wrap items-center gap-2 mt-2">
               <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 rounded-lg border border-emerald-200 dark:border-emerald-800">
                 <ShieldCheck className="w-3.5 h-3.5" /> Rol: {user?.rol}
@@ -203,7 +203,7 @@ export const PerfilPage: React.FC = () => {
         </div>
 
         {/* Sección de Selección de Avatar */}
-        <div className="border-b border-slate-100 dark:border-slate-800 pb-6">
+        <div className="border-b border-borde pb-6">
           <AvatarPicker
             selectedKey={avatarKey}
             selectedUrl={avatarUrl}
@@ -234,7 +234,7 @@ export const PerfilPage: React.FC = () => {
           )}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1.5">
+              <label className="block text-xs font-bold text-texto-normal uppercase mb-1.5">
                 Nombre Completo
               </label>
               <div className="relative">
@@ -244,13 +244,13 @@ export const PerfilPage: React.FC = () => {
                   required
                   value={nombre}
                   onChange={(e) => setNombre(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-primary-500"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-borde bg-superficie text-texto-fuerte text-sm outline-none focus:ring-2 focus:ring-primary-500"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1.5">
+              <label className="block text-xs font-bold text-texto-normal uppercase mb-1.5">
                 Teléfono Celular
               </label>
               <div className="relative">
@@ -260,7 +260,7 @@ export const PerfilPage: React.FC = () => {
                   placeholder="+51 987654321"
                   value={telefono}
                   onChange={(e) => setTelefono(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-primary-500"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-borde bg-superficie text-texto-fuerte text-sm outline-none focus:ring-2 focus:ring-primary-500"
                 />
               </div>
             </div>
@@ -275,7 +275,7 @@ export const PerfilPage: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+                <label className="block text-xs font-medium text-texto-suave mb-1">
                   Contraseña Actual
                 </label>
                 <div className="relative">
@@ -284,7 +284,7 @@ export const PerfilPage: React.FC = () => {
                     placeholder="Obligatoria si vas a cambiarla"
                     value={currentPassword}
                     onChange={(e) => setCurrentPassword(e.target.value)}
-                    className="w-full pl-3.5 pr-10 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 text-xs outline-none focus:ring-2 focus:ring-primary-500"
+                    className="w-full pl-3.5 pr-10 py-2 rounded-xl border border-borde bg-superficie text-texto-fuerte  text-xs outline-none focus:ring-2 focus:ring-primary-500"
                   />
                   <button
                     type="button"
@@ -298,7 +298,7 @@ export const PerfilPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+                <label className="block text-xs font-medium text-texto-suave mb-1">
                   Nueva Contraseña
                 </label>
                 <div className="relative">
@@ -307,7 +307,7 @@ export const PerfilPage: React.FC = () => {
                     placeholder="Mínimo 8 car., Mayús, Núm, Símbolo"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-3.5 pr-10 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 text-xs outline-none focus:ring-2 focus:ring-primary-500"
+                    className="w-full pl-3.5 pr-10 py-2 rounded-xl border border-borde bg-superficie text-texto-fuerte  text-xs outline-none focus:ring-2 focus:ring-primary-500"
                   />
                   <button
                     type="button"
@@ -333,8 +333,8 @@ export const PerfilPage: React.FC = () => {
               disabled={saving || !isDirty}
               className={`w-full sm:w-auto px-5 py-2.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
                 isDirty
-                  ? 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-700 shadow-sm cursor-pointer'
-                  : 'border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed opacity-50'
+                  ? 'border-borde bg-superficie-elevada text-texto-fuerte hover:bg-superficie-elevada shadow-sm cursor-pointer'
+                  : 'border-borde text-slate-400 dark:text-slate-600 cursor-not-allowed opacity-50'
               }`}
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -396,18 +396,18 @@ export const PerfilPage: React.FC = () => {
         )}
 
         {/* Acceso a Configuración de Seguridad 2FA */}
-        <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div className="pt-4 border-t border-borde flex items-center justify-between">
           <div>
-            <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200">
+            <h4 className="text-xs font-bold text-texto-fuerte">
               Autenticación de Dos Factores (2FA)
             </h4>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            <p className="text-[11px] text-texto-suave">
               Protege tu cuenta con Google Authenticator o Microsoft Authenticator.
             </p>
           </div>
           <Link
             to="/seguridad/2fa"
-            className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5"
+            className="px-4 py-2 rounded-xl border border-borde text-texto-normal text-xs font-semibold hover:bg-superficie-elevada transition-colors flex items-center gap-1.5"
           >
             <span>Administrar 2FA</span>
             <ExternalLink className="w-3.5 h-3.5" />

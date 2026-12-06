@@ -239,7 +239,7 @@ export const AdminUsuariosPage: React.FC = () => {
         {/* Filtros */}
         <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
           <div className="relative max-w-xs w-full">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+            <Search className="w-4 h-4 text-texto-suave absolute left-3 top-3" />
             <input
               type="text"
               placeholder="Buscar por nombre o correo..."
@@ -248,7 +248,7 @@ export const AdminUsuariosPage: React.FC = () => {
                 setQuery(e.target.value);
                 setPage(1);
               }}
-              className="w-full pl-9 pr-4 py-2 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 rounded-xl text-xs outline-none focus:ring-2 focus:ring-primary-500 text-slate-900 dark:text-white"
+              className="w-full pl-9 pr-4 py-2 border border-borde bg-superficie rounded-xl text-xs outline-none focus:ring-2 focus:ring-primary-500 text-texto-fuerte"
             />
           </div>
 
@@ -269,7 +269,7 @@ export const AdminUsuariosPage: React.FC = () => {
 
           <button
             onClick={fetchUsuarios}
-            className="p-2 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300"
+            className="p-2 border border-borde rounded-xl hover:bg-superficie-elevada text-texto-normal"
           >
             <RefreshCw className="w-4 h-4" />
           </button>
@@ -327,7 +327,7 @@ export const AdminUsuariosPage: React.FC = () => {
                             )}
                           </div>
                           {u.telefono && (
-                            <p className="text-[10px] text-slate-400 font-normal">
+                            <p className="text-[10px] text-texto-suave font-normal">
                               Tel: {u.telefono}
                             </p>
                           )}
@@ -385,7 +385,7 @@ export const AdminUsuariosPage: React.FC = () => {
                             <Shield className="w-3.5 h-3.5" /> Activo
                           </span>
                         ) : (
-                          <span className="text-slate-400 text-xs">Desactivado</span>
+                          <span className="text-texto-suave text-xs">Desactivado</span>
                         )}
                       </td>
 
@@ -436,7 +436,7 @@ export const AdminUsuariosPage: React.FC = () => {
                             onClick={() => handleToggleActivo(u)}
                             className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors ${
                               isCurrent
-                                ? 'opacity-40 cursor-not-allowed border border-slate-200'
+                                ? 'opacity-40 cursor-not-allowed border border-borde'
                                 : u.activo
                                 ? 'bg-rose-50 text-rose-700 hover:bg-rose-100'
                                 : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
@@ -461,7 +461,7 @@ export const AdminUsuariosPage: React.FC = () => {
                           <Link
                             to={`/admin/auditoria?actorId=${u.id}`}
                             title="Ver eventos en auditoría"
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-primary-600 hover:bg-slate-100 transition-colors"
+                            className="p-1.5 rounded-lg text-texto-suave hover:text-primary-600 hover:bg-superficie-elevada transition-colors"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
                           </Link>

@@ -215,28 +215,29 @@ export const AdminGananciasPage: React.FC = () => {
                     </defs>
                     <XAxis
                       dataKey="periodo"
-                      stroke="#94A3B8"
-                      fontSize={11}
+                      stroke="var(--texto-suave)"
+                      tick={{ fill: 'var(--texto-suave)', fontSize: 11 }}
                       tickFormatter={(val) => {
                         const d = new Date(val);
                         return isNaN(d.getTime()) ? val : d.toLocaleDateString('es-PE', { month: 'short', day: 'numeric' });
                       }}
                     />
                     <YAxis
-                      stroke="#94A3B8"
-                      fontSize={11}
+                      stroke="var(--texto-suave)"
+                      tick={{ fill: 'var(--texto-suave)', fontSize: 11 }}
                       tickFormatter={(val) => `S/ ${val}`}
                     />
                     <Tooltip
                       formatter={(value: any) => [`S/ ${Number(value).toFixed(2)}`, 'Total']}
                       labelFormatter={(label) => `Periodo: ${label}`}
                       contentStyle={{
-                        backgroundColor: '#1E293B',
+                        backgroundColor: 'var(--superficie-solida)',
                         borderRadius: '1rem',
-                        border: 'none',
-                        color: '#fff',
+                        borderColor: 'var(--borde)',
+                        color: 'var(--texto-fuerte)',
                         fontSize: '12px',
                       }}
+                      itemStyle={{ color: 'var(--texto-normal)' }}
                     />
                     <Area
                       type="monotone"
@@ -287,18 +288,19 @@ export const AdminGananciasPage: React.FC = () => {
                       <Tooltip
                         formatter={(value: any) => [`S/ ${Number(value).toFixed(2)}`, 'Ingreso']}
                         contentStyle={{
-                          backgroundColor: '#1E293B',
+                          backgroundColor: 'var(--superficie-solida)',
                           borderRadius: '1rem',
-                          border: 'none',
-                          color: '#fff',
+                          borderColor: 'var(--borde)',
+                          color: 'var(--texto-fuerte)',
                           fontSize: '12px',
                         }}
+                        itemStyle={{ color: 'var(--texto-normal)' }}
                       />
-                      <Legend />
+                      <Legend wrapperStyle={{ fontSize: '12px', color: 'var(--texto-normal)' }} />
                     </PieChart>
                   </ResponsiveContainer>
                 ) : (
-                  <div className="h-full flex items-center justify-center text-slate-400 text-sm">
+                  <div className="h-full flex items-center justify-center text-texto-suave text-sm">
                     Sin datos disponibles.
                   </div>
                 )}

@@ -355,7 +355,7 @@ export const AdminNoticiasPage: React.FC = () => {
             <form onSubmit={handleSave} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-texto-normal mb-1">
                     Título Principal
                   </label>
                   <input
@@ -364,18 +364,18 @@ export const AdminNoticiasPage: React.FC = () => {
                     value={titulo}
                     onChange={(e) => setTitulo(e.target.value)}
                     placeholder="Ej. Campaña Gratuita de Descarte"
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-borde bg-superficie text-texto-fuerte"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-texto-normal mb-1">
                     Categoría / Tipo
                   </label>
                   <select
                     value={tipo}
                     onChange={(e) => setTipo(e.target.value as TipoNoticia)}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-borde bg-superficie text-texto-fuerte"
                   >
                     {TIPOS_NOTICIA.map((t) => (
                       <option key={t} value={t}>
@@ -387,7 +387,7 @@ export const AdminNoticiasPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-texto-normal mb-1">
                   Subtítulo / Bajada informativa
                 </label>
                 <input
@@ -395,13 +395,13 @@ export const AdminNoticiasPage: React.FC = () => {
                   value={subtitulo}
                   onChange={(e) => setSubtitulo(e.target.value)}
                   placeholder="Detalles breves para despertar el interés del paciente"
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-borde bg-superficie text-texto-fuerte"
                 />
               </div>
 
               {/* Selector de imágenes predeterminadas o URL */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-texto-normal mb-1.5">
                   Imagen de Fondo (Elige una muestra médica o ingresa URL HTTPS)
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-2">
@@ -413,7 +413,7 @@ export const AdminNoticiasPage: React.FC = () => {
                       className={`p-1 rounded-xl border text-[10px] text-left truncate transition-all ${
                         imagenUrl === img.url
                           ? 'border-primary-600 bg-primary-50 dark:bg-primary-950/40 text-primary-700'
-                          : 'border-slate-200 dark:border-slate-700 text-slate-500'
+                          : 'border-borde text-slate-500'
                       }`}
                     >
                       {img.label}
@@ -426,13 +426,13 @@ export const AdminNoticiasPage: React.FC = () => {
                   value={imagenUrl}
                   onChange={(e) => setImagenUrl(e.target.value)}
                   placeholder="https://ejemplo.com/foto.jpg"
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-borde bg-superficie text-texto-fuerte"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-texto-normal mb-1">
                     Texto del Botón CTA (Opcional)
                   </label>
                   <input
@@ -440,12 +440,12 @@ export const AdminNoticiasPage: React.FC = () => {
                     value={ctaTexto}
                     onChange={(e) => setCtaTexto(e.target.value)}
                     placeholder="Ej. Agendar Ahora"
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-borde bg-superficie text-texto-fuerte"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-texto-normal mb-1">
                     Enlace de Destino (Opcional)
                   </label>
                   <input
@@ -453,7 +453,7 @@ export const AdminNoticiasPage: React.FC = () => {
                     value={ctaEnlace}
                     onChange={(e) => setCtaEnlace(e.target.value)}
                     placeholder="/citas o /doctores"
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-borde bg-superficie text-texto-fuerte"
                   />
                 </div>
               </div>
@@ -477,11 +477,11 @@ export const AdminNoticiasPage: React.FC = () => {
                 </div>
               )}
 
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-borde">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300"
+                  className="px-4 py-2 text-xs font-semibold rounded-xl border border-borde text-texto-normal"
                 >
                   Cancelar
                 </button>

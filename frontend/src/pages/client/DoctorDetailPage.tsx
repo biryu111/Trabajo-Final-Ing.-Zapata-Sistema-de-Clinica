@@ -86,7 +86,7 @@ export const DoctorDetailPage: React.FC = () => {
     return (
       <div className="max-w-xl mx-auto py-16 px-4 text-center space-y-4">
         <AlertCircle className="w-12 h-12 text-rose-500 mx-auto" />
-        <h2 className="text-xl font-bold text-slate-800">Doctor no encontrado</h2>
+        <h2 className="text-xl font-bold text-texto-fuerte">Doctor no encontrado</h2>
         <Link
           to="/cliente/dashboard"
           className="inline-flex items-center gap-2 text-emerald-600 font-bold hover:underline"
@@ -102,14 +102,14 @@ export const DoctorDetailPage: React.FC = () => {
       {/* Botón Volver */}
       <button
         onClick={() => navigate('/cliente/dashboard')}
-        className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-emerald-600 transition-colors"
+        className="inline-flex items-center gap-2 text-sm font-semibold text-texto-suave hover:text-emerald-600 transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>Volver al Catálogo de Especialistas</span>
       </button>
 
       {/* Tarjeta Principal del Doctor */}
-      <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-100 grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+      <div className="bg-superficie rounded-3xl p-6 sm:p-10 shadow-xl border border-borde grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
         <div className="md:col-span-1 flex justify-center">
           <div className="w-48 h-48 sm:w-56 sm:h-56 rounded-3xl bg-emerald-50/60 p-4 border border-emerald-100 flex items-center justify-center">
             <img
@@ -126,32 +126,32 @@ export const DoctorDetailPage: React.FC = () => {
               <Stethoscope className="w-3.5 h-3.5" />
               {doctor.especialidad?.nombre || 'Medicina General'}
             </span>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-texto-fuerte">
               {doctor.nombre}
             </h1>
           </div>
 
-          <p className="text-sm text-slate-600 leading-relaxed">
+          <p className="text-sm text-texto-suave leading-relaxed">
             {doctor.biografia || 'Médico especialista certificado dedicado a la atención integral y personalizada de la salud.'}
           </p>
 
           {/* Horarios de atención habituales */}
           <div className="space-y-2 pt-2">
-            <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-slate-500" /> Días y Horarios Habituales de Atención
+            <h3 className="text-xs font-bold text-texto-suave uppercase tracking-wider flex items-center gap-1.5">
+              <Clock className="w-3.5 h-3.5 text-texto-suave" /> Días y Horarios Habituales de Atención
             </h3>
             <div className="flex flex-wrap gap-2">
               {doctor.horarios && doctor.horarios.length > 0 ? (
                 doctor.horarios.map((h) => (
                   <span
                     key={h.id}
-                    className="px-3 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200"
+                    className="px-3 py-1 rounded-xl bg-superficie-elevada text-texto-normal text-xs font-medium border border-borde"
                   >
                     <strong>{DIAS_SEMANA[h.diaSemana]}:</strong> {h.horaInicio} - {h.horaFin}
                   </span>
                 ))
               ) : (
-                <span className="text-xs text-slate-400">Horarios coordinados por cita previa</span>
+                <span className="text-xs text-texto-suave">Horarios coordinados por cita previa</span>
               )}
             </div>
           </div>
@@ -162,13 +162,13 @@ export const DoctorDetailPage: React.FC = () => {
       <motion.div
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-100 space-y-6"
+        className="bg-superficie rounded-3xl p-6 sm:p-10 shadow-xl border border-borde space-y-6"
       >
-        <div className="border-b border-slate-100 pb-4">
+        <div className="border-b border-borde pb-4">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-600">
             <Sparkles className="w-3.5 h-3.5" /> Disponibilidad en Vivo (Redis Cache-Aside)
           </span>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
+          <h2 className="text-xl sm:text-2xl font-bold text-texto-fuerte mt-1">
             Reserva tu Consulta Médica
           </h2>
         </div>
@@ -176,7 +176,7 @@ export const DoctorDetailPage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Selector de fecha */}
           <div className="space-y-3">
-            <label className="block text-xs font-bold text-slate-700 uppercase">
+            <label className="block text-xs font-bold text-texto-normal uppercase">
               1. Selecciona la Fecha Deseada
             </label>
             <input
@@ -184,9 +184,9 @@ export const DoctorDetailPage: React.FC = () => {
               min={new Date().toISOString().split('T')[0]}
               value={selectedFecha}
               onChange={(e) => setSelectedFecha(e.target.value)}
-              className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-sm font-semibold text-slate-800 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+              className="w-full px-4 py-3 rounded-2xl border border-borde text-sm font-semibold text-texto-fuerte outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
             />
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-texto-suave">
               Los turnos se actualizan automáticamente según la disponibilidad de la base de datos y la caché en memoria.
             </p>
           </div>
@@ -194,7 +194,7 @@ export const DoctorDetailPage: React.FC = () => {
           {/* Slots disponibles */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <label className="block text-xs font-bold text-slate-700 uppercase">
+              <label className="block text-xs font-bold text-texto-normal uppercase">
                 2. Horarios del Día ({selectedFecha})
               </label>
               {loadingSlots && <Loader2 className="w-4 h-4 text-emerald-600 animate-spin" />}
@@ -203,7 +203,7 @@ export const DoctorDetailPage: React.FC = () => {
             {loadingSlots ? (
               <div className="grid grid-cols-3 gap-2">
                 {[1, 2, 3, 4, 5, 6].map((i) => (
-                  <div key={i} className="h-10 bg-slate-100 rounded-xl animate-pulse"></div>
+                  <div key={i} className="h-10 bg-superficie-elevada rounded-xl animate-pulse"></div>
                 ))}
               </div>
             ) : slots.length === 0 ? (
@@ -219,10 +219,10 @@ export const DoctorDetailPage: React.FC = () => {
                     onClick={() => setSelectedSlot(slot)}
                     className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition-all ${
                       !slot.disponible
-                        ? 'bg-slate-100 text-slate-400 border-slate-200 line-through cursor-not-allowed'
+                        ? 'bg-superficie-elevada text-texto-suave border-borde line-through cursor-not-allowed'
                         : selectedSlot?.horaInicio === slot.horaInicio
                         ? 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-500/30'
-                        : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-400 hover:bg-emerald-50'
+                        : 'bg-superficie text-texto-normal border-borde hover:border-emerald-400 hover:bg-emerald-50'
                     }`}
                   >
                     {slot.horaInicio}
@@ -235,7 +235,7 @@ export const DoctorDetailPage: React.FC = () => {
 
         {/* Botón de Confirmación */}
         {selectedSlot && (
-          <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="pt-4 border-t border-borde flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="text-xs text-emerald-900 bg-emerald-50 px-4 py-2.5 rounded-2xl border border-emerald-200 flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>

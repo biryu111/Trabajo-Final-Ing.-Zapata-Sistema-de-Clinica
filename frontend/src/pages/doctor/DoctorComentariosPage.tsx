@@ -27,18 +27,18 @@ export const DoctorComentariosPage: React.FC = () => {
       {/* Encabezado */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+          <h1 className="text-2xl font-black text-texto-fuerte flex items-center gap-2">
             <HeartHandshake className="w-7 h-7 text-primary-600" />
             Opiniones de Pacientes (Trato Médico)
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          <p className="text-sm text-texto-suave mt-1">
             Comentarios constructivos y retroalimentación recibida de pacientes atendidos.
           </p>
         </div>
 
         <button
           onClick={loadComentarios}
-          className="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 self-start sm:self-auto flex items-center gap-2 text-xs font-semibold"
+          className="p-2.5 rounded-xl border border-borde text-texto-normal hover:bg-superficie-elevada self-start sm:self-auto flex items-center gap-2 text-xs font-semibold"
         >
           <RefreshCw className="w-4 h-4" />
           <span>Actualizar</span>
@@ -58,9 +58,9 @@ export const DoctorComentariosPage: React.FC = () => {
         {loading ? (
           <div className="p-12 text-center text-sm text-slate-500">Cargando comentarios...</div>
         ) : comentarios.length === 0 ? (
-          <div className="p-16 text-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl text-slate-400 text-sm">
-            <MessageSquare className="w-12 h-12 mx-auto text-slate-300 dark:text-slate-700 mb-3" />
-            <p className="font-semibold text-slate-700 dark:text-slate-300">
+          <div className="p-16 text-center bg-superficie border border-borde rounded-3xl text-slate-400 text-sm">
+            <MessageSquare className="w-12 h-12 mx-auto text-texto-suave opacity-50 mb-3" />
+            <p className="font-semibold text-texto-normal">
               Aún no has recibido comentarios de trato médico.
             </p>
             <p className="text-xs text-slate-400 mt-1">
@@ -71,7 +71,7 @@ export const DoctorComentariosPage: React.FC = () => {
           comentarios.map((item) => (
             <div
               key={item.id}
-              className="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm space-y-3"
+              className="p-5 bg-superficie border border-borde rounded-3xl shadow-sm space-y-3"
             >
               <div className="flex items-center justify-between">
                 <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
@@ -86,7 +86,7 @@ export const DoctorComentariosPage: React.FC = () => {
                 </span>
               </div>
 
-              <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed italic bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-100 dark:border-slate-800">
+              <p className="text-sm text-texto-normal leading-relaxed italic bg-superficie-elevada p-4 rounded-2xl border border-borde">
                 "{item.mensaje}"
               </p>
             </div>

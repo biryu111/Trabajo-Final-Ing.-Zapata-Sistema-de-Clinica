@@ -99,12 +99,12 @@ export const VerificarCorreoPage: React.FC = () => {
   if (!email) {
     return (
       <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
-        <div className="max-w-md w-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md rounded-3xl shadow-xl border border-primary-200/50 dark:border-primary-800/40 p-8 text-center space-y-4">
+        <div className="max-w-md w-full bg-superficie backdrop-blur-md rounded-3xl shadow-xl border border-primary-200/50 dark:border-primary-800/40 p-8 text-center space-y-4">
           <AlertCircle className="w-12 h-12 text-amber-500 mx-auto" />
-          <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
+          <h2 className="text-xl font-extrabold text-texto-fuerte">
             Correo no especificado
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-texto-suave">
             Para verificar tu cuenta, primero regístrate o inicia sesión con tu correo electrónico.
           </p>
           <div className="flex justify-center gap-3 pt-2">
@@ -116,7 +116,7 @@ export const VerificarCorreoPage: React.FC = () => {
             </Link>
             <Link
               to="/login"
-              className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+              className="px-4 py-2.5 rounded-xl border border-borde text-texto-normal text-xs font-bold hover:bg-superficie-elevada transition-colors"
             >
               Iniciar Sesión
             </Link>
@@ -131,22 +131,22 @@ export const VerificarCorreoPage: React.FC = () => {
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        className="max-w-md w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-3xl shadow-xl border border-primary-200/50 dark:border-primary-800/40 p-8 space-y-6"
+        className="max-w-md w-full bg-superficie-elevada backdrop-blur-md rounded-3xl shadow-xl border border-primary-200/50 dark:border-primary-800/40 p-8 space-y-6"
       >
         <div className="text-center space-y-2">
           <div className="w-14 h-14 rounded-2xl bg-primary-100 dark:bg-primary-950/70 text-primary-600 dark:text-primary-400 flex items-center justify-center mx-auto">
             <MailCheck className="w-7 h-7" />
           </div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-2xl font-extrabold text-texto-fuerte tracking-tight">
             Verifica tu correo electrónico
           </h1>
-          <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="text-xs text-texto-normal leading-relaxed">
             Enviamos un código de 6 dígitos a{' '}
             <span className="font-bold text-primary-700 dark:text-primary-300" data-testid="masked-email">
               {enmascararCorreo(email)}
             </span>
           </p>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+          <p className="text-[11px] text-texto-suave">
             Revisa también tu carpeta de spam o correo no deseado. El código vence en 15 minutos.
           </p>
         </div>
@@ -190,7 +190,7 @@ export const VerificarCorreoPage: React.FC = () => {
           </button>
         </form>
 
-        <div className="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <div className="space-y-3 pt-2 border-t border-borde">
           {cooldown === 0 && (
             <div className="flex justify-center">
               <TurnstileWidget

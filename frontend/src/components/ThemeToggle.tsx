@@ -15,7 +15,7 @@ export const ThemeToggle: React.FC<{ className?: string }> = ({ className = '' }
       className={`relative p-2 rounded-2xl border transition-colors duration-200 flex items-center justify-center ${
         theme === 'dark'
           ? 'bg-slate-800/80 border-slate-700/80 text-amber-300 hover:bg-slate-700/80 hover:text-amber-200'
-          : 'bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200 hover:text-slate-900'
+          : 'bg-superficie-elevada border-borde text-texto-normal hover:bg-superficie-elevada hover:text-texto-fuerte'
       } ${className}`}
     >
       <motion.div

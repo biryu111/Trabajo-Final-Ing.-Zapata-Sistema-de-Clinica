@@ -193,12 +193,12 @@ export const AdminDoctoresPage: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-borde pb-6">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-3xl font-extrabold text-texto-fuerte tracking-tight">
             Gestión de Doctores
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-texto-suave">
             Administra el personal médico, especialidades y vinculación de cuentas de acceso para el portal médico.
           </p>
         </div>
@@ -206,7 +206,7 @@ export const AdminDoctoresPage: React.FC = () => {
         <div className="flex gap-3">
           <button
             onClick={() => setShowEspModal(true)}
-            className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold text-xs flex items-center gap-1.5"
+            className="px-4 py-2.5 rounded-xl border border-borde text-texto-normal hover:bg-superficie-elevada font-bold text-xs flex items-center gap-1.5"
           >
             <Plus className="w-4 h-4" /> Nueva Especialidad
           </button>
@@ -225,10 +225,10 @@ export const AdminDoctoresPage: React.FC = () => {
       {loading ? (
         <div className="h-64 bg-slate-200 dark:bg-slate-800 rounded-3xl animate-pulse"></div>
       ) : (
-        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-md overflow-hidden">
+        <div className="bg-superficie rounded-3xl border border-borde shadow-md overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm text-slate-600 dark:text-slate-300">
-              <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-100 dark:border-slate-800 text-xs uppercase font-extrabold text-slate-700 dark:text-slate-200">
+            <table className="w-full text-left text-sm text-texto-normal">
+              <thead className="bg-superficie-elevada border-b border-borde text-xs uppercase font-extrabold text-texto-normal">
                 <tr>
                   <th className="px-6 py-4">Doctor</th>
                   <th className="px-6 py-4">Especialidad</th>
@@ -238,14 +238,14 @@ export const AdminDoctoresPage: React.FC = () => {
                   <th className="px-6 py-4 text-right">Acciones</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-borde">
                 {doctores.map((doc) => (
                   <tr
                     key={doc.id}
                     data-testid={`row-doctor-${doc.id}`}
-                    className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors"
+                    className="hover:bg-superficie-elevada transition-colors"
                   >
-                    <td className="px-6 py-4 font-bold text-slate-900 dark:text-white flex items-center gap-3">
+                    <td className="px-6 py-4 font-bold text-texto-fuerte flex items-center gap-3">
                       <div className="w-9 h-9 rounded-xl bg-primary-50 dark:bg-primary-950 text-primary-600 dark:text-primary-400 flex items-center justify-center font-bold text-sm">
                         <Stethoscope className="w-5 h-5" />
                       </div>
@@ -292,7 +292,7 @@ export const AdminDoctoresPage: React.FC = () => {
 
                     <td className="px-6 py-4 text-xs">
                       {doc.horarios && doc.horarios.length > 0 ? (
-                        <span className="flex items-center gap-1 text-slate-600 dark:text-slate-400 font-medium">
+                        <span className="flex items-center gap-1 text-texto-suave font-medium">
                           <Calendar className="w-3.5 h-3.5 text-amber-500" />{' '}
                           {doc.horarios.length} turnos configurados
                         </span>
@@ -339,10 +339,10 @@ export const AdminDoctoresPage: React.FC = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-100 dark:border-slate-800 max-w-md w-full p-6 space-y-5"
+              className="bg-superficie rounded-3xl shadow-2xl border border-borde max-w-md w-full p-6 space-y-5"
             >
-              <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
-                <h3 className="font-extrabold text-base text-slate-900 dark:text-white flex items-center gap-2">
+              <div className="flex justify-between items-center border-b border-borde pb-3">
+                <h3 className="font-extrabold text-base text-texto-fuerte flex items-center gap-2">
                   <LinkIcon className="w-4 h-4 text-primary-600" />
                   Vincular Cuenta a {vincularModal.doctor?.nombre}
                 </h3>
@@ -355,13 +355,13 @@ export const AdminDoctoresPage: React.FC = () => {
                 </button>
               </div>
 
-              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              <p className="text-xs text-texto-suave leading-relaxed">
                 Selecciona la cuenta de usuario registrada que operará como este doctor. Al vincularla, su rol se actualizará automáticamente a <strong>DOCTOR</strong> para que pueda ingresar al panel <code>/doctor/agenda</code>.
               </p>
 
               <form onSubmit={handleConfirmVincular} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
+                  <label className="block text-xs font-bold text-texto-normal uppercase mb-1">
                     Seleccionar Usuario
                   </label>
                   <select
@@ -373,7 +373,7 @@ export const AdminDoctoresPage: React.FC = () => {
                         selectedUserId: e.target.value,
                       }))
                     }
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-primary-500"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-borde bg-superficie text-texto-fuerte outline-none focus:ring-2 focus:ring-primary-500"
                   >
                     <option value="">-- Elige un usuario registrado --</option>
                     {usuariosDisponibles
@@ -422,10 +422,10 @@ export const AdminDoctoresPage: React.FC = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-100 dark:border-slate-800 max-w-md w-full p-6 space-y-6"
+              className="bg-superficie rounded-3xl shadow-2xl border border-borde max-w-md w-full p-6 space-y-6"
             >
-              <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
-                <h3 className="font-extrabold text-lg text-slate-900 dark:text-white">
+              <div className="flex justify-between items-center border-b border-borde pb-3">
+                <h3 className="font-extrabold text-lg text-texto-fuerte">
                   Registrar Doctor
                 </h3>
                 <button onClick={() => setShowDoctorModal(false)}>
@@ -435,7 +435,7 @@ export const AdminDoctoresPage: React.FC = () => {
 
               <form onSubmit={handleCreateDoctor} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
+                  <label className="block text-xs font-bold text-texto-normal uppercase mb-1">
                     Nombre
                   </label>
                   <input
@@ -445,19 +445,19 @@ export const AdminDoctoresPage: React.FC = () => {
                     value={nombreDoc}
                     onChange={(e) => setNombreDoc(e.target.value)}
                     placeholder="Ej. Dr. Andrés Caso"
-                    className="w-full px-4 py-2.5 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary-500"
+                    className="w-full px-4 py-2.5 border border-borde bg-superficie-elevada text-texto-fuerte rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
+                  <label className="block text-xs font-bold text-texto-normal uppercase mb-1">
                     Especialidad
                   </label>
                   <select
                     data-testid="select-doctor-especialidad"
                     value={especialidadIdDoc}
                     onChange={(e) => setEspecialidadIdDoc(e.target.value)}
-                    className="w-full px-4 py-2.5 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary-500"
+                    className="w-full px-4 py-2.5 border border-borde bg-superficie-elevada text-texto-fuerte rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary-500"
                   >
                     {especialidades.map((e) => (
                       <option key={e.id} value={e.id}>
@@ -468,7 +468,7 @@ export const AdminDoctoresPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
+                  <label className="block text-xs font-bold text-texto-normal uppercase mb-1">
                     Biografía
                   </label>
                   <textarea
@@ -476,7 +476,7 @@ export const AdminDoctoresPage: React.FC = () => {
                     value={biografiaDoc}
                     onChange={(e) => setBiografiaDoc(e.target.value)}
                     rows={3}
-                    className="w-full px-4 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary-500"
+                    className="w-full px-4 py-2 border border-borde bg-superficie-elevada text-texto-fuerte rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary-500"
                   />
                 </div>
 
@@ -511,10 +511,10 @@ export const AdminDoctoresPage: React.FC = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-100 dark:border-slate-800 max-w-md w-full p-6 space-y-6"
+              className="bg-superficie rounded-3xl shadow-2xl border border-borde max-w-md w-full p-6 space-y-6"
             >
-              <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
-                <h3 className="font-extrabold text-lg text-slate-900 dark:text-white">
+              <div className="flex justify-between items-center border-b border-borde pb-3">
+                <h3 className="font-extrabold text-lg text-texto-fuerte">
                   Nueva Especialidad
                 </h3>
                 <button onClick={() => setShowEspModal(false)}>
@@ -524,7 +524,7 @@ export const AdminDoctoresPage: React.FC = () => {
 
               <form onSubmit={handleCreateEspecialidad} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
+                  <label className="block text-xs font-bold text-texto-normal uppercase mb-1">
                     Nombre
                   </label>
                   <input
@@ -533,19 +533,19 @@ export const AdminDoctoresPage: React.FC = () => {
                     value={nombreEsp}
                     onChange={(e) => setNombreEsp(e.target.value)}
                     placeholder="Ej. Oftalmología"
-                    className="w-full px-4 py-2.5 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary-500"
+                    className="w-full px-4 py-2.5 border border-borde bg-superficie-elevada text-texto-fuerte rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
+                  <label className="block text-xs font-bold text-texto-normal uppercase mb-1">
                     Descripción
                   </label>
                   <textarea
                     value={descripcionEsp}
                     onChange={(e) => setDescripcionEsp(e.target.value)}
                     rows={3}
-                    className="w-full px-4 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary-500"
+                    className="w-full px-4 py-2 border border-borde bg-superficie-elevada text-texto-fuerte rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary-500"
                   />
                 </div>
 

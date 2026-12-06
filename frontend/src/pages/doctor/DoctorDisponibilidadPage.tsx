@@ -118,11 +118,11 @@ export const DoctorDisponibilidadPage: React.FC = () => {
     <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
       {/* Encabezado */}
       <div>
-        <h1 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+        <h1 className="text-2xl font-black text-texto-fuerte flex items-center gap-2">
           <Clock className="w-7 h-7 text-primary-600" />
           Mi Disponibilidad y Días No Laborables
         </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+        <p className="text-sm text-texto-suave mt-1">
           Configura tus franjas horarias semanales de atención y bloquea días específicos por vacaciones, descansos o guardias.
         </p>
       </div>
@@ -147,8 +147,8 @@ export const DoctorDisponibilidadPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* SECCIÓN 1: HORARIOS SEMANALES */}
         <div className="space-y-6">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-4">
+          <div className="bg-superficie border border-borde rounded-3xl p-6 shadow-sm">
+            <h2 className="text-base font-bold text-texto-fuerte flex items-center gap-2 mb-4">
               <Clock className="w-5 h-5 text-primary-600" />
               Turnos de Atención Semanales
             </h2>
@@ -156,13 +156,13 @@ export const DoctorDisponibilidadPage: React.FC = () => {
             <form onSubmit={handleCrearHorario} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-texto-normal mb-1">
                     Día
                   </label>
                   <select
                     value={diaSemana}
                     onChange={(e) => setDiaSemana(Number(e.target.value))}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-borde bg-superficie text-texto-fuerte"
                   >
                     {DIAS_SEMANA.map((d) => (
                       <option key={d.id} value={d.id}>
@@ -173,7 +173,7 @@ export const DoctorDisponibilidadPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-texto-normal mb-1">
                     Hora Inicio
                   </label>
                   <input
@@ -181,12 +181,12 @@ export const DoctorDisponibilidadPage: React.FC = () => {
                     required
                     value={horaInicio}
                     onChange={(e) => setHoraInicio(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-borde bg-superficie text-texto-fuerte"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-texto-normal mb-1">
                     Hora Fin
                   </label>
                   <input
@@ -194,7 +194,7 @@ export const DoctorDisponibilidadPage: React.FC = () => {
                     required
                     value={horaFin}
                     onChange={(e) => setHoraFin(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-borde bg-superficie text-texto-fuerte"
                   />
                 </div>
               </div>
@@ -209,7 +209,7 @@ export const DoctorDisponibilidadPage: React.FC = () => {
             </form>
 
             {/* Lista de horarios */}
-            <div className="mt-6 divide-y divide-slate-100 dark:divide-slate-800 border-t border-slate-100 dark:border-slate-800 pt-4">
+            <div className="mt-6 divide-y divide-borde border-t border-borde pt-4">
               {horarios.length === 0 ? (
                 <p className="text-xs text-slate-400 text-center py-4">
                   No tienes horarios configurados todavía.
@@ -223,10 +223,10 @@ export const DoctorDisponibilidadPage: React.FC = () => {
                       className="py-2.5 flex items-center justify-between text-xs"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-slate-800 dark:text-slate-200 w-20">
+                        <span className="font-bold text-texto-fuerte w-20">
                           {diaObj?.nombre}:
                         </span>
-                        <span className="text-slate-600 dark:text-slate-400">
+                        <span className="text-texto-suave">
                           {h.horaInicio} - {h.horaFin}
                         </span>
                       </div>
@@ -254,15 +254,15 @@ export const DoctorDisponibilidadPage: React.FC = () => {
 
         {/* SECCIÓN 2: BLOQUEOS DE DÍAS (VACACIONES / LICENCIA) */}
         <div className="space-y-6">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-4">
+          <div className="bg-superficie border border-borde rounded-3xl p-6 shadow-sm">
+            <h2 className="text-base font-bold text-texto-fuerte flex items-center gap-2 mb-4">
               <CalendarX className="w-5 h-5 text-rose-500" />
               Bloqueo de Días Completos
             </h2>
 
             <form onSubmit={handleCrearBloqueo} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-texto-normal mb-1">
                   Fecha a Bloquear
                 </label>
                 <input
@@ -271,12 +271,12 @@ export const DoctorDisponibilidadPage: React.FC = () => {
                   value={fechaBloqueo}
                   min={new Date().toISOString().split('T')[0]}
                   onChange={(e) => setFechaBloqueo(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-borde bg-superficie text-texto-fuerte"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-texto-normal mb-1">
                   Motivo (opcional)
                 </label>
                 <input
@@ -284,7 +284,7 @@ export const DoctorDisponibilidadPage: React.FC = () => {
                   placeholder="Ej. Vacaciones, Congreso médico, Guardia nocturna previa..."
                   value={motivoBloqueo}
                   onChange={(e) => setMotivoBloqueo(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-borde bg-superficie text-texto-fuerte"
                 />
               </div>
 
@@ -298,7 +298,7 @@ export const DoctorDisponibilidadPage: React.FC = () => {
             </form>
 
             {/* Lista de bloqueos */}
-            <div className="mt-6 divide-y divide-slate-100 dark:divide-slate-800 border-t border-slate-100 dark:border-slate-800 pt-4">
+            <div className="mt-6 divide-y divide-borde border-t border-borde pt-4">
               {bloqueos.length === 0 ? (
                 <p className="text-xs text-slate-400 text-center py-4">
                   No tienes días bloqueados actualmente.
@@ -310,7 +310,7 @@ export const DoctorDisponibilidadPage: React.FC = () => {
                     className="py-2.5 flex items-center justify-between text-xs"
                   >
                     <div>
-                      <p className="font-bold text-slate-800 dark:text-slate-200">
+                      <p className="font-bold text-texto-fuerte">
                         {new Date(b.fecha).toLocaleDateString('es-PE', {
                           weekday: 'long',
                           day: '2-digit',
