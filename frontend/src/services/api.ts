@@ -262,9 +262,9 @@ export const sugerenciasApi = {
     fecha?: string;
     page?: number;
     limit?: number;
-  }) => api.get<{ data: Sugerencia[]; meta: any }>('/admin/sugerencias', { params }).then((res) => res.data),
+  }) => api.get<Sugerencia[]>('/sugerencias/admin', { params }).then((res) => res.data),
   eliminarSugerenciaAdmin: (id: string) =>
-    api.delete<{ message: string; sugerencia: Sugerencia }>(`/admin/sugerencias/${id}`).then((res) => res.data),
+    api.delete<{ message: string }>(`/sugerencias/admin/${id}`).then((res) => res.data),
 };
 
 // Noticias / Carrusel

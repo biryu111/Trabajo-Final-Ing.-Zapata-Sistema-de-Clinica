@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import axios from 'axios';
 import { sugerenciasApi, doctorsApi } from '../../services/api';
-import { Sugerencia, Doctor, CategoriaSugerencia } from '../../types';
+import { Sugerencia, Doctor } from '../../types';
 import {
   MessageSquare,
   Filter,
@@ -14,6 +15,18 @@ import {
 } from 'lucide-react';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
 
+const getLoadErrorMessage = (error: unknown) => {
+  if (!axios.isAxiosError<{ message?: string; error?: { message?: string } }>(error)) {
+    return 'No se pudieron cargar las sugerencias. Intenta actualizar.';
+  }
+
+  return (
+    error.response?.data?.message ||
+    error.response?.data?.error?.message ||
+    'No se pudieron cargar las sugerencias. Intenta actualizar.'
+  );
+};
+
 export const AdminSugerenciasPage: React.FC = () => {
   const [sugerencias, setSugerencias] = useState<Sugerencia[]>([]);
   const [doctores, setDoctores] = useState<Doctor[]>([]);
@@ -24,6 +37,8 @@ export const AdminSugerenciasPage: React.FC = () => {
   const [total, setTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [doctorLoadError, setDoctorLoadError] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   const [deleteConfirm, setDeleteConfirm] = useState<{ open: boolean; id: string; text: string }>({
@@ -35,7 +50,10 @@ export const AdminSugerenciasPage: React.FC = () => {
   const loadData = async () => {
     try {
       setLoading(true);
-      const [sugRes, docRes] = await Promise.all([
+      setLoadError(null);
+      setDoctorLoadError(null);
+
+      const [sugRes, docRes] = await Promise.allSettled([
         sugerenciasApi.getSugerenciasAdmin({
           categoria: categoria || undefined,
           doctorId: doctorId || undefined,
@@ -45,12 +63,28 @@ export const AdminSugerenciasPage: React.FC = () => {
         }),
         doctorsApi.getDoctores(),
       ]);
-      setSugerencias(sugRes.data);
-      setTotal(sugRes.meta.total);
-      setTotalPages(sugRes.meta.totalPages);
-      setDoctores(docRes);
+
+      if (sugRes.status === 'rejected') {
+        throw sugRes.reason;
+      }
+
+      setSugerencias(sugRes.value);
+      setTotal(sugRes.value.length);
+      setTotalPages(1);
+
+      if (docRes.status === 'fulfilled') {
+        setDoctores(docRes.value);
+      } else {
+        console.error(docRes.reason);
+        setDoctores([]);
+        setDoctorLoadError('No se pudo cargar la lista de doctores; puedes seguir revisando todas las sugerencias.');
+      }
     } catch (err) {
       console.error(err);
+      setSugerencias([]);
+      setTotal(0);
+      setTotalPages(1);
+      setLoadError(getLoadErrorMessage(err));
     } finally {
       setLoading(false);
     }
@@ -160,6 +194,11 @@ export const AdminSugerenciasPage: React.FC = () => {
             ))}
           </select>
         </div>
+        {doctorLoadError && (
+          <p role="status" className="text-amber-700 dark:text-amber-300">
+            {doctorLoadError}
+          </p>
+        )}
 
         <div className="flex items-center gap-2">
           <label className="text-texto-suave font-medium">Fecha:</label>
@@ -193,6 +232,10 @@ export const AdminSugerenciasPage: React.FC = () => {
       <div className="surface-card rounded-3xl overflow-hidden shadow-sm">
         {loading ? (
           <div className="p-12 text-center text-sm text-texto-suave">Cargando sugerencias...</div>
+        ) : loadError ? (
+          <div role="alert" className="p-12 text-center text-sm text-rose-700 dark:text-rose-300">
+            {loadError}
+          </div>
         ) : sugerencias.length === 0 ? (
           <div className="p-16 text-center text-texto-suave">
             <MessageSquare className="w-12 h-12 mx-auto text-texto-suave opacity-60 mb-3" />
