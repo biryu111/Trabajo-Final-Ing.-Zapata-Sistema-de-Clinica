@@ -101,7 +101,8 @@ export const LoginPage: React.FC = () => {
         navigate('/cliente/dashboard');
       }
     } catch (err: any) {
-      // Reiniciar Turnstile tras cualquier error del servidor (el token ya se consumió)
+      // Limpiar la contraseña fallida y reiniciar Turnstile tras cualquier error del servidor
+      setPassword('');
       setTurnstileToken('');
       turnstileRef.current?.reset();
 

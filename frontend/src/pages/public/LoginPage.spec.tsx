@@ -193,6 +193,7 @@ describe('LoginPage (Form Component Test)', () => {
 
     await waitFor(() => {
       expect(resetMock).toHaveBeenCalledWith('login-widget-1');
+      expect(passwordInput).toHaveValue('');
       expect(screen.getByTestId('turnstile-reverify-notice')).toHaveTextContent(
         'Verifica de nuevo que eres humano',
       );
