@@ -17,7 +17,12 @@ import { ApiTags, ApiOperation, ApiQuery, ApiBearerAuth } from '@nestjs/swagger'
 import { Request } from 'express';
 import { AdminService } from './admin.service';
 import { CambiosTemporalesService } from '../cambios-temporales/cambios-temporales.service';
-import { CambiarRolDto, VincularDoctorDto, MantenimientoDto } from './admin.dto';
+import {
+  CambiarRolDto,
+  VincularDoctorDto,
+  MantenimientoDto,
+  FinalizarBorradosDto,
+} from './admin.dto';
 import { AuthGuard } from '../common/guards/auth.guard';
 import { RolesGuard } from '../common/guards/roles.guard';
 import { RequireMfaGuard } from '../common/guards/require-mfa.guard';
@@ -198,6 +203,20 @@ export class AdminController {
   @ApiOperation({ summary: 'Listar cambios reversibles dentro de la ventana de 10 minutos' })
   async getCambiosTemporales() {
     return this.cambiosTemporalesService.getVigentes();
+  }
+
+  @Post('admin/cambios-temporales/finalizar')
+  @ApiBearerAuth()
+  @UseGuards(AuthGuard, RolesGuard, RequireMfaGuard)
+  @Roles('ADMIN')
+  @ApiOperation({ summary: 'Consolidar borrados lógicos de usuarios antes de que expire la ventana de reversión' })
+  async finalizarBorradosTemporales(
+    @Body() dto: FinalizarBorradosDto,
+    @GetUser('id') adminId: string,
+    @Req() req: Request,
+  ) {
+    const ip = getClientIp(req);
+    return this.cambiosTemporalesService.finalizarBorradosUsuarios(dto.ids, adminId, ip);
   }
 
   @Post('admin/cambios-temporales/:id/deshacer')

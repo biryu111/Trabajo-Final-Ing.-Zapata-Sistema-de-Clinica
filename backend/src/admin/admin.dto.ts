@@ -5,6 +5,10 @@ import {
   IsBoolean,
   IsUUID,
   MinLength,
+  IsArray,
+  ArrayMinSize,
+  ArrayMaxSize,
+  ArrayUnique,
 } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 import { Rol } from '@prisma/client';
@@ -38,4 +42,18 @@ export class MantenimientoDto {
   @IsOptional()
   @IsString()
   mensaje?: string;
+}
+
+export class FinalizarBorradosDto {
+  @ApiProperty({
+    description: 'IDs de cambios USUARIO_ELIMINADO que se consolidarán sin esperar la ventana de reversión',
+    type: [String],
+    maxItems: 100,
+  })
+  @IsArray()
+  @ArrayMinSize(1, { message: 'Selecciona al menos un borrado de usuario.' })
+  @ArrayMaxSize(100, { message: 'No se pueden consolidar más de 100 cambios a la vez.' })
+  @ArrayUnique({ message: 'La selección contiene cambios duplicados.' })
+  @IsUUID('4', { each: true, message: 'Cada cambio seleccionado debe tener un ID válido.' })
+  ids: string[];
 }

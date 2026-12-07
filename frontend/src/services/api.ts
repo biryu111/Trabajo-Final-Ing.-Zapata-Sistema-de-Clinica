@@ -317,6 +317,8 @@ export const adminApi = {
   getCambiosTemporales: () => api.get<CambioTemporal[]>('/admin/cambios-temporales').then((res) => res.data),
   deshacerCambioTemporal: (id: string) =>
     api.post<{ message: string; cambio: CambioTemporal }>(`/admin/cambios-temporales/${id}/deshacer`).then((res) => res.data),
+  finalizarBorradosUsuarios: (ids: string[]) =>
+    api.post<{ message: string; count: number }>('/admin/cambios-temporales/finalizar', { ids }).then((res) => res.data),
   getAuditoria: (params?: {
     page?: number;
     limit?: number;

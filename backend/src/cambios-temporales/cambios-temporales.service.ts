@@ -70,6 +70,92 @@ export class CambiosTemporalesService {
     return current === expected;
   }
 
+  async finalizarBorradosUsuarios(ids: string[], adminId: string, ip?: string) {
+    if (ids.length === 0 || ids.length > 100 || new Set(ids).size !== ids.length) {
+      throw new BadRequestException('La selección de borrados no es válida.');
+    }
+
+    const ahora = new Date();
+    const count = await this.prisma.$transaction(async (tx) => {
+      const cambios = await tx.cambioTemporal.findMany({
+        where: {
+          id: { in: ids },
+          entidad: 'Usuario',
+          tipo: 'USUARIO_ELIMINADO',
+          expiraEn: { gt: ahora },
+          revertidoEn: null,
+        },
+      });
+
+      if (cambios.length !== ids.length) {
+        throw new BadRequestException(
+          'Selecciona únicamente borrados de usuario vigentes y no revertidos.',
+        );
+      }
+
+      for (const cambio of cambios) {
+        const usuario = await tx.usuario.findUnique({ where: { id: cambio.entidadId } });
+        if (!usuario) {
+          throw new ConflictException('No se puede consolidar el borrado porque la cuenta ya no existe.');
+        }
+
+        const estadoEsperado = cambio.estadoNuevo as Record<string, unknown>;
+        if (
+          !('eliminadoEn' in estadoEsperado) ||
+          estadoEsperado.eliminadoEn === null ||
+          estadoEsperado.activo !== false ||
+          usuario.eliminadoEn === null ||
+          usuario.eliminadoEn === undefined ||
+          usuario.activo !== false
+        ) {
+          throw new ConflictException(
+            'No se puede consolidar el borrado porque la cuenta ya no está eliminada.',
+          );
+        }
+
+        for (const key of Object.keys(estadoEsperado)) {
+          if (key in usuario && !this.valuesMatch(usuario[key], estadoEsperado[key])) {
+            throw new ConflictException(
+              'No se puede consolidar el borrado porque la cuenta cambió después de la eliminación.',
+            );
+          }
+        }
+      }
+
+      const resultado = await tx.cambioTemporal.updateMany({
+        where: {
+          id: { in: ids },
+          entidad: 'Usuario',
+          tipo: 'USUARIO_ELIMINADO',
+          expiraEn: { gt: ahora },
+          revertidoEn: null,
+        },
+        data: { expiraEn: ahora },
+      });
+
+      if (resultado.count !== ids.length) {
+        throw new ConflictException('Uno o más cambios dejaron de estar disponibles para consolidar.');
+      }
+
+      return resultado.count;
+    });
+
+    for (const id of ids) {
+      await this.auditService.log({
+        actorId: adminId,
+        accion: 'USUARIO_ELIMINADO_CONSOLIDADO',
+        entidad: 'CambioTemporal',
+        entidadId: id,
+        ip,
+      });
+    }
+
+    return {
+      message: `${count} borrado(s) lógico(s) consolidado(s). Las citas e historial se conservaron.`,
+      count,
+    };
+  }
+
   async deshacer(id: string, adminId: string, ip?: string) {
     const cambio = await this.prisma.cambioTemporal.findUnique({
       where: { id },

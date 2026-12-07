@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import axios from 'axios';
 import { adminApi } from '../../services/api';
 import { CambioTemporal } from '../../types';
+import { ConfirmDialog } from '../../components/ConfirmDialog';
 import {
   History,
   RotateCcw,
@@ -12,17 +14,39 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 
+const getErrorMessage = (error: unknown, fallback: string) => {
+  if (!axios.isAxiosError<{ message?: string; error?: { message?: string } }>(error)) {
+    return error instanceof Error ? error.message : fallback;
+  }
+  return error.response?.data?.message || error.response?.data?.error?.message || fallback;
+};
+
 export const AdminCambiosTemporalesPage: React.FC = () => {
   const [cambios, setCambios] = useState<CambioTemporal[]>([]);
   const [loading, setLoading] = useState(true);
   const [undoingId, setUndoingId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [bulkAction, setBulkAction] = useState<'restore' | 'finalize' | ''>('');
+  const [bulkProcessing, setBulkProcessing] = useState(false);
+  const [finalizeDialogOpen, setFinalizeDialogOpen] = useState(false);
+
+  const selectableChanges = cambios.filter(
+    (cambio) => new Date(cambio.expiraEn).getTime() > Date.now(),
+  );
+  const selectedChanges = selectableChanges.filter((cambio) => selectedIds.has(cambio.id));
+  const canFinalizeSelection =
+    selectedChanges.length > 0 &&
+    selectedChanges.every(
+      (cambio) => cambio.entidad === 'Usuario' && cambio.tipo === 'USUARIO_ELIMINADO',
+    );
 
   const loadCambios = async () => {
     try {
       setLoading(true);
       const data = await adminApi.getCambiosTemporales();
       setCambios(data);
+      setSelectedIds((previous) => new Set([...previous].filter((id) => data.some((cambio) => cambio.id === id))));
     } catch (err) {
       console.error(err);
     } finally {
@@ -47,14 +71,80 @@ export const AdminCambiosTemporalesPage: React.FC = () => {
       });
       await loadCambios();
       setTimeout(() => setFeedback(null), 5000);
-    } catch (err: any) {
-      const msg =
-        err.response?.data?.message ||
-        err.response?.data?.error?.message ||
-        'No se pudo deshacer el cambio.';
-      setFeedback({ type: 'error', text: msg });
+    } catch (err: unknown) {
+      setFeedback({ type: 'error', text: getErrorMessage(err, 'No se pudo deshacer el cambio.') });
     } finally {
       setUndoingId(null);
+    }
+  };
+
+  const handleRestaurarSeleccion = async () => {
+    const seleccion = selectableChanges
+      .filter((cambio) => selectedIds.has(cambio.id))
+      .sort((a, b) => new Date(b.creadoEn).getTime() - new Date(a.creadoEn).getTime());
+    if (seleccion.length === 0) return;
+
+    setBulkProcessing(true);
+    let restaurados = 0;
+    const fallidos: Array<{ id: string; error: string }> = [];
+    try {
+      for (const cambio of seleccion) {
+        try {
+          await adminApi.deshacerCambioTemporal(cambio.id);
+          restaurados += 1;
+        } catch (error: unknown) {
+          fallidos.push({
+            id: cambio.id,
+            error: getErrorMessage(error, 'No se pudo restaurar este cambio.'),
+          });
+        }
+      }
+
+      setFeedback({
+        type: fallidos.length > 0 ? 'error' : 'success',
+        text:
+          fallidos.length > 0
+            ? `${restaurados} cambio(s) restaurado(s). No se pudieron restaurar ${fallidos.length}: ${fallidos[0].error}`
+            : `${restaurados} cambio(s) restaurado(s) correctamente.`,
+      });
+      setSelectedIds(new Set(fallidos.map((fallido) => fallido.id)));
+      setBulkAction('');
+      await loadCambios();
+      setTimeout(() => setFeedback(null), 5000);
+    } finally {
+      setBulkProcessing(false);
+    }
+  };
+
+  const handleFinalizarSeleccion = async () => {
+    if (!canFinalizeSelection) return;
+
+    setFinalizeDialogOpen(false);
+    setBulkProcessing(true);
+    try {
+      const resultado = await adminApi.finalizarBorradosUsuarios(
+        selectedChanges.map((cambio) => cambio.id),
+      );
+      setFeedback({ type: 'success', text: resultado.message });
+      setSelectedIds(new Set());
+      setBulkAction('');
+      await loadCambios();
+      setTimeout(() => setFeedback(null), 5000);
+    } catch (error: unknown) {
+      setFeedback({
+        type: 'error',
+        text: getErrorMessage(error, 'No se pudieron consolidar los borrados seleccionados.'),
+      });
+    } finally {
+      setBulkProcessing(false);
+    }
+  };
+
+  const handleApplyBulkAction = () => {
+    if (bulkAction === 'restore') {
+      void handleRestaurarSeleccion();
+    } else if (bulkAction === 'finalize' && canFinalizeSelection) {
+      setFinalizeDialogOpen(true);
     }
   };
 
@@ -132,16 +222,91 @@ export const AdminCambiosTemporalesPage: React.FC = () => {
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-borde">
-            {cambios.map((cambio) => {
+          <>
+            <div className="flex flex-col gap-3 border-b border-borde bg-superficie-elevada p-4 sm:flex-row sm:items-center sm:justify-between">
+              <label className="flex items-center gap-2 text-xs font-semibold text-texto-normal">
+                <input
+                  type="checkbox"
+                  aria-label="Seleccionar todos los cambios"
+                  checked={
+                    selectableChanges.length > 0 &&
+                    selectedChanges.length === selectableChanges.length
+                  }
+                  onChange={(event) => {
+                    setSelectedIds(
+                      event.target.checked
+                        ? new Set(selectableChanges.map((cambio) => cambio.id))
+                        : new Set(),
+                    );
+                    setBulkAction('');
+                  }}
+                  disabled={bulkProcessing}
+                  className="h-4 w-4 rounded border-borde text-primary-600 focus:ring-primary-500"
+                />
+                Seleccionar todos
+                <span className="font-normal text-texto-suave">
+                  ({selectedChanges.length} seleccionados)
+                </span>
+              </label>
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <label className="sr-only" htmlFor="bulk-change-action">
+                  Acción para los cambios seleccionados
+                </label>
+                <select
+                  id="bulk-change-action"
+                  aria-label="Acción para los cambios seleccionados"
+                  value={bulkAction}
+                  onChange={(event) => setBulkAction(event.target.value as typeof bulkAction)}
+                  disabled={bulkProcessing}
+                  className="rounded-xl border border-borde bg-superficie px-3 py-2 text-xs text-texto-normal focus:outline-none focus:ring-2 focus:ring-primary-500"
+                >
+                  <option value="">Elige una acción</option>
+                  <option value="restore">Restaurar automáticamente</option>
+                  <option value="finalize" disabled={!canFinalizeSelection}>
+                    Borrar definitivamente
+                  </option>
+                </select>
+                <button
+                  type="button"
+                  onClick={handleApplyBulkAction}
+                  disabled={
+                    bulkProcessing ||
+                    selectedChanges.length === 0 ||
+                    bulkAction === '' ||
+                    (bulkAction === 'finalize' && !canFinalizeSelection)
+                  }
+                  className="rounded-xl bg-primary-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {bulkProcessing ? 'Procesando...' : 'Aplicar'}
+                </button>
+              </div>
+            </div>
+            <div className="divide-y divide-borde">
+              {cambios.map((cambio) => {
               const remainingStr = getRemainingTime(cambio.expiraEn);
               const isExpired = remainingStr === 'Expirado';
 
               return (
                 <div
                   key={cambio.id}
-                  className="p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:bg-superficie-elevada transition-colors"
+                  className="flex flex-col items-start gap-4 p-5 transition-colors hover:bg-superficie-elevada sm:flex-row sm:items-center"
                 >
+                  <input
+                    type="checkbox"
+                    aria-label={`Seleccionar ${cambio.descripcion}`}
+                    checked={selectedIds.has(cambio.id)}
+                    onChange={(event) => {
+                      setSelectedIds((previous) => {
+                        const next = new Set(previous);
+                        if (event.target.checked) next.add(cambio.id);
+                        else next.delete(cambio.id);
+                        return next;
+                      });
+                      setBulkAction('');
+                    }}
+                    disabled={isExpired || bulkProcessing}
+                    className="h-4 w-4 flex-shrink-0 rounded border-borde text-primary-600 focus:ring-primary-500"
+                  />
                   <div className="space-y-1.5 flex-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary-600 text-sobre-primario">
@@ -182,10 +347,21 @@ export const AdminCambiosTemporalesPage: React.FC = () => {
                   </button>
                 </div>
               );
-            })}
-          </div>
+              })}
+            </div>
+          </>
         )}
       </div>
+
+      <ConfirmDialog
+        isOpen={finalizeDialogOpen}
+        onCancel={() => setFinalizeDialogOpen(false)}
+        onConfirm={handleFinalizarSeleccion}
+        title="¿Borrar definitivamente?"
+        message="Se consolidará el borrado lógico de las cuentas seleccionadas y ya no se podrán restaurar desde Cambios Temporales. Las cuentas y su historial se conservarán en la base de datos."
+        confirmText="Borrar definitivamente"
+        delaySeconds={5}
+      />
     </div>
   );
 };

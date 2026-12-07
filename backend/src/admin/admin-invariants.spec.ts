@@ -70,6 +70,7 @@ describe('Fase 2 - Security Invariants & Core Panels Unit Tests', () => {
       findUnique: jest.fn(),
       findMany: jest.fn(),
       update: jest.fn(),
+      updateMany: jest.fn(),
     },
     configuracion: {
       findUnique: jest.fn(),
@@ -338,6 +339,76 @@ describe('Fase 2 - Security Invariants & Core Panels Unit Tests', () => {
   });
 
   describe('CambiosTemporalesService: Ventana de reversión de 10 minutos y control de conflictos 409', () => {
+    it('consolida borrados lógicos seleccionados sin borrar las cuentas ni su historial', async () => {
+      const deletedAt = new Date();
+      const changeId = 'cambio-borrado';
+      mockPrisma.cambioTemporal.findMany.mockResolvedValue([
+        {
+          id: changeId,
+          entidad: 'Usuario',
+          entidadId: 'user-borrado',
+          tipo: 'USUARIO_ELIMINADO',
+          estadoNuevo: { eliminadoEn: deletedAt.toISOString(), activo: false },
+          expiraEn: new Date(Date.now() + 5 * 60 * 1000),
+          revertidoEn: null,
+        },
+      ]);
+      mockPrisma.usuario.findUnique.mockResolvedValue({
+        id: 'user-borrado',
+        eliminadoEn: deletedAt,
+        activo: false,
+      });
+      mockPrisma.cambioTemporal.updateMany.mockResolvedValue({ count: 1 });
+
+      const result = await cambiosTemporalesService.finalizarBorradosUsuarios(
+        [changeId],
+        'admin-id',
+        '127.0.0.1',
+      );
+
+      expect(result.count).toBe(1);
+      expect(mockPrisma.cambioTemporal.updateMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: expect.objectContaining({
+            id: { in: [changeId] },
+            tipo: 'USUARIO_ELIMINADO',
+          }),
+          data: { expiraEn: expect.any(Date) },
+        }),
+      );
+      expect(mockAudit.log).toHaveBeenCalledWith(
+        expect.objectContaining({
+          accion: 'USUARIO_ELIMINADO_CONSOLIDADO',
+          entidadId: changeId,
+        }),
+      );
+    });
+
+    it('rechaza consolidar si la cuenta ya fue restaurada', async () => {
+      const deletedAt = new Date();
+      mockPrisma.cambioTemporal.findMany.mockResolvedValue([
+        {
+          id: 'cambio-borrado',
+          entidad: 'Usuario',
+          entidadId: 'user-restaurado',
+          tipo: 'USUARIO_ELIMINADO',
+          estadoNuevo: { eliminadoEn: deletedAt.toISOString(), activo: false },
+          expiraEn: new Date(Date.now() + 5 * 60 * 1000),
+          revertidoEn: null,
+        },
+      ]);
+      mockPrisma.usuario.findUnique.mockResolvedValue({
+        id: 'user-restaurado',
+        eliminadoEn: null,
+        activo: true,
+      });
+
+      await expect(
+        cambiosTemporalesService.finalizarBorradosUsuarios(['cambio-borrado'], 'admin-id'),
+      ).rejects.toThrow(ConflictException);
+      expect(mockPrisma.cambioTemporal.updateMany).not.toHaveBeenCalled();
+    });
+
     it('permite revertir un cambio temporal dentro de los 10 minutos', async () => {
       const now = new Date();
       const future = new Date(now.getTime() + 5 * 60 * 1000); // vence en 5 minutos
