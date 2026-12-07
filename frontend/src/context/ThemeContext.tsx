@@ -527,6 +527,23 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       return `${(bigint >> 16) & 255}, ${(bigint >> 8) & 255}, ${bigint & 255}`;
     };
 
+    const hexToChannels = (hex: string) => {
+      const clean = hex.replace('#', '');
+      const bigint = parseInt(clean, 16);
+      return `${(bigint >> 16) & 255} ${(bigint >> 8) & 255} ${bigint & 255}`;
+    };
+
+    // Canales RGB para que Tailwind v3 soporte modificadores de opacidad (/40, /50, etc.) en todas las paletas
+    ([50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const).forEach((shade) => {
+      root.style.setProperty(`--rgb-primary-${shade}`, hexToChannels(colors[shade]));
+    });
+    root.style.setProperty('--rgb-secondary-500', hexToChannels(colors.secondary500));
+    root.style.setProperty('--rgb-secondary-600', hexToChannels(colors.secondary600));
+    root.style.setProperty('--rgb-secondary-700', hexToChannels(colors.secondary700));
+    root.style.setProperty('--rgb-accent-400', hexToChannels(colors.accent400 || colors[400]));
+    root.style.setProperty('--rgb-accent-500', hexToChannels(colors.accent500 || colors.secondary500));
+    root.style.setProperty('--rgb-accent-600', hexToChannels(colors.accent600 || colors.secondary600));
+
     const mixHex = (hexA: string, hexB: string, weightA: number): string => {
       const parse = (h: string) => {
         const c = h.replace('#', '');

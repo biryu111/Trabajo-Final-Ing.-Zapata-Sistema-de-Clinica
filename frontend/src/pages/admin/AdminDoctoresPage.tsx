@@ -282,7 +282,7 @@ export const AdminDoctoresPage: React.FC = () => {
                       ) : (
                         <button
                           onClick={() => handleOpenVincular(doc)}
-                          className="px-2.5 py-1 rounded-lg border border-primary-200 dark:border-primary-800 text-primary-600 dark:text-primary-400 hover:bg-primary-50 text-[11px] font-bold flex items-center gap-1 transition-colors"
+                          className="px-2.5 py-1 rounded-lg border border-primary-200 dark:border-primary-800 text-primary-600 dark:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-950/50 text-[11px] font-bold flex items-center gap-1 transition-colors"
                         >
                           <LinkIcon className="w-3 h-3" />
                           <span>Vincular Usuario</span>
@@ -303,11 +303,11 @@ export const AdminDoctoresPage: React.FC = () => {
 
                     <td className="px-6 py-4">
                       {doc.activo ? (
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
                           Activo
                         </span>
                       ) : (
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60">
                           Inactivo
                         </span>
                       )}
@@ -317,7 +317,7 @@ export const AdminDoctoresPage: React.FC = () => {
                       <button
                         data-testid={`btn-desactivar-doctor-${doc.id}`}
                         onClick={() => handleDeleteDoctor(doc)}
-                        className="p-2 text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                        className="p-2 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition-colors"
                         title="Desactivar Doctor"
                       >
                         <Trash2 className="w-4 h-4" />

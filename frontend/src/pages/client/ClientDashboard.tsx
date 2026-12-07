@@ -179,7 +179,7 @@ export const ClientDashboard: React.FC = () => {
                     <Stethoscope className="w-7 h-7" />
                   </div>
                   <div>
-                    <span className="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold">
+                    <span className="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[11px] font-bold">
                       {doc.especialidad.nombre}
                     </span>
                     <h3 className="font-extrabold text-texto-fuerte text-lg mt-1">{doc.nombre}</h3>
@@ -278,7 +278,7 @@ export const ClientDashboard: React.FC = () => {
                     ))}
                   </div>
                 ) : slots.length === 0 ? (
-                  <div className="p-4 bg-amber-50 border border-amber-200 rounded-2xl text-xs text-amber-800 text-center font-medium">
+                  <div className="p-4 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-2xl text-xs text-amber-800 dark:text-amber-300 text-center font-medium">
                     No hay horarios configurados o disponibles para el doctor en esta fecha. Seleccione otra fecha.
                   </div>
                 ) : (
@@ -294,7 +294,7 @@ export const ClientDashboard: React.FC = () => {
                             ? 'bg-superficie-elevada text-texto-suave border-borde line-through cursor-not-allowed'
                             : selectedSlot?.horaInicio === slot.horaInicio
                             ? 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-500/30'
-                            : 'bg-superficie text-texto-normal border-borde hover:border-emerald-400 hover:bg-emerald-50'
+                            : 'bg-superficie text-texto-normal border-borde hover:border-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40'
                         }`}
                       >
                         {slot.horaInicio}
@@ -307,7 +307,7 @@ export const ClientDashboard: React.FC = () => {
               {/* Resumen y Confirmación */}
               <div className="pt-4 border-t border-borde space-y-4">
                 {selectedSlot && (
-                  <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
+                  <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-xs text-emerald-900 dark:text-emerald-200 space-y-1">
                     <p className="font-bold flex items-center gap-1.5">
                       <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Cita Seleccionada:
                     </p>

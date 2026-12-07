@@ -125,7 +125,7 @@ export const MisCitasPage: React.FC = () => {
                 className="bg-superficie rounded-3xl border border-borde p-6 shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
               >
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold shrink-0">
+                  <div className="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold shrink-0">
                     <Stethoscope className="w-6 h-6" />
                   </div>
                   <div className="space-y-1">
@@ -157,7 +157,7 @@ export const MisCitasPage: React.FC = () => {
                     <button
                       data-testid={`btn-cancelar-cita-${cita.id}`}
                       onClick={() => setCancelingCita(cita)}
-                      className="px-4 py-2 rounded-xl text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-colors"
+                      className="px-4 py-2 rounded-xl text-xs font-bold text-rose-600 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 border border-rose-200 dark:border-rose-800/60 transition-colors"
                     >
                       Cancelar Cita
                     </button>
@@ -180,7 +180,7 @@ export const MisCitasPage: React.FC = () => {
               className="bg-superficie rounded-3xl shadow-2xl border border-borde max-w-md w-full p-6 space-y-6"
             >
               <div className="text-center space-y-2">
-                <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
+                <div className="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto">
                   <AlertTriangle className="w-6 h-6" />
                 </div>
                 <h3 className="font-extrabold text-xl text-texto-fuerte">¿Cancelar esta cita?</h3>
