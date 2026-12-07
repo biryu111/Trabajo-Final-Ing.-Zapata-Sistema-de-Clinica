@@ -271,7 +271,7 @@ export const sugerenciasApi = {
 export const noticiasApi = {
   getNoticiasActivas: () => api.get<Noticia[]>('/noticias/activas').then((res) => res.data),
   getNoticiasAdmin: (params?: { page?: number; limit?: number }) =>
-    api.get<{ data: Noticia[]; meta: any }>('/admin/noticias', { params }).then((res) => res.data),
+    api.get<Noticia[]>('/admin/noticias', { params }).then((res) => res.data),
   crearNoticia: (data: any) => api.post<Noticia>('/admin/noticias', data).then((res) => res.data),
   actualizarNoticia: (id: string, data: any) => api.put<Noticia>(`/admin/noticias/${id}`, data).then((res) => res.data),
   eliminarNoticia: (id: string) => api.delete(`/admin/noticias/${id}`).then((res) => res.data),

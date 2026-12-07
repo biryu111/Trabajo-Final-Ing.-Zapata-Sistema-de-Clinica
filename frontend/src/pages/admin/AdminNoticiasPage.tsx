@@ -60,8 +60,8 @@ export const AdminNoticiasPage: React.FC = () => {
   const loadNoticias = async () => {
     try {
       setLoading(true);
-      const res = await noticiasApi.getNoticiasAdmin({ page: 1, limit: 50 });
-      setNoticias(res.data);
+      const noticiasCargadas = await noticiasApi.getNoticiasAdmin({ page: 1, limit: 50 });
+      setNoticias(noticiasCargadas);
     } catch (err) {
       console.error(err);
     } finally {
