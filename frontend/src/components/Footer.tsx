@@ -50,8 +50,8 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/asistente-ia" className="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
-                  Asistente de IA <span className="text-[10px]">🔒</span>
+                <Link to="/asistente-ia" className="hover:text-emerald-400 transition-colors">
+                  Asistente de IA
                 </Link>
               </li>
               <li>

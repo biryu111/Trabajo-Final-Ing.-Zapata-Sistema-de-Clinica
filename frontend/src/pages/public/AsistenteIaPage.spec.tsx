@@ -23,7 +23,7 @@ describe('AsistenteIaPage', () => {
     window.HTMLElement.prototype.scrollIntoView = vi.fn();
   });
 
-  it('muestra la pantalla bloqueada con "Disponible por invitación" si el usuario no tiene acceso VIP', async () => {
+  it('explica el acceso V.I.P. a usuarios sin invitación activa', async () => {
     vi.mocked(AuthContextModule.useAuth).mockReturnValue({
       user: {
         id: 'u1',
@@ -62,7 +62,9 @@ describe('AsistenteIaPage', () => {
     await waitFor(() => {
       expect(screen.getByTestId('asistente-bloqueado')).toBeInTheDocument();
     });
-    expect(screen.getAllByText(/Disponible por invitación/i).length).toBeGreaterThan(0);
+    expect(screen.getByText('Tu cuenta aún no tiene acceso V.I.P.')).toBeInTheDocument();
+    expect(screen.getByText(/Solicita al administrador que habilite o renueve/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Próximamente|Disponible por invitación|🔒/i)).not.toBeInTheDocument();
   });
 
   it('muestra el chat, actualiza el contador y renderiza HTML/script como texto seguro (sin ejecutar)', async () => {

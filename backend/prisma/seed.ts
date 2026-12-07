@@ -390,8 +390,8 @@ async function main() {
       orden: 5,
     },
     {
-      titulo: 'Muy pronto: Asistente de IA 🔒',
-      subtitulo: 'Pronto podrás resolver dudas de salud con nuestro asistente virtual',
+      titulo: 'Asistente virtual de salud con IA',
+      subtitulo: 'Disponible para usuarios V.I.P. con acceso habilitado por el administrador',
       imagenUrl: '/images/news/asistente-ia.webp',
       tipo: TipoNoticia.NOVEDAD,
       ctaTexto: 'Ver más',
@@ -414,6 +414,29 @@ async function main() {
       where: { titulo: n.titulo },
     });
     if (!existe) {
+      if (n.titulo === 'Asistente virtual de salud con IA') {
+        const noticiaObsoleta = await prisma.noticia.findFirst({
+          where: { titulo: 'Muy pronto: Asistente de IA 🔒' },
+        });
+
+        if (noticiaObsoleta) {
+          await prisma.noticia.update({
+            where: { id: noticiaObsoleta.id },
+            data: {
+              titulo: n.titulo,
+              subtitulo: n.subtitulo,
+              imagenUrl: n.imagenUrl,
+              tipo: n.tipo,
+              ctaTexto: n.ctaTexto,
+              ctaEnlace: n.ctaEnlace,
+              orden: n.orden,
+              activa: true,
+            },
+          });
+          continue;
+        }
+      }
+
       await prisma.noticia.create({
         data: {
           titulo: n.titulo,

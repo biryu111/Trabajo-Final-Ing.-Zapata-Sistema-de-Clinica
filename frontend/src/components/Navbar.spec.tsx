@@ -66,4 +66,15 @@ describe('Navbar — acceso a Sugerencias', () => {
 
     expect(screen.queryByRole('link', { name: /Sugerencias/i })).not.toBeInTheDocument();
   });
+
+  it('muestra el enlace del asistente sin candado ni indicación de que estará disponible más adelante', () => {
+    render(
+      <MemoryRouter>
+        <Navbar />
+      </MemoryRouter>
+    );
+
+    expect(screen.getAllByRole('link', { name: 'Asistente IA' }).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/Próximamente|🔒/i)).not.toBeInTheDocument();
+  });
 });

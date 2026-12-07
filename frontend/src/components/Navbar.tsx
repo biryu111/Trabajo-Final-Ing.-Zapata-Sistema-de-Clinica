@@ -13,7 +13,6 @@ import {
   Stethoscope,
   Clock,
   CreditCard,
-  Lock,
   Sparkles,
   MessageSquare,
   ChevronDown,
@@ -164,14 +163,13 @@ export const Navbar: React.FC = () => {
               )}
             </div>
 
-            {/* Asistente de IA con candado */}
+            {/* Asistente de IA */}
             <Link
               to="/asistente-ia"
               className="text-xs xl:text-sm font-semibold text-texto-suave hover:text-purple-600 dark:hover:text-purple-400 transition-colors py-1.5 px-2.5 rounded-full bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800/60 inline-flex items-center gap-1.5"
             >
               <Sparkles className="w-3.5 h-3.5 text-purple-500" />
               <span>Asistente IA</span>
-              <Lock className="w-3 h-3 text-purple-400" />
             </Link>
 
             {/* Menú Paciente (Adicionales) */}
@@ -437,8 +435,7 @@ export const Navbar: React.FC = () => {
               className="flex items-center gap-2 py-2 text-sm font-semibold text-purple-600 dark:text-purple-400"
             >
               <Sparkles className="w-4 h-4 text-purple-500" />
-              <span>Asistente IA (Próximamente)</span>
-              <Lock className="w-3.5 h-3.5 text-purple-400" />
+              <span>Asistente IA</span>
             </Link>
 
             {user?.rol === 'CLIENTE' && (

@@ -67,8 +67,8 @@ const FALLBACK_NOTICIAS = [
   {
     id: 'f-6',
     tipo: 'NOVEDAD',
-    titulo: 'Muy pronto: Asistente de IA 🔒',
-    subtitulo: 'Pronto podrás resolver dudas con nuestro asistente virtual',
+    titulo: 'Asistente virtual de salud con IA',
+    subtitulo: 'Disponible para usuarios V.I.P. con acceso habilitado por el administrador',
     enlace: '/asistente-ia',
     enlaceTexto: 'Ver más',
   },
@@ -100,8 +100,8 @@ const FAQS = [
     a: 'El backend utiliza transacciones con aislamiento y un modelo de bloqueo optimista para garantizar que ningún horario pueda ser reservado por dos pacientes simultáneamente.',
   },
   {
-    q: '¿Por qué el asistente de IA aparece con candado?',
-    a: 'El módulo de Asistente de IA está preparado a nivel de diseño y arquitectura como prototipo conceptual. Actualmente se encuentra restringido a la fase demostrativa.',
+    q: '¿Quién puede usar el asistente de IA?',
+    a: 'El asistente ya está disponible para usuarios V.I.P. El acceso se habilita manualmente por el administrador de la plataforma.',
   },
 ];
 
