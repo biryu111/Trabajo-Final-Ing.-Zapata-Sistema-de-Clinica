@@ -9,7 +9,7 @@ import { RedisService } from '../redis/redis.service';
 import { AuditService } from '../audit/audit.service';
 import { CambiosTemporalesService } from '../cambios-temporales/cambios-temporales.service';
 import { CambiarRolDto, MantenimientoDto } from './admin.dto';
-import { Rol, EstadoCita } from '@prisma/client';
+import { Prisma, Rol, EstadoCita } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
 
 @Injectable()
@@ -83,7 +83,7 @@ export class AdminService {
     limit: number = 20,
   ) {
     const skip = (page - 1) * limit;
-    const where: any = {};
+    const where: Prisma.UsuarioWhereInput = { eliminadoEn: null };
 
     if (query) {
       where.OR = [

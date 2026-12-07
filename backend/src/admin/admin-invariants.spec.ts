@@ -258,6 +258,18 @@ describe('Fase 2 - Security Invariants & Core Panels Unit Tests', () => {
     const actingAdminId = 'acting-admin-id';
     const targetUserId = 'target-user-id';
 
+    it('excluye de la lista normal a los usuarios eliminados lógicamente', async () => {
+      mockPrisma.usuario.findMany.mockResolvedValue([]);
+      mockPrisma.usuario.count.mockResolvedValue(0);
+
+      await adminService.getUsuarios();
+
+      expect(mockPrisma.usuario.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({ where: { eliminadoEn: null } }),
+      );
+      expect(mockPrisma.usuario.count).toHaveBeenCalledWith({ where: { eliminadoEn: null } });
+    });
+
     it('marca eliminadoEn e incrementa tokenVersion sin destruir datos', async () => {
       mockPrisma.usuario.findUnique.mockResolvedValue({
         id: targetUserId,
@@ -355,6 +367,50 @@ describe('Fase 2 - Security Invariants & Core Panels Unit Tests', () => {
         expect.objectContaining({
           where: { id: 'user-1' },
           data: expect.objectContaining({ rol: 'CLIENTE' }),
+        }),
+      );
+    });
+
+    it('revierte un borrado lógico comparando correctamente la fecha serializada', async () => {
+      const deletedAt = new Date();
+      const future = new Date(Date.now() + 5 * 60 * 1000);
+
+      mockPrisma.cambioTemporal.findUnique.mockResolvedValue({
+        id: 'cambio-borrado',
+        entidad: 'Usuario',
+        entidadId: 'user-borrado',
+        tipo: 'USUARIO_ELIMINADO',
+        estadoPrevio: { eliminadoEn: null, activo: true },
+        estadoNuevo: { eliminadoEn: deletedAt.toISOString(), activo: false },
+        expiraEn: future,
+        revertidoEn: null,
+      });
+
+      mockPrisma.usuario.findUnique.mockResolvedValue({
+        id: 'user-borrado',
+        eliminadoEn: deletedAt,
+        activo: false,
+      });
+      mockPrisma.usuario.update.mockResolvedValue({
+        id: 'user-borrado',
+        eliminadoEn: null,
+        activo: true,
+      });
+      mockPrisma.cambioTemporal.update.mockResolvedValue({
+        id: 'cambio-borrado',
+        revertidoEn: new Date(),
+      });
+
+      await cambiosTemporalesService.deshacer('cambio-borrado', 'admin-id');
+
+      expect(mockPrisma.usuario.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: { id: 'user-borrado' },
+          data: expect.objectContaining({
+            eliminadoEn: null,
+            activo: true,
+            tokenVersion: { increment: 1 },
+          }),
         }),
       );
     });

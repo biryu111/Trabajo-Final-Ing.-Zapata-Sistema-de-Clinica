@@ -54,6 +54,22 @@ export class CambiosTemporalesService {
     });
   }
 
+  private valuesMatch(current: unknown, expected: unknown) {
+    const currentIsDate = current instanceof Date;
+    const expectedIsDate = expected instanceof Date;
+
+    if (currentIsDate || expectedIsDate) {
+      const currentTime =
+        currentIsDate ? current.getTime() : typeof current === 'string' ? Date.parse(current) : NaN;
+      const expectedTime =
+        expectedIsDate ? expected.getTime() : typeof expected === 'string' ? Date.parse(expected) : NaN;
+
+      return Number.isFinite(currentTime) && currentTime === expectedTime;
+    }
+
+    return current === expected;
+  }
+
   async deshacer(id: string, adminId: string, ip?: string) {
     const cambio = await this.prisma.cambioTemporal.findUnique({
       where: { id },
@@ -86,7 +102,7 @@ export class CambiosTemporalesService {
       // Validar si el estado actual difiere del estadoNuevo (si fue modificado entre tanto)
       const expectedNewState = estadoNuevo as Record<string, any>;
       for (const key of Object.keys(expectedNewState)) {
-        if (key in user && user[key] !== expectedNewState[key]) {
+        if (key in user && !this.valuesMatch(user[key], expectedNewState[key])) {
           throw new ConflictException(
             `El usuario fue modificado posteriormente (campo ${key} no coincide). No se puede revertir automáticamente.`,
           );

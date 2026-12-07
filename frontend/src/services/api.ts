@@ -307,7 +307,8 @@ export const adminApi = {
   toggleUsuarioActivo: (id: string) => api.patch(`/admin/usuarios/${id}/toggle-activo`).then((res) => res.data),
   cambiarRol: (id: string, data: { rol: Rol; confirmPassword?: string }) =>
     api.patch<User>(`/admin/usuarios/${id}/rol`, data).then((res) => res.data),
-  eliminarUsuario: (id: string) => api.delete<User>(`/admin/usuarios/${id}`).then((res) => res.data),
+  eliminarUsuario: (id: string) =>
+    api.delete<{ message: string }>(`/admin/usuarios/${id}`).then((res) => res.data),
   desbloquearUsuario: (id: string) => api.post<User>(`/admin/usuarios/${id}/desbloquear`).then((res) => res.data),
   vincularDoctor: (doctorId: string, usuarioId: string) =>
     api.post(`/admin/doctores/${doctorId}/vincular-usuario`, { usuarioId }).then((res) => res.data),
