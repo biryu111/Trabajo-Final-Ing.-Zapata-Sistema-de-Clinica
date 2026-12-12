@@ -50,13 +50,11 @@ test.describe('Fase 4 E2E: Diseño Moderno, Disclaimers Universitarios y Cumplim
     await expect(page.locator('h1:has-text("Calendario de Salud")')).toBeVisible();
     await expect(page.locator('text=Día Mundial de la Diabetes').first()).toBeVisible();
 
-    // 4. /asistente-ia (con candado y maqueta deshabilitada)
+    // 4. /asistente-ia (visitante anónimo: acceso reservado a usuarios V.I.P.)
     await page.goto('/asistente-ia');
-    await expect(page.locator('h1:has-text("Próximamente: Asistente Virtual")')).toBeVisible();
-    await expect(page.locator('text=Bloqueado 🔒')).toBeVisible();
-    await page.fill('input[type="email"]', 'alumno.unsch@demo.edu.pe');
-    await page.click('button:has-text("Avísame")');
-    await expect(page.locator('text=¡Gracias por tu interés!')).toBeVisible();
+    await expect(page.locator('h1:has-text("Asistente virtual de salud con IA")')).toBeVisible();
+    await expect(page.getByTestId('asistente-bloqueado')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Iniciar sesión' }).last()).toBeVisible();
 
     // 5. /terminos
     await page.goto('/terminos');
